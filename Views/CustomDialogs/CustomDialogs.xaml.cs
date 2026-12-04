@@ -3,10 +3,19 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using System.Windows.Interop;
+using ClassicControlPanel.Services;
 using ClassicControlPanel.ViewModels;
 
 namespace ClassicControlPanel.Views.CustomDialogs
 {
+/// <summary>Classic Windows 7 dialog frame (no caption icon, no min/max) via the Services layer.</summary>
+    internal static class DialogChrome
+    {
+        public static void Attach(Window window) =>
+            window.SourceInitialized += (s, e) => Win32Interop.ApplyDialogFrame(new WindowInteropHelper(window).Handle);
+    }
+
     public partial class DisplayView : UserControl
     {
         public DisplayView() => InitializeComponent();
@@ -19,7 +28,11 @@ namespace ClassicControlPanel.Views.CustomDialogs
 
     public partial class MouseDialog : Window
     {
-        public MouseDialog() => InitializeComponent();
+        public MouseDialog()
+        {
+            InitializeComponent();
+            DialogChrome.Attach(this);
+        }
 
         private void TestFolder_MouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -31,12 +44,20 @@ namespace ClassicControlPanel.Views.CustomDialogs
 
     public partial class SoundDialog : Window
     {
-        public SoundDialog() => InitializeComponent();
+        public SoundDialog()
+        {
+            InitializeComponent();
+            DialogChrome.Attach(this);
+        }
     }
 
     public partial class DateTimeDialog : Window
     {
-        public DateTimeDialog() => InitializeComponent();
+        public DateTimeDialog()
+        {
+            InitializeComponent();
+            DialogChrome.Attach(this);
+        }
     }
 
     /// <summary>"Keep these display settings?" — reverts automatically after 15 seconds.</summary>
@@ -49,6 +70,7 @@ namespace ClassicControlPanel.Views.CustomDialogs
         public KeepDisplayDialog()
         {
             InitializeComponent();
+            DialogChrome.Attach(this);
             UpdateText();
             _timer.Tick += (s, e) =>
             {

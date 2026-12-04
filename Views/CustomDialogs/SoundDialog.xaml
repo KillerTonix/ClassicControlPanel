@@ -7,6 +7,11 @@
         FontFamily="Segoe UI" FontSize="12" TextOptions.TextFormattingMode="Display"
         UseLayoutRounding="True" Background="#F0F0F0">
     <Window.Resources>
+        <!-- Genuine device icons from ddores.dll (Windows 7+): speakers and microphone. -->
+        <v:LookupConverter x:Key="DeviceIconSources">
+            <v:LookupEntry Key="speaker" Value="res:ddores.dll,-2011" />
+            <v:LookupEntry Key="mic" Value="res:ddores.dll,-2014" />
+        </v:LookupConverter>
         <CollectionViewSource x:Key="EventsView" Source="{Binding Events}">
             <CollectionViewSource.GroupDescriptions>
                 <PropertyGroupDescription PropertyName="Group" />
@@ -21,7 +26,8 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <Grid>
-                    <v:AppletIcon IconSize="32" IconKey="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}}" Accent="#5B6F86" />
+                    <v:AppletIcon IconSize="32" IconKey="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}}" Accent="#5B6F86"
+                                  IconSources="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource DeviceIconSources}}" />
                     <Ellipse Width="14" Height="14" Fill="#2EA043" Stroke="White" StrokeThickness="1.2" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                              Margin="0,0,-3,-3" Visibility="{Binding IsDefault, Converter={StaticResource BoolToVis}}" />
                     <Path Data="M0,3 L2.5,5.5 L7,0.5" Stroke="White" StrokeThickness="1.6" HorizontalAlignment="Right" VerticalAlignment="Bottom"

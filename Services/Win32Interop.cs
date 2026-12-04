@@ -23,6 +23,44 @@ namespace ClassicControlPanel.Services
         public const uint WM_FONTCHANGE = 0x001D;
         public const uint SMTO_ABORTIFHUNG = 0x0002;
 
+        // ---- icons & window frame (ShellIconService / dialog chrome) ---------------------------
+        /// <summary>nIconSize: LOWORD = large icon size, HIWORD = small icon size. Negative index = resource id.</summary>
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+        public static extern int SHDefExtractIconW(string pszIconFile, int iIndex, uint uFlags,
+            out IntPtr phiconLarge, out IntPtr phiconSmall, uint nIconSize);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern bool DestroyIcon(IntPtr hIcon);
+
+        public const int GWL_STYLE = -16;
+        public const int GWL_EXSTYLE = -20;
+        public const long WS_EX_DLGMODALFRAME = 0x00000001;
+        public const long WS_MINIMIZEBOX = 0x00020000;
+        public const long WS_MAXIMIZEBOX = 0x00010000;
+        public const uint SWP_NOSIZE = 0x0001, SWP_NOMOVE = 0x0002, SWP_NOZORDER = 0x0004, SWP_FRAMECHANGED = 0x0020;
+        public const uint WM_SETICON = 0x0080;
+
+        // GetWindowLongPtr/SetWindowLongPtr only exist in 64-bit user32; 32-bit Windows 7 needs the Long variants.
+        [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] private static extern int GetWindowLong32(IntPtr hWnd, int index);
+        [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] private static extern IntPtr GetWindowLong64(IntPtr hWnd, int index);
+        [DllImport("user32.dll", EntryPoint = "SetWindowLongW")] private static extern int SetWindowLong32(IntPtr hWnd, int index, int value);
+        [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] private static extern IntPtr SetWindowLong64(IntPtr hWnd, int index, IntPtr value);
+
+        public static long GetWindowLongValue(IntPtr hWnd, int index) =>
+            IntPtr.Size == 8 ? GetWindowLong64(hWnd, index).ToInt64() : GetWindowLong32(hWnd, index);
+
+        public static void SetWindowLongValue(IntPtr hWnd, int index, long value)
+        {
+            if (IntPtr.Size == 8) SetWindowLong64(hWnd, index, new IntPtr(value));
+            else SetWindowLong32(hWnd, index, unchecked((int)value));
+        }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint flags);
+
+        [DllImport("user32.dll", EntryPoint = "SendMessageW")]
+        public static extern IntPtr SendMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
         // ---- user32 -------------------------------------------------------------------------
         [DllImport("user32.dll", EntryPoint = "SystemParametersInfoW", SetLastError = true)]
         public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, ref int pvParam, uint fWinIni);
@@ -341,6 +379,45 @@ namespace ClassicControlPanel.Services
 
     public static class Win32Interop
     {
+        // ---- Window chrome --------------------------------------------------------------------
+
+        /// <summary>
+        /// Gives a top-level window the classic Windows 7 property-sheet frame: no caption icon,
+        /// no minimize/maximize boxes (like the Mouse, Sound and Date and Time dialogs).
+        /// </summary>
+        public static void ApplyDialogFrame(IntPtr hwnd)
+        {
+            if (hwnd == IntPtr.Zero) return;
+            long ex = NativeMethods.GetWindowLongValue(hwnd, NativeMethods.GWL_EXSTYLE);
+            NativeMethods.SetWindowLongValue(hwnd, NativeMethods.GWL_EXSTYLE, ex | NativeMethods.WS_EX_DLGMODALFRAME);
+            long style = NativeMethods.GetWindowLongValue(hwnd, NativeMethods.GWL_STYLE);
+            NativeMethods.SetWindowLongValue(hwnd, NativeMethods.GWL_STYLE,
+                style & ~(NativeMethods.WS_MINIMIZEBOX | NativeMethods.WS_MAXIMIZEBOX));
+            NativeMethods.SendMessage(hwnd, NativeMethods.WM_SETICON, IntPtr.Zero, IntPtr.Zero);
+            NativeMethods.SendMessage(hwnd, NativeMethods.WM_SETICON, new IntPtr(1), IntPtr.Zero);
+            NativeMethods.SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0,
+                NativeMethods.SWP_NOMOVE | NativeMethods.SWP_NOSIZE | NativeMethods.SWP_NOZORDER | NativeMethods.SWP_FRAMECHANGED);
+        }
+
+        /// <summary>Extracts an icon at the given pixel size. index &lt; 0 is a resource id, &gt;= 0 an ordinal.</summary>
+        internal static IntPtr ExtractIconHandle(string module, int index, int pixelSize)
+        {
+            uint size = (uint)Math.Max(16, Math.Min(256, pixelSize));
+            int hr = NativeMethods.SHDefExtractIconW(module, index, 0, out IntPtr large, out IntPtr small, size | (size << 16));
+            if (small != IntPtr.Zero) NativeMethods.DestroyIcon(small);
+            if (hr != 0) // S_FALSE (1) = no icon at that index; anything else is an error
+            {
+                if (large != IntPtr.Zero) NativeMethods.DestroyIcon(large);
+                return IntPtr.Zero;
+            }
+            return large;
+        }
+
+        internal static void DestroyIconHandle(IntPtr icon)
+        {
+            if (icon != IntPtr.Zero) NativeMethods.DestroyIcon(icon);
+        }
+
         // ---- SystemParametersInfo ------------------------------------------------------------------
 
         public const int SPI_SETDESKWALLPAPER = 0x0014;

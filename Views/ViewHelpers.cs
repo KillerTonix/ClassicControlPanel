@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
@@ -6,14 +7,71 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
 using ClassicControlPanel.Models;
+using ClassicControlPanel.Services;
 using ClassicControlPanel.ViewModels;
 
 namespace ClassicControlPanel.Views
 {
-    /// <summary>Glossy Windows 7-style tile with a white vector glyph. Sizes: 16, 32, 48.</summary>
+    /// <summary>
+    /// Applet / category icon. Shows the genuine Windows icon resolved by ShellIconService
+    /// (IconId + IconSources) at the monitor's DPI; when none resolves it falls back to a glossy
+    /// Windows 7-style tile with a white vector glyph (IconKey + Accent). Sizes: 16, 32, 48.
+    /// </summary>
     public class AppletIcon : Control
     {
         // Template comes from the implicit style in Themes/Win7Classic.xaml.
+
+        public static readonly DependencyProperty IconIdProperty = DependencyProperty.Register(
+            nameof(IconId), typeof(string), typeof(AppletIcon), new PropertyMetadata(null, OnVisualChanged));
+
+        /// <summary>IEnumerable&lt;string&gt; or a ';'-separated string of ShellIconService sources.</summary>
+        public static readonly DependencyProperty IconSourcesProperty = DependencyProperty.Register(
+            nameof(IconSources), typeof(object), typeof(AppletIcon), new PropertyMetadata(null, OnVisualChanged));
+
+        private static readonly DependencyPropertyKey ShellImageKey = DependencyProperty.RegisterReadOnly(
+            nameof(ShellImage), typeof(ImageSource), typeof(AppletIcon), new PropertyMetadata(null));
+        public static readonly DependencyProperty ShellImageProperty = ShellImageKey.DependencyProperty;
+
+        private static readonly DependencyPropertyKey HasShellImageKey = DependencyProperty.RegisterReadOnly(
+            nameof(HasShellImage), typeof(bool), typeof(AppletIcon), new PropertyMetadata(false));
+        public static readonly DependencyProperty HasShellImageProperty = HasShellImageKey.DependencyProperty;
+
+        public string IconId { get => (string)GetValue(IconIdProperty); set => SetValue(IconIdProperty, value); }
+        public object IconSources { get => GetValue(IconSourcesProperty); set => SetValue(IconSourcesProperty, value); }
+        public ImageSource ShellImage => (ImageSource)GetValue(ShellImageProperty);
+        public bool HasShellImage => (bool)GetValue(HasShellImageProperty);
+
+        private double _dpiScale = 1.0;
+
+        protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+        {
+            base.OnDpiChanged(oldDpi, newDpi);
+            _dpiScale = newDpi.DpiScaleX;
+            UpdateVisual();
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            double scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+            if (Math.Abs(scale - _dpiScale) > 0.01)
+            {
+                _dpiScale = scale;
+                UpdateVisual();
+            }
+        }
+
+        private void UpdateShellImage()
+        {
+            IEnumerable<string> sources = IconSources as IEnumerable<string>;
+            if (sources == null && IconSources is string text) sources = ShellIconService.Split(text);
+
+            ImageSource image = null;
+            if (!string.IsNullOrEmpty(IconId) || sources != null)
+                image = ShellIconService.Get(IconId, sources, (int)Math.Ceiling(IconSize * _dpiScale));
+
+            SetValue(ShellImageKey, image);
+            SetValue(HasShellImageKey, image != null);
+        }
 
         public static readonly DependencyProperty IconKeyProperty = DependencyProperty.Register(
             nameof(IconKey), typeof(string), typeof(AppletIcon), new PropertyMetadata(null, OnVisualChanged));
@@ -53,7 +111,11 @@ namespace ClassicControlPanel.Views
         public CornerRadius TileCornerRadius => (CornerRadius)GetValue(TileCornerRadiusProperty);
         public Thickness GlyphMargin => (Thickness)GetValue(GlyphMarginProperty);
 
-        public AppletIcon() => UpdateVisual();
+        public AppletIcon()
+        {
+            Loaded += OnLoaded;
+            UpdateVisual();
+        }
 
         private static void OnVisualChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((AppletIcon)d).UpdateVisual();
 
@@ -79,10 +141,48 @@ namespace ClassicControlPanel.Views
             double size = IconSize;
             SetValue(CornerKey, new CornerRadius(size <= 16 ? 3 : size <= 32 ? 5 : 7));
             SetValue(GlyphMarginKey, new Thickness(size <= 16 ? 2 : size * 0.18));
+
+            UpdateShellImage();
         }
 
         private static Color Blend(Color a, Color b, double t) => Color.FromArgb(255,
             (byte)(a.R + (b.R - a.R) * t), (byte)(a.G + (b.G - a.G) * t), (byte)(a.B + (b.B - a.B) * t));
+    }
+
+    public sealed class LookupEntry
+    {
+        public string Key { get; set; }
+        public string Value { get; set; }
+    }
+
+    /// <summary>
+    /// Angle (degrees) → frozen RotateTransform about the element's center. Avoids bindings inside a
+    /// Transform, which lose their governing element when templated items are torn down.
+    /// </summary>
+    public sealed class AngleToRotateConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            var t = new System.Windows.Media.RotateTransform(value is double d ? d : 0);
+            t.Freeze();
+            return t;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+            throw new NotSupportedException();
+    }
+
+    /// <summary>Maps a string key to a string value declared in XAML (e.g. device kind → icon sources).</summary>
+    [System.Windows.Markup.ContentProperty(nameof(Entries))]
+    public sealed class LookupConverter : IValueConverter
+    {
+        public List<LookupEntry> Entries { get; } = new List<LookupEntry>();
+
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+            Entries.FirstOrDefault(e => string.Equals(e.Key, value as string, StringComparison.OrdinalIgnoreCase))?.Value;
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+            throw new NotSupportedException();
     }
 
     /// <summary>
@@ -102,18 +202,19 @@ namespace ClassicControlPanel.Views
         public double ItemWidth { get => (double)GetValue(ItemWidthProperty); set => SetValue(ItemWidthProperty, value); }
         public double ItemHeight { get => (double)GetValue(ItemHeightProperty); set => SetValue(ItemHeightProperty, value); }
 
+        // Small epsilon so a width of exactly n * ItemWidth (our own desired size) yields n columns.
         private int Columns(double width) =>
-            Math.Max(1, (int)Math.Floor((double.IsInfinity(width) ? ItemWidth * 3 : width) / ItemWidth));
+            Math.Max(1, (int)Math.Floor(((double.IsInfinity(width) ? ItemWidth * 3 : width) + 0.5) / ItemWidth));
 
         protected override Size MeasureOverride(Size available)
         {
             var itemSize = new Size(ItemWidth, ItemHeight);
             foreach (UIElement child in InternalChildren) child.Measure(itemSize);
             int count = InternalChildren.Count;
-            int cols = Columns(available.Width);
+            int cols = Math.Min(Columns(available.Width), Math.Max(1, count));
             int rows = (int)Math.Ceiling(count / (double)cols);
-            double width = double.IsInfinity(available.Width) ? cols * ItemWidth : available.Width;
-            return new Size(width, rows * ItemHeight);
+            // Report only the width the columns use, so the parent can center the grid.
+            return new Size(cols * ItemWidth, rows * ItemHeight);
         }
 
         protected override Size ArrangeOverride(Size finalSize)

@@ -2,7 +2,8 @@
   "version": "1.0",
   "categories": [
     {
-      "id": "system_security", "title": "System and Security", "icon": "shield", "accent": "#2E6FC0",
+      "id": "system_security", "icon_sources": [ "res:imageres.dll,-1028", "res:imageres.dll,-78" ],
+      "title": "System and Security", "icon": "shield", "accent": "#2E6FC0",
       "links": [
         { "text": "Review your computer's status", "applet": "action_center" },
         { "text": "Back up your computer", "applet": "backup_restore" },
@@ -10,34 +11,40 @@
       ]
     },
     {
-      "id": "network_internet", "title": "Network and Internet", "icon": "globe", "accent": "#2C8FC9",
+      "id": "network_internet", "icon_sources": [ "res:imageres.dll,-120" ], 
+      "title": "Network and Internet", "icon": "globe", "accent": "#2C8FC9",
       "links": [
         { "text": "View network status and tasks", "applet": "network_sharing" },
         { "text": "Choose homegroup and sharing options", "applet": "homegroup" }
       ]
     },
     {
-      "id": "hardware_sound", "title": "Hardware and Sound", "icon": "printer", "accent": "#5D6F86",
+      "id": "hardware_sound", "icon_sources": [ "clsid:{A8A91A66-3A7D-4424-8D24-04E180695C7A}", "res:imageres.dll,-26" ], 
+      "title": "Hardware and Sound", "icon": "printer", "accent": "#5D6F86",
       "links": [
         { "text": "View devices and printers", "applet": "devices_printers" },
-        { "text": "Add a device", "applet": "devices_printers" }
+        { "text": "Add a device", "applet": "devices_printers" },
+        { "text": "Connect to a projector", "applet": "display" }
       ]
     },
     {
-      "id": "programs", "title": "Programs", "icon": "programs", "accent": "#3D7F3A",
+      "id": "programs", "icon_sources": [ "res:imageres.dll,-87" ], 
+      "title": "Programs", "icon": "programs", "accent": "#3D7F3A",
       "links": [
         { "text": "Uninstall a program", "applet": "programs_features", "section": "Uninstall or change a program" }
       ]
     },
     {
-      "id": "user_accounts", "title": "User Accounts and Family Safety", "icon": "users", "accent": "#3A8D5A",
+      "id": "user_accounts", "icon_sources": [ "clsid:{60632754-c523-4b62-b45c-4172da012619}", "res:imageres.dll,-1029" ], 
+      "title": "User Accounts and Family Safety", "icon": "users", "accent": "#3A8D5A",
       "links": [
         { "text": "Add or remove user accounts", "applet": "user_accounts", "admin": true },
         { "text": "Set up parental controls for any user", "applet": "parental_controls", "admin": true }
       ]
     },
     {
-      "id": "appearance", "title": "Appearance and Personalization", "icon": "palette", "accent": "#7A4FB5",
+      "id": "appearance", "icon_sources": [ "clsid:{ED834ED6-4B5A-4bfe-8F11-A626DCB6A921}", "res:imageres.dll,-197" ], 
+      "title": "Appearance and Personalization", "icon": "palette", "accent": "#7A4FB5",
       "links": [
         { "text": "Change the theme", "applet": "personalization" },
         { "text": "Change desktop background", "applet": "personalization", "section": "Desktop Background" },
@@ -45,14 +52,15 @@
       ]
     },
     {
-      "id": "clock_region", "title": "Clock, Language, and Region", "icon": "clock", "accent": "#2D7FB8",
+      "id": "clock_region", "icon_sources": [ "res:imageres.dll,-144" ], 
+      "title": "Clock, Language, and Region", "icon": "clock", "accent": "#2D7FB8",
       "links": [
-        { "text": "Change keyboards or other input methods", "applet": "region", "section": "Keyboards and Languages" },
-        { "text": "Change date, time, or number formats", "applet": "region", "section": "Formats" }
+        { "text": "Change keyboards or other input methods", "applet": "region", "section": "Keyboards and Languages" }
       ]
     },
     {
-      "id": "ease_of_access", "title": "Ease of Access", "icon": "access", "accent": "#1F7FC4",
+      "id": "ease_of_access", "icon_sources": [ "clsid:{D555645E-D4F8-4c29-A827-D93C859C4F2A}", "res:imageres.dll,-86" ], 
+      "title": "Ease of Access", "icon": "access", "accent": "#1F7FC4",
       "links": [
         { "text": "Let Windows suggest settings", "applet": "ease_of_access" },
         { "text": "Optimize visual display", "applet": "ease_of_access", "section": "Make the computer easier to see" }
@@ -62,7 +70,8 @@
 
   "applets": [
     {
-      "id": "action_center", "name": "Action Center", "categories": [ "system_security" ], "view": "Generic",
+      "id": "action_center", "icon_sources": [ "clsid:{BB64F8A7-BEE7-4E1A-AB8D-7D8273F7FDB6}", "res:imageres.dll,-78" ], 
+      "name": "Action Center", "categories": [ "system_security" ], "view": "Generic",
       "heading": "Review recent messages and resolve problems", "icon": "flag", "accent": "#2E6FC0",
       "description": "Action Center has detected the security products below. Change User Account Control settings to control how you are notified about changes to your computer.",
       "keywords": [ "security", "uac", "user account control", "antivirus", "maintenance", "messages" ],
@@ -75,7 +84,8 @@
       "see_also": [ "backup_restore", "windows_update", "performance" ]
     },
     {
-      "id": "admin_tools", "name": "Administrative Tools", "categories": [ "system_security" ], "view": "Generic",
+      "id": "admin_tools", "icon_sources": [ "clsid:{D20EA4E1-3957-11d2-A40B-0C5020524153}", "res:imageres.dll,-114" ], 
+      "name": "Administrative Tools", "categories": [ "system_security" ], "view": "Generic",
       "heading": "Administrative Tools", "icon": "wrench", "accent": "#6A7A8C",
       "description": "Tools for system administrators and advanced users.",
       "keywords": [ "services", "event viewer", "computer management", "task scheduler", "mmc", "disk" ],
@@ -87,7 +97,8 @@
       "see_also": [ "system", "device_manager" ]
     },
     {
-      "id": "autoplay", "name": "AutoPlay", "categories": [ "hardware_sound" ], "view": "Generic",
+      "id": "autoplay", "icon_sources": [ "clsid:{9C60DE1E-E5FC-40f4-A487-460851A8D915}", "res:autoplay.dll,-1" ], 
+      "name": "AutoPlay", "categories": [ "hardware_sound" ], "view": "Generic",
       "heading": "Choose what happens when you insert each type of media or device", "icon": "play", "accent": "#2F8B4A",
       "description": "AutoPlay can start a program automatically when you insert a CD, DVD, USB drive or other removable media.",
       "keywords": [ "cd", "dvd", "usb", "media", "autorun" ],
@@ -98,7 +109,8 @@
       "see_also": [ "default_programs" ]
     },
     {
-      "id": "backup_restore", "name": "Backup and Restore", "categories": [ "system_security" ], "view": "Generic",
+      "id": "backup_restore", "icon_sources": [ "clsid:{B98A2BEA-7D42-4558-8BD1-832F41BAC6FD}", "res:sdcpl.dll,-1" ], 
+      "name": "Backup and Restore", "categories": [ "system_security" ], "view": "Generic",
       "heading": "Back up or restore your files", "icon": "backup", "accent": "#3B7D3B",
       "description": "Create restore points and back up your files. Windows Backup runs in its own window.",
       "keywords": [ "backup", "restore", "system protection", "restore point", "system image" ],
@@ -110,7 +122,8 @@
       "see_also": [ "recovery", "action_center" ]
     },
     {
-      "id": "bitlocker", "name": "BitLocker Drive Encryption", "categories": [ "system_security" ], "view": "Generic",
+      "id": "bitlocker", "icon_sources": [ "clsid:{D9EF8727-CAC2-4e60-809E-86F80A666C91}", "res:imageres.dll,-1031" ], 
+      "name": "BitLocker Drive Encryption", "categories": [ "system_security" ], "view": "Generic",
       "heading": "Help protect your files and folders by encrypting your drives", "icon": "lock", "accent": "#8A6D2F",
       "description": "BitLocker Drive Encryption helps prevent unauthorized access to files stored on the drives shown below.",
       "keywords": [ "encryption", "encrypt", "tpm", "drive" ],
@@ -123,7 +136,8 @@
       "notice_when": "!Pro"
     },
     {
-      "id": "color_management", "name": "Color Management", "categories": [ "appearance" ], "view": "Generic",
+      "id": "color_management", "icon_sources": [ "clsid:{B2C761C6-29BC-4f19-9251-E6195265BAF1}", "res:colorcpl.exe,-5" ], 
+      "name": "Color Management", "categories": [ "appearance" ], "view": "Generic",
       "heading": "Color Management", "icon": "colors", "accent": "#B5552F",
       "description": "Color profiles installed on this computer for displays, printers and scanners.",
       "keywords": [ "icc", "icm", "profile", "calibrate", "color" ],
@@ -131,7 +145,8 @@
       "see_also": [ "display" ]
     },
     {
-      "id": "credential_manager", "name": "Credential Manager", "categories": [ "user_accounts" ], "view": "Generic",
+      "id": "credential_manager", "icon_sources": [ "clsid:{1206F5F1-0569-412C-8FEC-3204630DFB70}", "res:imageres.dll,-5360" ], 
+      "name": "Credential Manager", "categories": [ "user_accounts" ], "view": "Generic",
       "heading": "Store credentials for automatic logon", "icon": "key", "accent": "#B08A1E",
       "description": "Use Credential Manager to store credentials, such as user names and passwords, that you use to log on to websites or other computers on a network.",
       "keywords": [ "password", "credentials", "vault", "logon", "windows credentials" ],
@@ -139,7 +154,8 @@
       "see_also": [ "user_accounts" ]
     },
     {
-      "id": "date_time", "name": "Date and Time", "categories": [ "clock_region" ], "view": "Custom", "custom_view": "DateTime",
+      "id": "date_time", "icon_sources": [ "clsid:{E2E7934B-DCE5-43C4-9576-7FE4F75E7480}", "res:shell32.dll,-16741" ], 
+      "name": "Date and Time", "categories": [ "clock_region" ], "view": "Custom", "custom_view": "DateTime",
       "heading": "Date and Time", "icon": "clock", "accent": "#2D7FB8",
       "description": "Set the date, time, and time zone.",
       "keywords": [ "clock", "time zone", "daylight", "ntp", "internet time", "calendar" ],
@@ -151,7 +167,8 @@
       ]
     },
     {
-      "id": "default_programs", "name": "Default Programs", "categories": [ "programs" ], "view": "Generic",
+      "id": "default_programs", "icon_sources": [ "clsid:{17cd9488-1228-4b2f-88ce-4298e93e0966}", "res:imageres.dll,-24" ], 
+      "name": "Default Programs", "categories": [ "programs" ], "view": "Generic",
       "heading": "Choose the programs that Windows uses by default", "icon": "defaults", "accent": "#3E7FBF",
       "description": "These are the programs that open each file type and protocol for your account.",
       "keywords": [ "file association", "open with", "extension", "protocol", "browser" ],
@@ -165,7 +182,8 @@
       "notice_when": "Win8"
     },
     {
-      "id": "desktop_gadgets", "name": "Desktop Gadgets", "categories": [ "appearance", "programs" ], "view": "Generic",
+      "id": "desktop_gadgets", "icon_sources": [ "clsid:{37efd44d-ef8d-41b1-940d-96973a50e9e0}", "res:imageres.dll,-5308" ], 
+      "name": "Desktop Gadgets", "categories": [ "appearance", "programs" ], "view": "Generic",
       "heading": "Desktop Gadgets", "icon": "gadget", "accent": "#5D6F86",
       "description": "Gadgets are mini-programs that sit on your desktop.",
       "keywords": [ "gadget", "sidebar", "widget" ],
@@ -174,7 +192,8 @@
       "notice_when": "Win8"
     },
     {
-      "id": "device_manager", "name": "Device Manager", "categories": [ "hardware_sound", "system_security" ], "view": "Generic",
+      "id": "device_manager", "icon_sources": [ "clsid:{74246bfc-4c96-11d0-abef-0020af6b0b7a}", "res:devmgr.dll,-201" ], 
+      "name": "Device Manager", "categories": [ "hardware_sound", "system_security" ], "view": "Generic",
       "heading": "Device Manager", "icon": "chip", "accent": "#5D6F86",
       "description": "Hardware installed on this computer, grouped by type. Devices with a problem are shown in red.",
       "keywords": [ "driver", "hardware", "device", "problem", "pnp" ],
@@ -182,7 +201,8 @@
       "see_also": [ "devices_printers", "system" ]
     },
     {
-      "id": "devices_printers", "name": "Devices and Printers", "categories": [ "hardware_sound" ], "view": "Generic",
+      "id": "devices_printers", "icon_sources": [ "clsid:{A8A91A66-3A7D-4424-8D24-04E180695C7A}", "res:DeviceCenter.dll,-1" ], 
+      "name": "Devices and Printers", "categories": [ "hardware_sound" ], "view": "Generic",
       "heading": "Devices and Printers", "icon": "printer", "accent": "#5D6F86",
       "description": "Devices and printers connected to this computer.",
       "keywords": [ "printer", "scanner", "bluetooth", "device", "fax", "default printer" ],
@@ -194,7 +214,8 @@
       "see_also": [ "device_manager", "mouse", "keyboard", "sound" ]
     },
     {
-      "id": "display", "name": "Display", "categories": [ "appearance" ], "view": "Custom", "custom_view": "Display",
+      "id": "display", "icon_sources": [ "clsid:{C555438B-3C23-4769-A71F-B6D3D9B6053A}", "res:imageres.dll,-109" ], 
+      "name": "Display", "categories": [ "appearance" ], "view": "Custom", "custom_view": "Display",
       "heading": "Change the appearance of your display", "icon": "monitor", "accent": "#3A72C0",
       "description": "Adjust screen resolution, orientation, refresh rate and text size.",
       "keywords": [ "resolution", "screen", "monitor", "dpi", "text size", "cleartype", "refresh rate", "orientation" ],
@@ -206,7 +227,8 @@
       "see_also": [ "personalization", "fonts" ]
     },
     {
-      "id": "ease_of_access", "name": "Ease of Access Center", "categories": [ "ease_of_access" ], "view": "Generic",
+      "id": "ease_of_access", "icon_sources": [ "clsid:{D555645E-D4F8-4c29-A827-D93C859C4F2A}", "res:imageres.dll,-86" ], 
+      "name": "Ease of Access Center", "categories": [ "ease_of_access" ], "view": "Generic",
       "heading": "Make your computer easier to use", "icon": "access", "accent": "#1F7FC4",
       "description": "Quick access to common tools and settings that make the computer easier to see, hear and use.",
       "keywords": [ "accessibility", "magnifier", "narrator", "on-screen keyboard", "high contrast", "animations" ],
@@ -219,7 +241,8 @@
       "see_also": [ "speech", "mouse", "keyboard" ]
     },
     {
-      "id": "folder_options", "name": "Folder Options", "categories": [ "appearance" ], "view": "Generic",
+      "id": "folder_options", "icon_sources": [ "clsid:{6DFD7C5C-2451-11d3-A299-00C04F8EF6AF}", "res:imageres.dll,-166" ], 
+      "name": "Folder Options", "categories": [ "appearance" ], "view": "Generic",
       "heading": "Folder Options", "icon": "folder", "accent": "#C8962B",
       "description": "Change how files and folders are displayed and how folders open.",
       "keywords": [ "hidden files", "file extensions", "explorer", "navigation pane", "check boxes" ],
@@ -230,7 +253,8 @@
       "see_also": [ "default_programs" ]
     },
     {
-      "id": "fonts", "name": "Fonts", "categories": [ "appearance" ], "view": "Generic",
+      "id": "fonts", "icon_sources": [ "clsid:{93412589-74D4-4E4E-AD0E-E0CB621440FD}", "clsid:{BD84B380-8CA2-1069-AB1D-08000948F534}", "res:imageres.dll,-77" ], 
+      "name": "Fonts", "categories": [ "appearance" ], "view": "Generic",
       "heading": "Preview, delete, or show and hide fonts", "icon": "font", "accent": "#C7442B",
       "description": "Fonts installed on this computer, and font smoothing settings.",
       "keywords": [ "font", "cleartype", "typeface", "smoothing" ],
@@ -241,7 +265,8 @@
       "see_also": [ "display", "personalization" ]
     },
     {
-      "id": "homegroup", "name": "HomeGroup", "categories": [ "network_internet" ], "view": "Generic",
+      "id": "homegroup", "icon_sources": [ "clsid:{67CA7650-96E6-4FDD-BB43-A8E774F73A57}", "res:shell32.dll,-259" ], 
+      "name": "HomeGroup", "categories": [ "network_internet" ], "view": "Generic",
       "heading": "Share with other home computers", "icon": "home", "accent": "#2C8FC9",
       "description": "HomeGroup shares pictures, music, videos, documents and printers between computers on a home network.",
       "keywords": [ "homegroup", "sharing", "home network" ],
@@ -251,7 +276,8 @@
       "see_also": [ "network_sharing" ]
     },
     {
-      "id": "internet_options", "name": "Internet Options", "categories": [ "network_internet" ], "view": "Generic",
+      "id": "internet_options", "icon_sources": [ "clsid:{A3DD4F92-658A-410F-84FD-6FBBBEF2FFFE}", "res:shell32.dll,-512" ], 
+      "name": "Internet Options", "categories": [ "network_internet" ], "view": "Generic",
       "heading": "Internet Properties", "icon": "globe", "accent": "#2C8FC9",
       "description": "Change your home page, proxy server and browsing history settings. These WinINet settings apply to every program that uses them.",
       "keywords": [ "proxy", "home page", "browser", "lan settings", "pac", "browsing history" ],
@@ -263,7 +289,8 @@
       "see_also": [ "network_sharing" ]
     },
     {
-      "id": "keyboard", "name": "Keyboard", "categories": [ "hardware_sound" ], "view": "Generic",
+      "id": "keyboard", "icon_sources": [ "clsid:{725BE8F7-668E-4C7B-8F90-46BDB0936430}", "res:ddores.dll,-2210" ], 
+      "name": "Keyboard", "categories": [ "hardware_sound" ], "view": "Generic",
       "heading": "Keyboard Properties", "icon": "keyboard", "accent": "#5D6F86",
       "description": "Change keyboard repeat and cursor blink settings.",
       "keywords": [ "repeat", "delay", "cursor blink", "typing" ],
@@ -271,14 +298,16 @@
       "see_also": [ "region", "ease_of_access" ]
     },
     {
-      "id": "location_sensors", "name": "Location and Other Sensors", "categories": [ "hardware_sound" ], "view": "Generic",
+      "id": "location_sensors", "icon_sources": [ "clsid:{E9950154-C418-419e-A90A-20C5287AE24B}", "res:ddores.dll,-2440" ], 
+      "name": "Location and Other Sensors", "categories": [ "hardware_sound" ], "view": "Generic",
       "heading": "Location and Other Sensors", "icon": "pin", "accent": "#2E8B57",
       "description": "Choose whether programs can use location information on this computer.",
       "keywords": [ "location", "gps", "sensors", "privacy" ],
       "see_also": [ "region" ]
     },
     {
-      "id": "mouse", "name": "Mouse", "categories": [ "hardware_sound" ], "view": "Custom", "custom_view": "Mouse",
+      "id": "mouse", "icon_sources": [ "clsid:{6C8EEC18-8D75-41B2-A177-8831D59D2D50}", "res:ddores.dll,-2212" ], 
+      "name": "Mouse", "categories": [ "hardware_sound" ], "view": "Custom", "custom_view": "Mouse",
       "heading": "Mouse Properties", "icon": "mouse", "accent": "#5D6F86",
       "description": "Change button configuration, double-click speed, pointer options and wheel settings.",
       "keywords": [ "pointer", "double-click", "wheel", "scroll", "buttons", "left-handed", "trails" ],
@@ -289,7 +318,8 @@
       ]
     },
     {
-      "id": "network_sharing", "name": "Network and Sharing Center", "categories": [ "network_internet" ], "view": "Generic",
+      "id": "network_sharing", "icon_sources": [ "clsid:{8E908FC9-BECC-40f6-915B-F4CA0E70D03D}", "res:imageres.dll,-120" ], 
+      "name": "Network and Sharing Center", "categories": [ "network_internet" ], "view": "Generic",
       "heading": "View your basic network information and set up connections", "icon": "network", "accent": "#2C8FC9",
       "description": "Active networks and the network adapters on this computer.",
       "keywords": [ "network", "wifi", "ethernet", "adapter", "ip address", "dns", "connection" ],
@@ -301,14 +331,16 @@
       "see_also": [ "internet_options", "windows_firewall", "homegroup" ]
     },
     {
-      "id": "notification_icons", "name": "Notification Area Icons", "categories": [ "appearance" ], "view": "Generic",
+      "id": "notification_icons", "icon_sources": [ "clsid:{05d7b0f4-2121-4eff-bf6b-ed3f69b894d9}", "res:imageres.dll,-80" ], 
+      "name": "Notification Area Icons", "categories": [ "appearance" ], "view": "Generic",
       "heading": "Select which icons and notifications appear on the taskbar", "icon": "tray", "accent": "#3A72C0",
       "description": "Control which icons appear in the notification area and how the clock is shown.",
       "keywords": [ "tray", "system tray", "notification area", "clock", "icons" ],
       "see_also": [ "taskbar" ]
     },
     {
-      "id": "parental_controls", "name": "Parental Controls", "categories": [ "user_accounts" ], "view": "Generic",
+      "id": "parental_controls", "icon_sources": [ "clsid:{96AE8D84-A250-4520-95A5-A47A7E3C548B}", "res:imageres.dll,-5380" ], 
+      "name": "Parental Controls", "categories": [ "user_accounts" ], "view": "Generic",
       "heading": "Choose a user and set up Parental Controls", "icon": "users", "accent": "#3A8D5A",
       "description": "Parental Controls limit the hours, games and programs a child account can use.",
       "keywords": [ "family", "child", "time limits", "family safety" ],
@@ -318,7 +350,8 @@
       "see_also": [ "user_accounts" ]
     },
     {
-      "id": "performance", "name": "Performance Information and Tools", "categories": [ "system_security" ], "view": "Generic",
+      "id": "performance", "icon_sources": [ "clsid:{78F3955E-3B90-4184-BD14-5397C15F1EFC}", "res:imageres.dll,-150" ], 
+      "name": "Performance Information and Tools", "categories": [ "system_security" ], "view": "Generic",
       "heading": "Rate and improve your computer's performance", "icon": "gauge", "accent": "#2E6FC0",
       "description": "The Windows Experience Index assesses key system components. You can also adjust visual effects and processor scheduling.",
       "keywords": [ "experience index", "winsat", "visual effects", "performance", "animations", "advanced system settings" ],
@@ -329,7 +362,8 @@
       "see_also": [ "system", "power_options", "action_center" ]
     },
     {
-      "id": "personalization", "name": "Personalization", "categories": [ "appearance" ], "view": "Generic",
+      "id": "personalization", "icon_sources": [ "clsid:{ED834ED6-4B5A-4bfe-8F11-A626DCB6A921}", "res:imageres.dll,-197" ], 
+      "name": "Personalization", "categories": [ "appearance" ], "view": "Generic",
       "heading": "Change the visuals and sounds on your computer", "icon": "palette", "accent": "#7A4FB5",
       "description": "Change the desktop background, window color, screen saver and desktop icons.",
       "keywords": [ "background", "wallpaper", "screen saver", "theme", "desktop icons", "dark mode", "transparency" ],
@@ -342,7 +376,8 @@
       "see_also": [ "display", "taskbar", "ease_of_access" ]
     },
     {
-      "id": "power_options", "name": "Power Options", "categories": [ "system_security", "hardware_sound" ], "view": "Generic",
+      "id": "power_options", "icon_sources": [ "clsid:{025A5937-A6BE-4686-A844-36FE4BEC8B6D}", "res:ddores.dll,-2143" ], 
+      "name": "Power Options", "categories": [ "system_security", "hardware_sound" ], "view": "Generic",
       "heading": "Select a power plan", "icon": "battery", "accent": "#3B8D3B",
       "description": "Power plans control how your computer uses power. Changes to the plan settings apply to the active plan.",
       "keywords": [ "power plan", "sleep", "hibernate", "lid", "power button", "battery", "display off" ],
@@ -355,7 +390,8 @@
       "notice_when": "S0ix"
     },
     {
-      "id": "programs_features", "name": "Programs and Features", "categories": [ "programs" ], "view": "Generic",
+      "id": "programs_features", "icon_sources": [ "clsid:{7b81be6a-ce2b-4676-a29e-eb907a5126c5}", "res:imageres.dll,-87" ], 
+      "name": "Programs and Features", "categories": [ "programs" ], "view": "Generic",
       "heading": "Uninstall or change a program", "icon": "programs", "accent": "#3D7F3A",
       "description": "To uninstall a program, click Uninstall next to it in the list.",
       "keywords": [ "uninstall", "remove", "add or remove programs", "updates", "windows features", "optional features" ],
@@ -367,14 +403,16 @@
       "see_also": [ "default_programs", "windows_update" ]
     },
     {
-      "id": "recovery", "name": "Recovery", "categories": [ "system_security" ], "view": "Generic",
+      "id": "recovery", "icon_sources": [ "clsid:{9FE63AFD-59CF-4419-9775-ABCC3849F861}", "res:imageres.dll,-1022" ], 
+      "name": "Recovery", "categories": [ "system_security" ], "view": "Generic",
       "heading": "Restore this computer to an earlier point in time", "icon": "restore", "accent": "#3B7D3B",
       "description": "Use System Restore, the Windows Recovery Environment and the system repair tools.",
       "keywords": [ "system restore", "recovery", "winre", "repair", "sfc", "dism" ],
       "see_also": [ "backup_restore", "troubleshooting" ]
     },
     {
-      "id": "region", "name": "Region and Language", "categories": [ "clock_region" ], "view": "Generic",
+      "id": "region", "icon_sources": [ "clsid:{62D8ED13-C9D0-4CE8-A914-47DD628FB1B0}", "res:imageres.dll,-144" ], 
+      "name": "Region and Language", "categories": [ "clock_region" ], "view": "Generic",
       "heading": "Region and Language", "icon": "globe", "accent": "#2D7FB8",
       "description": "Change date, time and number formats, your location, and keyboards or input languages.",
       "keywords": [ "format", "date format", "currency", "decimal", "language", "keyboard layout", "location", "locale" ],
@@ -386,7 +424,8 @@
       "see_also": [ "date_time", "keyboard" ]
     },
     {
-      "id": "sound", "name": "Sound", "categories": [ "hardware_sound" ], "view": "Custom", "custom_view": "Sound",
+      "id": "sound", "icon_sources": [ "clsid:{F2DDFC82-8F12-4CDD-B7DC-D4FE1425AA4D}", "res:ddores.dll,-2011" ], 
+      "name": "Sound", "categories": [ "hardware_sound" ], "view": "Custom", "custom_view": "Sound",
       "heading": "Sound", "icon": "speaker", "accent": "#5D6F86",
       "description": "Manage audio devices, change sound schemes and communications behavior.",
       "keywords": [ "audio", "volume", "speakers", "microphone", "sound scheme", "playback", "recording" ],
@@ -397,7 +436,8 @@
       ]
     },
     {
-      "id": "speech", "name": "Speech Recognition", "categories": [ "ease_of_access" ], "view": "Generic",
+      "id": "speech", "icon_sources": [ "clsid:{58E3C745-D971-4081-9034-86E34B30836A}", "res:ddores.dll,-2014" ], 
+      "name": "Speech Recognition", "categories": [ "ease_of_access" ], "view": "Generic",
       "heading": "Text to Speech", "icon": "mic", "accent": "#1F7FC4",
       "description": "Choose the voice and speed used by programs that read text aloud.",
       "keywords": [ "speech", "voice", "text to speech", "tts", "narrator" ],
@@ -405,7 +445,8 @@
       "see_also": [ "ease_of_access" ]
     },
     {
-      "id": "system", "name": "System", "categories": [ "system_security" ], "view": "Custom", "custom_view": "System",
+      "id": "system", "icon_sources": [ "clsid:{BB06C0E4-D293-4f75-8A90-CB05B6477EEE}", "res:imageres.dll,-149" ], 
+      "name": "System", "categories": [ "system_security" ], "view": "Custom", "custom_view": "System",
       "heading": "View basic information about your computer", "icon": "computer", "accent": "#3A72C0",
       "description": "Windows edition, processor, memory, computer name and activation.",
       "keywords": [ "computer name", "ram", "processor", "remote desktop", "remote assistance", "activation", "about" ],
@@ -416,7 +457,8 @@
       ]
     },
     {
-      "id": "taskbar", "name": "Taskbar and Start Menu", "categories": [ "appearance" ], "view": "Generic",
+      "id": "taskbar", "icon_sources": [ "clsid:{0DF44EAA-FF21-4412-828E-260A8728E7F1}", "res:imageres.dll,-80" ], 
+      "name": "Taskbar and Start Menu", "categories": [ "appearance" ], "view": "Generic",
       "heading": "Taskbar and Start Menu Properties", "icon": "taskbar", "accent": "#3A72C0",
       "description": "Customize the taskbar and Start menu.",
       "keywords": [ "taskbar", "start menu", "auto-hide", "combine", "peek", "jump list", "widgets", "alignment" ],
@@ -427,14 +469,16 @@
       "see_also": [ "notification_icons", "personalization" ]
     },
     {
-      "id": "troubleshooting", "name": "Troubleshooting", "categories": [ "system_security" ], "view": "Generic",
+      "id": "troubleshooting", "icon_sources": [ "clsid:{C58C4893-3BE0-4B45-ABB5-A63E4B8C8651}", "res:DiagCpl.dll,-1" ], 
+      "name": "Troubleshooting", "categories": [ "system_security" ], "view": "Generic",
       "heading": "Troubleshoot computer problems", "icon": "help", "accent": "#2E6FC0",
       "description": "Run built-in repair tools to fix common problems.",
       "keywords": [ "troubleshoot", "fix", "repair", "problem", "diagnose", "memory" ],
       "see_also": [ "recovery", "action_center" ]
     },
     {
-      "id": "user_accounts", "name": "User Accounts", "categories": [ "user_accounts" ], "view": "Generic",
+      "id": "user_accounts", "icon_sources": [ "clsid:{60632754-c523-4b62-b45c-4172da012619}", "res:imageres.dll,-1029" ], 
+      "name": "User Accounts", "categories": [ "user_accounts" ], "view": "Generic",
       "heading": "Make changes to your user account", "icon": "user", "accent": "#3A8D5A",
       "description": "Your account and the other accounts on this computer.",
       "keywords": [ "account", "user", "password", "administrator", "picture", "uac" ],
@@ -446,14 +490,16 @@
       "see_also": [ "credential_manager", "parental_controls" ]
     },
     {
-      "id": "windows_defender", "name": "Windows Defender", "categories": [ "system_security" ], "view": "Generic",
+      "id": "windows_defender", "icon_sources": [ "clsid:{D8559EB9-20C0-410E-BEDA-7ED416AECC2A}", "res:imageres.dll,-1028" ], 
+      "name": "Windows Defender", "categories": [ "system_security" ], "view": "Generic",
       "heading": "Windows Defender", "icon": "castle", "accent": "#2E6FC0",
       "description": "Protection against spyware and other potentially unwanted software.",
       "keywords": [ "antivirus", "spyware", "malware", "defender", "real-time protection" ],
       "see_also": [ "action_center", "windows_firewall" ]
     },
     {
-      "id": "windows_firewall", "name": "Windows Firewall", "categories": [ "system_security", "network_internet" ], "view": "Generic",
+      "id": "windows_firewall", "icon_sources": [ "clsid:{4026492F-2F69-46B8-B9BF-5654FC07E423}", "res:FirewallControlPanel.dll,-1" ], 
+      "name": "Windows Firewall", "categories": [ "system_security", "network_internet" ], "view": "Generic",
       "heading": "Help protect your computer with Windows Firewall", "icon": "firewall", "accent": "#B5552F",
       "description": "Windows Firewall can help prevent hackers or malicious software from gaining access to your computer through the Internet or a network. Changes are applied with netsh.exe.",
       "keywords": [ "firewall", "ports", "block", "network profile", "netsh" ],
@@ -464,7 +510,8 @@
       "see_also": [ "action_center", "network_sharing" ]
     },
     {
-      "id": "windows_update", "name": "Windows Update", "categories": [ "system_security" ], "view": "Generic",
+      "id": "windows_update", "icon_sources": [ "clsid:{36eef7db-88ad-4e81-ad49-0e313f0c35f8}", "res:imageres.dll,-1401" ], 
+      "name": "Windows Update", "categories": [ "system_security" ], "view": "Generic",
       "heading": "Change settings", "icon": "update", "accent": "#2E6FC0",
       "description": "Choose how Windows can install updates. These settings are written as Windows Update policies.",
       "keywords": [ "update", "patch", "automatic updates", "hotfix" ],

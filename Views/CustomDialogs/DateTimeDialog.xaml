@@ -72,11 +72,9 @@
                                 </ItemsControl.ItemsSource>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Grid Width="124" Height="124">
+                                        <Grid Width="124" Height="124" RenderTransformOrigin="0.5,0.5"
+                                              RenderTransform="{Binding Converter={StaticResource AngleToRotate}}">
                                             <Rectangle Width="3" Height="9" Fill="#3B5378" VerticalAlignment="Top" Margin="0,6,0,0" />
-                                            <Grid.RenderTransform>
-                                                <RotateTransform Angle="{Binding}" CenterX="62" CenterY="62" />
-                                            </Grid.RenderTransform>
                                         </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>

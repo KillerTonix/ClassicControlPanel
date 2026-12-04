@@ -30,6 +30,8 @@ namespace ClassicControlPanel.ViewModels
         public string Name => Definition.Name;
         public string IconKey => Definition.Icon;
         public string Accent => Definition.Accent;
+        public string IconId => Definition.Id;
+        public IList<string> IconSources => Definition.IconSources;
         public string Description => Definition.Description;
         public ICommand OpenCommand { get; }
     }
@@ -47,6 +49,9 @@ namespace ClassicControlPanel.ViewModels
         public string Title => Definition.Title;
         public string IconKey => Definition.Icon;
         public string Accent => Definition.Accent;
+        /// <summary>Override-file name; prefixed so it cannot collide with an applet of the same id.</summary>
+        public string IconId => "category." + Definition.Id;
+        public IList<string> IconSources => Definition.IconSources;
         public List<TaskLinkViewModel> Links { get; }
         public ICommand OpenCommand { get; }
     }

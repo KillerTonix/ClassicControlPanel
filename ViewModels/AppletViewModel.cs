@@ -63,6 +63,8 @@ namespace ClassicControlPanel.ViewModels
         public string Description => Definition.Description;
         public string IconKey => Definition.Icon;
         public string Accent => Definition.Accent;
+        public string IconId => Definition.Id;
+        public IList<string> IconSources => Definition.IconSources;
 
         public ObservableCollection<SettingSectionViewModel> Sections { get; } = new ObservableCollection<SettingSectionViewModel>();
         public ObservableCollection<string> Banners { get; } = new ObservableCollection<string>();

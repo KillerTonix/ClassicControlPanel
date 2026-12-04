@@ -25,7 +25,7 @@
             </Grid.RowDefinitions>
 
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-                <StackPanel Margin="26,16,26,20" HorizontalAlignment="Left" MaxWidth="760">
+                <StackPanel Margin="26,16,26,20" MaxWidth="700">
                     <TextBlock Text="Change the appearance of your display" Style="{StaticResource PageTitleText}" />
 
                     <!-- Monitor layout -->

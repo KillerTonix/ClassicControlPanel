@@ -62,9 +62,14 @@ namespace ClassicControlPanel.Models
             Applets = Applets ?? new List<AppletDefinition>();
             Settings = Settings ?? new List<CatalogItem>();
 
-            foreach (var c in Categories) c.Links = c.Links ?? new List<TaskLink>();
+            foreach (var c in Categories)
+            {
+                c.Links = c.Links ?? new List<TaskLink>();
+                c.IconSources = c.IconSources ?? new List<string>();
+            }
             foreach (var a in Applets)
             {
+                a.IconSources = a.IconSources ?? new List<string>();
                 a.Categories = a.Categories ?? new List<string>();
                 a.Keywords = a.Keywords ?? new List<string>();
                 a.Tasks = a.Tasks ?? new List<TaskLink>();
@@ -109,6 +114,8 @@ namespace ClassicControlPanel.Models
         [DataMember(Name = "title")] public string Title { get; set; }
         [DataMember(Name = "icon")] public string Icon { get; set; }
         [DataMember(Name = "accent")] public string Accent { get; set; }
+        /// <summary>Genuine Windows icon sources, tried in order (see ShellIconService).</summary>
+        [DataMember(Name = "icon_sources")] public List<string> IconSources { get; set; }
         [DataMember(Name = "links")] public List<TaskLink> Links { get; set; }
     }
 
@@ -135,6 +142,8 @@ namespace ClassicControlPanel.Models
         [DataMember(Name = "custom_view")] public string CustomView { get; set; }
         [DataMember(Name = "icon")] public string Icon { get; set; }
         [DataMember(Name = "accent")] public string Accent { get; set; }
+        /// <summary>Genuine Windows icon sources, tried in order (see ShellIconService).</summary>
+        [DataMember(Name = "icon_sources")] public List<string> IconSources { get; set; }
         [DataMember(Name = "keywords")] public List<string> Keywords { get; set; }
         [DataMember(Name = "tasks")] public List<TaskLink> Tasks { get; set; }
         [DataMember(Name = "see_also")] public List<string> SeeAlso { get; set; }

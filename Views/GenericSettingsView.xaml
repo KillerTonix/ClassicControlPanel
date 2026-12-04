@@ -31,9 +31,9 @@
             </Grid.RowDefinitions>
 
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-                <StackPanel Margin="26,16,26,20" MaxWidth="920" HorizontalAlignment="Left">
+                <StackPanel Margin="26,16,26,20" MaxWidth="700">
                     <DockPanel Margin="0,0,0,4">
-                        <v:AppletIcon DockPanel.Dock="Left" IconSize="32" IconKey="{Binding IconKey}" Accent="{Binding Accent}"
+                        <v:AppletIcon DockPanel.Dock="Left" IconSize="32" IconId="{Binding IconId}" IconSources="{Binding IconSources}" IconKey="{Binding IconKey}" Accent="{Binding Accent}"
                                       Margin="0,0,12,0" VerticalAlignment="Top" />
                         <StackPanel>
                             <TextBlock Text="{Binding Heading}" Style="{StaticResource PageTitleText}" Margin="0,2,0,4" />

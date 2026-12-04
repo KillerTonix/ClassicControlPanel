@@ -41,7 +41,7 @@
             </Grid.RowDefinitions>
 
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-                <StackPanel Margin="26,16,26,20" MaxWidth="820" HorizontalAlignment="Left">
+                <StackPanel Margin="26,16,26,20" MaxWidth="700">
                     <TextBlock Text="View basic information about your computer" Style="{StaticResource PageTitleText}" />
 
                     <TextBlock Text="Loading system information…" Foreground="{StaticResource Win7.GrayTextBrush}"

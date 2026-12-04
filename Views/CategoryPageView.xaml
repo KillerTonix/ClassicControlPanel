@@ -29,7 +29,7 @@
         </Border>
 
         <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Focusable="False">
-            <StackPanel Margin="26,20,26,20" MaxWidth="880" HorizontalAlignment="Left">
+            <StackPanel Margin="26,20,26,20" MaxWidth="680">
                 <TextBlock Text="{Binding ResultSummary}" Style="{StaticResource GrayText}" Margin="0,0,0,14"
                            Visibility="{Binding ResultSummary, Converter={StaticResource NullToVis}}" />
                 <TextBlock Text="{Binding EmptyText}" FontSize="13" Margin="0,4,0,0"
@@ -45,7 +45,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Button Style="{StaticResource IconItemButton}" Padding="2" VerticalAlignment="Top"
                                         Command="{Binding Tile.OpenCommand}" CommandParameter="{Binding Tile.Id}">
-                                    <v:AppletIcon IconSize="48" IconKey="{Binding Tile.IconKey}" Accent="{Binding Tile.Accent}" />
+                                    <v:AppletIcon IconSize="48" IconId="{Binding Tile.IconId}" IconSources="{Binding Tile.IconSources}" IconKey="{Binding Tile.IconKey}" Accent="{Binding Tile.Accent}" />
                                 </Button>
                                 <StackPanel Grid.Column="1" Margin="10,3,0,0">
                                     <Button Style="{StaticResource AppletTitleLink}" Content="{Binding Tile.Name}"

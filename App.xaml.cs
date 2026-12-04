@@ -39,7 +39,13 @@ namespace ClassicControlPanel
             }
 
             var viewModel = new MainViewModel(catalog);
-            var window = new MainWindow { DataContext = viewModel };
+            var window = new MainWindow
+            {
+                DataContext = viewModel,
+                // Genuine Control Panel icon for the caption and taskbar (null keeps the default).
+                Icon = ShellIconService.Get("controlpanel",
+                    new[] { "clsid:{21EC2020-3AEA-1069-A2DD-08002B30309D}", "res:imageres.dll,-27" }, 32)
+            };
             MainWindow = window;
             WireUiServices(window);
             window.Show();

@@ -24,9 +24,19 @@
     <Reference Include="System.ServiceProcess" />
   </ItemGroup>
 
+  <!-- Test tooling (@ui-tester) is compiled separately by Tools\UiTest\run-ui-tests.ps1, never into the app. -->
+  <ItemGroup>
+    <Compile Remove="Tools\**" />
+    <None Remove="Tools\**" />
+    <Page Remove="Tools\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <EmbeddedResource Include="Data\catalog.json" LogicalName="ClassicControlPanel.Data.catalog.json" />
     <None Update="Data\catalog.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- User-supplied icon overrides (see the READMEs); only the READMEs ship. -->
+    <None Update="Themes\Icons\README.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Themes\IconModules\README.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
