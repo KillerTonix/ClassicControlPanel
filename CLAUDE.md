@@ -1,0 +1,105 @@
+# CLAUDE.md — Classic Control Panel (Windows 7 UI for Windows 7–11)
+
+## 1. Project Overview & Core Constraints
+* **Goal:** Recreate the authentic **Windows 7 SP1 Control Panel** interface and full functionality as a standalone desktop application running on **Windows 7 SP1, Windows 8.1, Windows 10, and Windows 11**.
+* **No Legacy `.cpl` / CLSID Dependencies:** Do **not** shell out to `control.exe`, `.cpl` files, or `shell:::{CLSID}` URIs for built-in settings. Every applet must render its own classic Windows 7 UI and read/write configuration directly via **Windows Registry**, **Win32 P/Invoke**, **COM**, or **WMI/CIM**.
+* **Target Framework:** `.NET Framework 4.8` (`net48`) inside a **single SDK-style WPF `.csproj`** (`AnyCPU`, `<Prefer32Bit>false</Prefer32Bit>`, `<LangVersion>latest</LangVersion>`).
+* **Zero `wmic.exe` / `msdt.exe`:** Never spawn deprecated Windows CLI tools. Use native `System.Management` (WMI) or direct `System32` binaries (`netsh`, `powercfg`, `w32tm`, `reagentc`, `sfc`, `dism`).
+
+---
+
+## 2. Single-Project Folder Structure
+Keep the repository flat and clean inside one `.csproj`:
+
+```text
+ClassicControlPanel/
+├── CLAUDE.md                        # Agent rules, roles, and execution protocol
+├── ClassicControlPanel.csproj       # Single net48 WPF project (AnyCPU, Prefer32Bit=false)
+├── app.manifest                     # PerMonitorV2 DPI + asInvoker UAC level
+├── Data/
+│   └── catalog.json                 # Windows 7 applet & Registry/API catalog
+├── Themes/
+│   └── Win7Classic.xaml             # Aero chrome, green headers/labels, blue links, hover states
+├── Models/
+│   └── CatalogItem.cs               # Metadata schema, dirty-state tracking, OS capability flags
+├── Services/
+│   ├── CapabilityProbe.cs           # OS version/edition, S3 vs S0ix sleep, UCPD.sys check
+│   ├── RegistryService.cs           # 32/64-bit RegistryView router + rollback snapshots
+│   ├── Win32Interop.cs              # P/Invoke (user32, shell32, PowrProf, advapi32, netapi32, setupapi)
+│   ├── RefreshBroadcaster.cs        # WM_SETTINGCHANGE, WM_FONTCHANGE, SHChangeNotify
+│   └── UacHelper.cs                 # Self-elevation ("runas") for HKLM/service mutations
+├── ViewModels/
+│   ├── MainViewModel.cs             # Category/Large/Small Icons switcher, history stack, search
+│   └── AppletViewModel.cs           # Data-driven setting binding + OK/Cancel/Apply lifecycle
+└── Views/
+    ├── MainWindow.xaml              # Circular Back/Forward, Breadcrumb bar, Refresh, Search box
+    ├── CategoryHomeView.xaml        # 8 Windows 7 categories + blue sub-task links
+    ├── IconGridView.xaml            # Column-major alphabetical Large (48px) & Small (16px) views
+    ├── GenericSettingsView.xaml     # Auto-renders Registry checkboxes, radios, dropdowns, sliders
+    └── CustomDialogs/               # Specialized UIs (Display, Mouse, Sound, Date/Time, System)
+```
+
+---
+
+## 3. Multi-Agent Roles & Responsibilities
+
+When running tasks in parallel or sequential agent pipelines, strictly enforce these four boundaries:
+
+### Agent 1: `@architect` (Orchestrator & Catalog Owner)
+* **Scope:** `CLAUDE.md`, `ClassicControlPanel.csproj`, `app.manifest`, `Data/catalog.json`, `Models/*`.
+* **Responsibilities:**
+  * Maintain `catalog.json` schema integrity (`id`, `category`, `applet`, `backend_type`, `registry_hive`, `registry_path`, `api_or_command`, `refresh_mechanism`, `requires_admin`, `win11_status`).
+  * Define contracts between `Services/` and `ViewModels/` before implementation begins.
+  * Review cross-layer changes to ensure no Win32 P/Invoke leaks into XAML code-behind or ViewModels.
+
+### Agent 2: `@interop-engineer` (OS, Registry & Win32 Backend)
+* **Scope:** `Services/*` (`CapabilityProbe.cs`, `RegistryService.cs`, `Win32Interop.cs`, `RefreshBroadcaster.cs`, `UacHelper.cs`).
+* **Responsibilities:**
+  * Implement explicit 32/64-bit Registry routing using `RegistryKey.OpenBaseKey(hive, RegistryView.Registry64 | Registry32)`—never hardcode `WOW6432Node` strings.
+  * Ensure all P/Invoke structs use `IntPtr` for pointer/handle fields and compute `Marshal.SizeOf(typeof(T))` dynamically so 32-bit Windows 7 and 64-bit Windows 11 both work seamlessly.
+  * Pair every Registry write with its required live OS notification (`WM_SETTINGCHANGE` for `"ShellState"`, `"Environment"`, `"intl"`, `"TraySettings"`, `"ImmersiveColorSet"`, or `SPIF_SENDCHANGE`).
+  * Handle Windows 11 edge cases gracefully (`UCPD.sys` access denials on `UserChoice`/`TaskbarDa`, Home vs. Pro edition checks, Modern Standby `S0ix` power plans).
+
+### Agent 3: `@ui-craftsman` (Windows 7 WPF Shell & Styling)
+* **Scope:** `Themes/*`, `Views/*`, `ViewModels/*`.
+* **Responsibilities:**
+  * Replicate authentic Windows 7 Control Panel visual fidelity:
+    * Top Aero navigation bar: circular blue Back/Forward buttons + dropdown, segmented Breadcrumb bar (`Control Panel ▸ All Control Panel Items`), adjacent Refresh button, and right-aligned `Search Control Panel` input.
+    * Sub-header strip: `#003399` `"Adjust your computer's settings"` on the left; clickable `#0066CC` `"View by: Category / Large icons / Small icons ▾"` on the right.
+    * **Column-major** vertical alphabetical flow in Small/Large Icons views with `#006600` dark-green applet labels and `#A8D8EB` border / `#F2F9FD`→`#DFF1FA` ice-blue hover highlight.
+  * Build `GenericSettingsView.xaml` so any pure-Registry applet renders automatically from `catalog.json` without creating redundant XAML files.
+  * Build dedicated dialogs in `Views/CustomDialogs/` only for applets requiring custom visuals (**Display**, **Mouse**, **Sound**, **Date & Time**, **System Overview**).
+
+### Agent 4: `@qa-verifier` (Compatibility, Safety & Audit)
+* **Scope:** Build verification, static analysis, and OS compatibility checklists.
+* **Responsibilities:**
+  * Verify zero references to `.cpl`, `control.exe`, `shell:::`, `ms-settings:`, `wmic.exe`, or `msdt.exe`.
+  * Verify every `HKLM` or service-mutating action is tagged `requires_admin: true`, displays a UAC shield badge in the UI, and triggers `UacHelper` elevation cleanly.
+  * Ensure every dialog implements classic `OK` / `Cancel` / `Apply` dirty-state tracking (and a 15-second auto-revert safety timer for screen resolution changes).
+
+---
+
+## 4. Agent Execution Logic & Workflow
+
+Follow this exact state machine for every feature or applet batch:
+
+1. **Plan (`@architect`):**
+   * Inspect target entries in `Data/catalog.json`.
+   * Classify each applet as **`Generic`** (rendered via `GenericSettingsView.xaml`) or **`Custom`** (requires a dedicated view in `Views/CustomDialogs/`).
+   * Output the exact Registry paths, P/Invoke signatures, and refresh hooks required.
+2. **Backend First (`@interop-engineer`):**
+   * Implement and expose typed methods in `Services/` (`Read`, `Write`, `ApplyRefresh`).
+   * Wrap `UCPD.sys` or edition-restricted calls in `CapabilityProbe` checks so restricted settings degrade gracefully with an informational banner rather than crashing.
+3. **Frontend & Binding (`@ui-craftsman`):**
+   * Wire `AppletViewModel` to the `Services/` methods using MVVM (`INotifyPropertyChanged`, `ICommand`, dirty-state tracking).
+   * Match Windows 7 typography (`Segoe UI`), spacing, and hover states from `Themes/Win7Classic.xaml`.
+4. **Audit & Verify (`@qa-verifier`):**
+   * Confirm the project compiles cleanly against `net48`.
+   * Check that `Apply` writes + broadcasts immediately without requiring an `explorer.exe` restart or reboot (unless explicitly flagged `RebootRequired`).
+
+---
+
+## 5. Non-Negotiable Coding Standards
+* **C# Language Target:** `.NET Framework 4.8` BCL only (`System.Web.Script.Serialization` or `DataContractJsonSerializer` for zero-dependency JSON parsing, or a single lightweight JSON package if approved). Avoid `.NET Core / .NET 5+`-only APIs (`System.Text.Json`, `OperatingSystem.IsWindows()`, `Registry.SetValue` overloads missing in `net48`).
+* **Thread Safety:** Never block the WPF UI thread during WMI queries, Windows Update scans, or DISM feature enumeration—always run OS probes asynchronously via `Task.Run` and marshal updates back to `Dispatcher`.
+* **Safe Defaults:** Never modify system-wide `HKLM` keys on app startup; only mutate Registry/Win32 state when the user explicitly clicks **Apply** or **OK**.

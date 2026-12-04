@@ -1,0 +1,851 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Globalization;
+using System.Runtime.InteropServices;
+using System.Text;
+using Microsoft.Win32;
+
+namespace ClassicControlPanel.Services
+{
+    /// <summary>
+    /// Raw P/Invoke declarations. Every pointer/handle field is IntPtr and every struct size is
+    /// computed with Marshal.SizeOf so the same binary works as a 32-bit (Windows 7 x86) or 64-bit process.
+    /// Nothing outside Services/ may reference this class.
+    /// </summary>
+    internal static class NativeMethods
+    {
+        public const uint SPIF_UPDATEINIFILE = 0x01;
+        public const uint SPIF_SENDCHANGE = 0x02;
+
+        public static readonly IntPtr HWND_BROADCAST = new IntPtr(0xFFFF);
+        public const uint WM_SETTINGCHANGE = 0x001A;
+        public const uint WM_FONTCHANGE = 0x001D;
+        public const uint SMTO_ABORTIFHUNG = 0x0002;
+
+        // ---- user32 -------------------------------------------------------------------------
+        [DllImport("user32.dll", EntryPoint = "SystemParametersInfoW", SetLastError = true)]
+        public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, ref int pvParam, uint fWinIni);
+
+        [DllImport("user32.dll", EntryPoint = "SystemParametersInfoW", SetLastError = true)]
+        public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, IntPtr pvParam, uint fWinIni);
+
+        [DllImport("user32.dll", EntryPoint = "SystemParametersInfoW", SetLastError = true)]
+        public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, [In, Out] int[] pvParam, uint fWinIni);
+
+        [DllImport("user32.dll", EntryPoint = "SystemParametersInfoW", SetLastError = true, CharSet = CharSet.Unicode)]
+        public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, string pvParam, uint fWinIni);
+
+        [DllImport("user32.dll")] public static extern uint GetDoubleClickTime();
+        [DllImport("user32.dll")] public static extern uint GetCaretBlinkTime();
+        [DllImport("user32.dll", SetLastError = true)] public static extern bool SetCaretBlinkTime(uint uMSeconds);
+        [DllImport("user32.dll")] public static extern int GetSystemMetrics(int nIndex);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint msg, UIntPtr wParam, string lParam,
+            uint fuFlags, uint uTimeout, out UIntPtr lpdwResult);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint msg, UIntPtr wParam, IntPtr lParam,
+            uint fuFlags, uint uTimeout, out UIntPtr lpdwResult);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DISPLAY_DEVICE lpDisplayDevice, uint dwFlags);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern bool EnumDisplaySettingsEx(string lpszDeviceName, int iModeNum, ref DEVMODE lpDevMode, uint dwFlags);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern int ChangeDisplaySettingsEx(string lpszDeviceName, ref DEVMODE lpDevMode, IntPtr hwnd, uint dwflags, IntPtr lParam);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern int ChangeDisplaySettingsEx(string lpszDeviceName, IntPtr lpDevMode, IntPtr hwnd, uint dwflags, IntPtr lParam);
+
+        // ---- shell32 / shlwapi / wininet / winmm / winspool / dnsapi ----------------------------
+        [DllImport("shell32.dll")]
+        public static extern void SHChangeNotify(int wEventId, uint uFlags, IntPtr dwItem1, IntPtr dwItem2);
+
+        [DllImport("shell32.dll")]
+        public static extern UIntPtr SHAppBarMessage(uint dwMessage, ref APPBARDATA pData);
+
+        [DllImport("shlwapi.dll", CharSet = CharSet.Unicode)]
+        public static extern int SHLoadIndirectString(string pszSource, StringBuilder pszOutBuf, int cchOutBuf, IntPtr ppvReserved);
+
+        [DllImport("wininet.dll", SetLastError = true)]
+        public static extern bool InternetSetOption(IntPtr hInternet, int dwOption, IntPtr lpBuffer, int dwBufferLength);
+
+        [DllImport("winmm.dll", EntryPoint = "PlaySoundW", CharSet = CharSet.Unicode, SetLastError = true)]
+        public static extern bool PlaySound(string pszSound, IntPtr hmod, uint fdwSound);
+
+        [DllImport("winspool.drv", EntryPoint = "SetDefaultPrinterW", CharSet = CharSet.Unicode, SetLastError = true)]
+        public static extern bool SetDefaultPrinter(string pszPrinter);
+
+        [DllImport("winspool.drv", EntryPoint = "GetDefaultPrinterW", CharSet = CharSet.Unicode, SetLastError = true)]
+        public static extern bool GetDefaultPrinter(StringBuilder pszBuffer, ref int pcchBuffer);
+
+        [DllImport("dnsapi.dll", EntryPoint = "DnsFlushResolverCache")]
+        public static extern int DnsFlushResolverCache();
+
+        // ---- ntdll / kernel32 ---------------------------------------------------------------------
+        [DllImport("ntdll.dll")]
+        public static extern int RtlGetVersion(ref OSVERSIONINFOEX versionInfo);
+
+        [DllImport("kernel32.dll")]
+        public static extern bool GetSystemPowerStatus(out SYSTEM_POWER_STATUS status);
+
+        [DllImport("kernel32.dll")]
+        public static extern bool GetPhysicallyInstalledSystemMemory(out ulong totalMemoryInKilobytes);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        public static extern int GetLocaleInfo(int locale, int lcType, StringBuilder lpLCData, int cchData);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        public static extern bool SetLocaleInfo(int locale, int lcType, string lpLCData);
+
+        [DllImport("kernel32.dll")]
+        public static extern int GetUserGeoID(int geoClass);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        public static extern int GetGeoInfo(int location, int geoType, StringBuilder lpGeoData, int cchData, int langId);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        public static extern bool SetLocalTime(ref SYSTEMTIME lpSystemTime);
+
+        [DllImport("kernel32.dll")] public static extern IntPtr GetCurrentProcess();
+        [DllImport("kernel32.dll")] public static extern bool CloseHandle(IntPtr handle);
+        [DllImport("kernel32.dll")] public static extern IntPtr LocalFree(IntPtr hMem);
+
+        // ---- advapi32 -----------------------------------------------------------------------------
+        [DllImport("advapi32.dll", SetLastError = true)]
+        public static extern bool OpenProcessToken(IntPtr processHandle, uint desiredAccess, out IntPtr tokenHandle);
+
+        [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        public static extern bool LookupPrivilegeValue(string lpSystemName, string lpName, out LUID lpLuid);
+
+        [DllImport("advapi32.dll", SetLastError = true)]
+        public static extern bool AdjustTokenPrivileges(IntPtr tokenHandle, bool disableAllPrivileges,
+            ref TOKEN_PRIVILEGES newState, uint bufferLength, IntPtr previousState, IntPtr returnLength);
+
+        [DllImport("advapi32.dll", EntryPoint = "CredEnumerateW", CharSet = CharSet.Unicode, SetLastError = true)]
+        public static extern bool CredEnumerate(string filter, uint flags, out int count, out IntPtr credentials);
+
+        [DllImport("advapi32.dll")]
+        public static extern void CredFree(IntPtr buffer);
+
+        [DllImport("advapi32.dll", EntryPoint = "CredDeleteW", CharSet = CharSet.Unicode, SetLastError = true)]
+        public static extern bool CredDelete(string target, uint type, uint flags);
+
+        // ---- netapi32 -----------------------------------------------------------------------------
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetGetJoinInformation(string server, out IntPtr nameBuffer, out int bufferType);
+
+        [DllImport("netapi32.dll")]
+        public static extern int NetApiBufferFree(IntPtr buffer);
+
+        // ---- powrprof -----------------------------------------------------------------------------
+        [DllImport("powrprof.dll")]
+        public static extern uint CallNtPowerInformation(int informationLevel, IntPtr inputBuffer, uint inputBufferLength,
+            IntPtr outputBuffer, uint outputBufferLength);
+
+        [DllImport("powrprof.dll")]
+        public static extern uint PowerGetActiveScheme(IntPtr userRootPowerKey, out IntPtr activePolicyGuid);
+
+        [DllImport("powrprof.dll")]
+        public static extern uint PowerSetActiveScheme(IntPtr userRootPowerKey, ref Guid schemeGuid);
+
+        [DllImport("powrprof.dll")]
+        public static extern uint PowerEnumerate(IntPtr rootPowerKey, IntPtr schemeGuid, IntPtr subGroupOfPowerSettingsGuid,
+            uint accessFlags, uint index, IntPtr buffer, ref uint bufferSize);
+
+        [DllImport("powrprof.dll")]
+        public static extern uint PowerReadFriendlyName(IntPtr rootPowerKey, ref Guid schemeGuid, IntPtr subGroupOfPowerSettingsGuid,
+            IntPtr powerSettingGuid, IntPtr buffer, ref uint bufferSize);
+
+        [DllImport("powrprof.dll")]
+        public static extern uint PowerReadACValueIndex(IntPtr rootPowerKey, ref Guid schemeGuid, ref Guid subGroup, ref Guid setting, out uint value);
+
+        [DllImport("powrprof.dll")]
+        public static extern uint PowerReadDCValueIndex(IntPtr rootPowerKey, ref Guid schemeGuid, ref Guid subGroup, ref Guid setting, out uint value);
+
+        [DllImport("powrprof.dll")]
+        public static extern uint PowerWriteACValueIndex(IntPtr rootPowerKey, ref Guid schemeGuid, ref Guid subGroup, ref Guid setting, uint value);
+
+        [DllImport("powrprof.dll")]
+        public static extern uint PowerWriteDCValueIndex(IntPtr rootPowerKey, ref Guid schemeGuid, ref Guid subGroup, ref Guid setting, uint value);
+
+        // ---- structs ------------------------------------------------------------------------------
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct OSVERSIONINFOEX
+        {
+            public uint dwOSVersionInfoSize;
+            public uint dwMajorVersion;
+            public uint dwMinorVersion;
+            public uint dwBuildNumber;
+            public uint dwPlatformId;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string szCSDVersion;
+            public ushort wServicePackMajor;
+            public ushort wServicePackMinor;
+            public ushort wSuiteMask;
+            public byte wProductType;
+            public byte wReserved;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct SYSTEM_POWER_STATUS
+        {
+            public byte ACLineStatus;
+            public byte BatteryFlag;
+            public byte BatteryLifePercent;
+            public byte SystemStatusFlag;
+            public int BatteryLifeTime;
+            public int BatteryFullLifeTime;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct SYSTEMTIME
+        {
+            public ushort wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct LUID { public uint LowPart; public int HighPart; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct TOKEN_PRIVILEGES
+        {
+            public uint PrivilegeCount;
+            public LUID Luid;
+            public uint Attributes;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RECT { public int Left, Top, Right, Bottom; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct APPBARDATA
+        {
+            public uint cbSize;
+            public IntPtr hWnd;
+            public uint uCallbackMessage;
+            public uint uEdge;
+            public RECT rc;
+            public IntPtr lParam;
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct DISPLAY_DEVICE
+        {
+            public int cb;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceString;
+            public int StateFlags;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceID;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceKey;
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct DEVMODE
+        {
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
+            public ushort dmSpecVersion;
+            public ushort dmDriverVersion;
+            public ushort dmSize;
+            public ushort dmDriverExtra;
+            public uint dmFields;
+            public int dmPositionX;
+            public int dmPositionY;
+            public uint dmDisplayOrientation;
+            public uint dmDisplayFixedOutput;
+            public short dmColor;
+            public short dmDuplex;
+            public short dmYResolution;
+            public short dmTTOption;
+            public short dmCollate;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
+            public ushort dmLogPixels;
+            public uint dmBitsPerPel;
+            public uint dmPelsWidth;
+            public uint dmPelsHeight;
+            public uint dmDisplayFlags;
+            public uint dmDisplayFrequency;
+            public uint dmICMMethod;
+            public uint dmICMIntent;
+            public uint dmMediaType;
+            public uint dmDitherType;
+            public uint dmReserved1;
+            public uint dmReserved2;
+            public uint dmPanningWidth;
+            public uint dmPanningHeight;
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct CREDENTIAL
+        {
+            public uint Flags;
+            public uint Type;
+            public IntPtr TargetName;
+            public IntPtr Comment;
+            public System.Runtime.InteropServices.ComTypes.FILETIME LastWritten;
+            public uint CredentialBlobSize;
+            public IntPtr CredentialBlob;
+            public uint Persist;
+            public uint AttributeCount;
+            public IntPtr Attributes;
+            public IntPtr TargetAlias;
+            public IntPtr UserName;
+        }
+    }
+
+    // =================================================================================================
+    //  Typed wrappers consumed by ViewModels / SettingsBackend
+    // =================================================================================================
+
+    public sealed class DisplayMode
+    {
+        public int Width { get; set; }
+        public int Height { get; set; }
+        public int BitsPerPixel { get; set; }
+        public int Frequency { get; set; }
+        /// <summary>0 = landscape, 1 = portrait, 2 = landscape (flipped), 3 = portrait (flipped).</summary>
+        public int Orientation { get; set; }
+        public int PositionX { get; set; }
+        public int PositionY { get; set; }
+    }
+
+    public sealed class DisplayDeviceInfo
+    {
+        public string DeviceName { get; set; }
+        public string AdapterName { get; set; }
+        public string MonitorName { get; set; }
+        public bool IsPrimary { get; set; }
+        public DisplayMode Current { get; set; }
+        public List<DisplayMode> Modes { get; set; } = new List<DisplayMode>();
+    }
+
+    public sealed class PowerSchemeInfo
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+    }
+
+    public sealed class CredentialInfo
+    {
+        public string Target { get; set; }
+        public uint Type { get; set; }
+        public string UserName { get; set; }
+        public DateTime LastWritten { get; set; }
+    }
+
+    public static class Win32Interop
+    {
+        // ---- SystemParametersInfo ------------------------------------------------------------------
+
+        public const int SPI_SETDESKWALLPAPER = 0x0014;
+        public const int SPI_SETDOUBLECLICKTIME = 0x0020;
+        public const int SPI_SETMOUSEBUTTONSWAP = 0x0021;
+        public const int SPI_GETMOUSE = 0x0003;
+        public const int SPI_SETMOUSE = 0x0004;
+        public const int SM_SWAPBUTTON = 23;
+        public const int SM_MAXIMUMTOUCHES = 95;
+
+        public static int SpiGetInt(int action)
+        {
+            int value = 0;
+            if (!NativeMethods.SystemParametersInfo((uint)action, 0, ref value, 0))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+            return value;
+        }
+
+        /// <summary>Sets an SPI value. mode "pv" passes the value as pvParam, otherwise as uiParam.</summary>
+        public static void SpiSetInt(int action, int value, string mode)
+        {
+            const uint flags = NativeMethods.SPIF_UPDATEINIFILE | NativeMethods.SPIF_SENDCHANGE;
+            bool ok = string.Equals(mode, "pv", StringComparison.OrdinalIgnoreCase)
+                ? NativeMethods.SystemParametersInfo((uint)action, 0, new IntPtr(value), flags)
+                : NativeMethods.SystemParametersInfo((uint)action, unchecked((uint)value), IntPtr.Zero, flags);
+            if (!ok) throw new Win32Exception(Marshal.GetLastWin32Error());
+        }
+
+        public static void SetWallpaper(string path)
+        {
+            const uint flags = NativeMethods.SPIF_UPDATEINIFILE | NativeMethods.SPIF_SENDCHANGE;
+            if (!NativeMethods.SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, path ?? string.Empty, flags))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+        }
+
+        // ---- Mouse -------------------------------------------------------------------------------
+
+        public static int GetDoubleClickTime() => (int)NativeMethods.GetDoubleClickTime();
+        public static void SetDoubleClickTime(int ms) => SpiSetInt(SPI_SETDOUBLECLICKTIME, ms, "ui");
+
+        public static bool GetMouseButtonsSwapped() => NativeMethods.GetSystemMetrics(SM_SWAPBUTTON) != 0;
+        public static void SetMouseButtonsSwapped(bool swapped) => SpiSetInt(SPI_SETMOUSEBUTTONSWAP, swapped ? 1 : 0, "ui");
+
+        public static bool GetEnhancePointerPrecision()
+        {
+            var values = new int[3];
+            NativeMethods.SystemParametersInfo(SPI_GETMOUSE, 0, values, 0);
+            return values[2] != 0;
+        }
+
+        public static void SetEnhancePointerPrecision(bool enabled)
+        {
+            var values = enabled ? new[] { 6, 10, 1 } : new[] { 0, 0, 0 };
+            const uint flags = NativeMethods.SPIF_UPDATEINIFILE | NativeMethods.SPIF_SENDCHANGE;
+            if (!NativeMethods.SystemParametersInfo(SPI_SETMOUSE, 0, values, flags))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+        }
+
+        // ---- Keyboard caret ------------------------------------------------------------------------
+
+        /// <summary>Returns the caret blink time in ms, or -1 when blinking is disabled.</summary>
+        public static int GetCaretBlinkTime()
+        {
+            uint t = NativeMethods.GetCaretBlinkTime();
+            return t == uint.MaxValue ? -1 : (int)t;
+        }
+
+        public static void SetCaretBlinkTime(int ms)
+        {
+            uint value = ms < 0 ? uint.MaxValue : (uint)ms;
+            NativeMethods.SetCaretBlinkTime(value);
+            // SetCaretBlinkTime is session-only; persist like the classic Keyboard applet does.
+            using (var key = Registry.CurrentUser.CreateSubKey(@"Control Panel\Desktop"))
+                key?.SetValue("CursorBlinkRate", ms < 0 ? "-1" : ms.ToString(CultureInfo.InvariantCulture), RegistryValueKind.String);
+        }
+
+        // ---- Taskbar --------------------------------------------------------------------------------
+
+        private const uint ABM_GETSTATE = 0x04, ABM_SETSTATE = 0x0A;
+        private const int ABS_AUTOHIDE = 0x01, ABS_ALWAYSONTOP = 0x02;
+
+        public static bool GetTaskbarAutoHide()
+        {
+            var data = NewAppBarData();
+            uint state = NativeMethods.SHAppBarMessage(ABM_GETSTATE, ref data).ToUInt32();
+            return (state & ABS_AUTOHIDE) != 0;
+        }
+
+        public static void SetTaskbarAutoHide(bool autoHide)
+        {
+            var data = NewAppBarData();
+            data.lParam = new IntPtr(autoHide ? ABS_AUTOHIDE : ABS_ALWAYSONTOP);
+            NativeMethods.SHAppBarMessage(ABM_SETSTATE, ref data);
+        }
+
+        private static NativeMethods.APPBARDATA NewAppBarData()
+        {
+            var data = new NativeMethods.APPBARDATA();
+            data.cbSize = (uint)Marshal.SizeOf(typeof(NativeMethods.APPBARDATA));
+            data.hWnd = NativeMethods.FindWindow("Shell_TrayWnd", null);
+            return data;
+        }
+
+        // ---- Shell / broadcast helpers ---------------------------------------------------------------
+
+        public static bool BroadcastSettingChange(string area, uint timeoutMs = 3000)
+        {
+            IntPtr r = area == null
+                ? NativeMethods.SendMessageTimeout(NativeMethods.HWND_BROADCAST, NativeMethods.WM_SETTINGCHANGE, UIntPtr.Zero,
+                    IntPtr.Zero, NativeMethods.SMTO_ABORTIFHUNG, timeoutMs, out _)
+                : NativeMethods.SendMessageTimeout(NativeMethods.HWND_BROADCAST, NativeMethods.WM_SETTINGCHANGE, UIntPtr.Zero,
+                    area, NativeMethods.SMTO_ABORTIFHUNG, timeoutMs, out _);
+            return r != IntPtr.Zero;
+        }
+
+        public static void BroadcastFontChange()
+        {
+            NativeMethods.SendMessageTimeout(NativeMethods.HWND_BROADCAST, NativeMethods.WM_FONTCHANGE, UIntPtr.Zero,
+                IntPtr.Zero, NativeMethods.SMTO_ABORTIFHUNG, 3000, out _);
+        }
+
+        public static void NotifyAssociationsChanged()
+        {
+            const int SHCNE_ASSOCCHANGED = 0x08000000;
+            NativeMethods.SHChangeNotify(SHCNE_ASSOCCHANGED, 0, IntPtr.Zero, IntPtr.Zero);
+        }
+
+        public static void NotifyWinInetSettingsChanged()
+        {
+            const int INTERNET_OPTION_SETTINGS_CHANGED = 39, INTERNET_OPTION_REFRESH = 37;
+            NativeMethods.InternetSetOption(IntPtr.Zero, INTERNET_OPTION_SETTINGS_CHANGED, IntPtr.Zero, 0);
+            NativeMethods.InternetSetOption(IntPtr.Zero, INTERNET_OPTION_REFRESH, IntPtr.Zero, 0);
+        }
+
+        public static string LoadIndirectString(string source)
+        {
+            if (string.IsNullOrEmpty(source) || source[0] != '@') return source;
+            var sb = new StringBuilder(1024);
+            return NativeMethods.SHLoadIndirectString(source, sb, sb.Capacity, IntPtr.Zero) == 0 ? sb.ToString() : source;
+        }
+
+        public static void PlaySoundFile(string path)
+        {
+            const uint SND_ASYNC = 0x0001, SND_NODEFAULT = 0x0002, SND_FILENAME = 0x00020000;
+            NativeMethods.PlaySound(Environment.ExpandEnvironmentVariables(path ?? string.Empty), IntPtr.Zero,
+                SND_ASYNC | SND_NODEFAULT | SND_FILENAME);
+        }
+
+        public static bool FlushDnsCache() => NativeMethods.DnsFlushResolverCache() != 0;
+
+        public static bool IsTouchAvailable() => NativeMethods.GetSystemMetrics(SM_MAXIMUMTOUCHES) > 0;
+
+        public static ulong GetInstalledMemoryKb()
+        {
+            try { return NativeMethods.GetPhysicallyInstalledSystemMemory(out ulong kb) ? kb : 0; }
+            catch (EntryPointNotFoundException) { return 0; }
+        }
+
+        // ---- Printers ----------------------------------------------------------------------------------
+
+        public static string GetDefaultPrinter()
+        {
+            int size = 0;
+            NativeMethods.GetDefaultPrinter(null, ref size);
+            if (size <= 0) return string.Empty;
+            var sb = new StringBuilder(size);
+            return NativeMethods.GetDefaultPrinter(sb, ref size) ? sb.ToString() : string.Empty;
+        }
+
+        public static void SetDefaultPrinter(string name)
+        {
+            if (!NativeMethods.SetDefaultPrinter(name)) throw new Win32Exception(Marshal.GetLastWin32Error());
+        }
+
+        // ---- Version / power capabilities ----------------------------------------------------------------
+
+        internal static NativeMethods.OSVERSIONINFOEX GetVersionInfo()
+        {
+            var info = new NativeMethods.OSVERSIONINFOEX();
+            info.dwOSVersionInfoSize = (uint)Marshal.SizeOf(typeof(NativeMethods.OSVERSIONINFOEX));
+            NativeMethods.RtlGetVersion(ref info);
+            return info;
+        }
+
+        /// <summary>Raw SYSTEM_POWER_CAPABILITIES bytes (layout is stable for the fields we read).</summary>
+        public static byte[] GetPowerCapabilities()
+        {
+            const int SystemPowerCapabilities = 4;
+            const int size = 256;
+            IntPtr buffer = Marshal.AllocHGlobal(size);
+            try
+            {
+                for (int i = 0; i < size; i++) Marshal.WriteByte(buffer, i, 0);
+                uint status = NativeMethods.CallNtPowerInformation(SystemPowerCapabilities, IntPtr.Zero, 0, buffer, size);
+                var bytes = new byte[size];
+                if (status == 0) Marshal.Copy(buffer, bytes, 0, size);
+                return bytes;
+            }
+            finally { Marshal.FreeHGlobal(buffer); }
+        }
+
+        public static bool HasBattery()
+        {
+            if (!NativeMethods.GetSystemPowerStatus(out var status)) return false;
+            return status.BatteryFlag != 128 && status.BatteryFlag != 255;
+        }
+
+        // ---- Power schemes -------------------------------------------------------------------------------
+
+        public static Guid GetActivePowerScheme()
+        {
+            if (NativeMethods.PowerGetActiveScheme(IntPtr.Zero, out IntPtr ptr) != 0) return Guid.Empty;
+            try { return (Guid)Marshal.PtrToStructure(ptr, typeof(Guid)); }
+            finally { NativeMethods.LocalFree(ptr); }
+        }
+
+        public static void SetActivePowerScheme(Guid scheme)
+        {
+            uint r = NativeMethods.PowerSetActiveScheme(IntPtr.Zero, ref scheme);
+            if (r != 0) throw new Win32Exception((int)r);
+        }
+
+        public static List<PowerSchemeInfo> EnumeratePowerSchemes()
+        {
+            const uint ACCESS_SCHEME = 16;
+            var list = new List<PowerSchemeInfo>();
+            int guidSize = Marshal.SizeOf(typeof(Guid));
+            IntPtr buffer = Marshal.AllocHGlobal(guidSize);
+            try
+            {
+                for (uint index = 0; ; index++)
+                {
+                    uint size = (uint)guidSize;
+                    if (NativeMethods.PowerEnumerate(IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, ACCESS_SCHEME, index, buffer, ref size) != 0)
+                        break;
+                    var id = (Guid)Marshal.PtrToStructure(buffer, typeof(Guid));
+                    list.Add(new PowerSchemeInfo { Id = id, Name = ReadSchemeName(id) });
+                }
+            }
+            finally { Marshal.FreeHGlobal(buffer); }
+            return list;
+        }
+
+        private static string ReadSchemeName(Guid id)
+        {
+            uint size = 0;
+            NativeMethods.PowerReadFriendlyName(IntPtr.Zero, ref id, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, ref size);
+            if (size == 0) return id.ToString();
+            IntPtr buffer = Marshal.AllocHGlobal((int)size);
+            try
+            {
+                if (NativeMethods.PowerReadFriendlyName(IntPtr.Zero, ref id, IntPtr.Zero, IntPtr.Zero, buffer, ref size) != 0)
+                    return id.ToString();
+                return Marshal.PtrToStringUni(buffer);
+            }
+            finally { Marshal.FreeHGlobal(buffer); }
+        }
+
+        public static uint ReadPowerValue(Guid subGroup, Guid setting, bool ac)
+        {
+            Guid scheme = GetActivePowerScheme();
+            uint value;
+            uint r = ac
+                ? NativeMethods.PowerReadACValueIndex(IntPtr.Zero, ref scheme, ref subGroup, ref setting, out value)
+                : NativeMethods.PowerReadDCValueIndex(IntPtr.Zero, ref scheme, ref subGroup, ref setting, out value);
+            if (r != 0) throw new Win32Exception((int)r);
+            return value;
+        }
+
+        public static void WritePowerValue(Guid subGroup, Guid setting, bool ac, uint value)
+        {
+            Guid scheme = GetActivePowerScheme();
+            uint r = ac
+                ? NativeMethods.PowerWriteACValueIndex(IntPtr.Zero, ref scheme, ref subGroup, ref setting, value)
+                : NativeMethods.PowerWriteDCValueIndex(IntPtr.Zero, ref scheme, ref subGroup, ref setting, value);
+            if (r != 0) throw new Win32Exception((int)r);
+            // Re-activating the scheme makes the new index take effect immediately.
+            NativeMethods.PowerSetActiveScheme(IntPtr.Zero, ref scheme);
+        }
+
+        // ---- Locale (NLS) ----------------------------------------------------------------------------------
+
+        private const int LOCALE_USER_DEFAULT = 0x0400;
+
+        public static string GetLocaleValue(int lcType)
+        {
+            var sb = new StringBuilder(256);
+            return NativeMethods.GetLocaleInfo(LOCALE_USER_DEFAULT, lcType, sb, sb.Capacity) > 0 ? sb.ToString() : string.Empty;
+        }
+
+        public static void SetLocaleValue(int lcType, string value)
+        {
+            if (!NativeMethods.SetLocaleInfo(LOCALE_USER_DEFAULT, lcType, value ?? string.Empty))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+        }
+
+        public static string GetUserLocationName()
+        {
+            const int GEOCLASS_NATION = 16, GEO_FRIENDLYNAME = 8;
+            int geo = NativeMethods.GetUserGeoID(GEOCLASS_NATION);
+            var sb = new StringBuilder(256);
+            return NativeMethods.GetGeoInfo(geo, GEO_FRIENDLYNAME, sb, sb.Capacity, 0) > 0 ? sb.ToString() : string.Empty;
+        }
+
+        // ---- Time --------------------------------------------------------------------------------------------
+
+        public static void SetSystemLocalTime(DateTime local)
+        {
+            EnablePrivilege("SeSystemtimePrivilege");
+            var st = new NativeMethods.SYSTEMTIME
+            {
+                wYear = (ushort)local.Year, wMonth = (ushort)local.Month, wDay = (ushort)local.Day,
+                wHour = (ushort)local.Hour, wMinute = (ushort)local.Minute, wSecond = (ushort)local.Second,
+                wDayOfWeek = (ushort)local.DayOfWeek
+            };
+            // Called twice per the SetLocalTime documentation so the DST state is applied correctly.
+            if (!NativeMethods.SetLocalTime(ref st) || !NativeMethods.SetLocalTime(ref st))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+        }
+
+        private static void EnablePrivilege(string name)
+        {
+            const uint TOKEN_ADJUST_PRIVILEGES = 0x0020, TOKEN_QUERY = 0x0008, SE_PRIVILEGE_ENABLED = 0x0002;
+            if (!NativeMethods.OpenProcessToken(NativeMethods.GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, out IntPtr token))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+            try
+            {
+                if (!NativeMethods.LookupPrivilegeValue(null, name, out var luid))
+                    throw new Win32Exception(Marshal.GetLastWin32Error());
+                var tp = new NativeMethods.TOKEN_PRIVILEGES { PrivilegeCount = 1, Luid = luid, Attributes = SE_PRIVILEGE_ENABLED };
+                if (!NativeMethods.AdjustTokenPrivileges(token, false, ref tp,
+                        (uint)Marshal.SizeOf(typeof(NativeMethods.TOKEN_PRIVILEGES)), IntPtr.Zero, IntPtr.Zero))
+                    throw new Win32Exception(Marshal.GetLastWin32Error());
+            }
+            finally { NativeMethods.CloseHandle(token); }
+        }
+
+        // ---- Network join information ------------------------------------------------------------------------
+
+        /// <summary>Returns (name, isDomain). Name is the workgroup or domain.</summary>
+        public static Tuple<string, bool> GetJoinInformation()
+        {
+            if (NativeMethods.NetGetJoinInformation(null, out IntPtr buffer, out int type) != 0)
+                return Tuple.Create(string.Empty, false);
+            try { return Tuple.Create(Marshal.PtrToStringUni(buffer), type == 3); }
+            finally { NativeMethods.NetApiBufferFree(buffer); }
+        }
+
+        // ---- Credentials ----------------------------------------------------------------------------------------
+
+        public static List<CredentialInfo> EnumerateCredentials()
+        {
+            const uint CRED_ENUMERATE_ALL_CREDENTIALS = 0x1;
+            var list = new List<CredentialInfo>();
+            if (!NativeMethods.CredEnumerate(null, CRED_ENUMERATE_ALL_CREDENTIALS, out int count, out IntPtr creds))
+                return list;
+            try
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    IntPtr p = Marshal.ReadIntPtr(creds, i * IntPtr.Size);
+                    var c = (NativeMethods.CREDENTIAL)Marshal.PtrToStructure(p, typeof(NativeMethods.CREDENTIAL));
+                    long ft = ((long)(uint)c.LastWritten.dwHighDateTime << 32) | (uint)c.LastWritten.dwLowDateTime;
+                    list.Add(new CredentialInfo
+                    {
+                        Target = Marshal.PtrToStringUni(c.TargetName),
+                        Type = c.Type,
+                        UserName = c.UserName == IntPtr.Zero ? string.Empty : Marshal.PtrToStringUni(c.UserName),
+                        LastWritten = ft > 0 ? DateTime.FromFileTime(ft) : DateTime.MinValue
+                    });
+                }
+            }
+            finally { NativeMethods.CredFree(creds); }
+            return list;
+        }
+
+        public static void DeleteCredential(string target, uint type)
+        {
+            if (!NativeMethods.CredDelete(target, type, 0)) throw new Win32Exception(Marshal.GetLastWin32Error());
+        }
+
+        // ---- Display ----------------------------------------------------------------------------------------------
+
+        private const int ENUM_CURRENT_SETTINGS = -1;
+        private const int DISPLAY_DEVICE_ATTACHED_TO_DESKTOP = 0x1;
+        private const int DISPLAY_DEVICE_PRIMARY_DEVICE = 0x4;
+        private const uint DM_BITSPERPEL = 0x40000, DM_PELSWIDTH = 0x80000, DM_PELSHEIGHT = 0x100000,
+                           DM_DISPLAYFREQUENCY = 0x400000, DM_DISPLAYORIENTATION = 0x80;
+        private const uint CDS_UPDATEREGISTRY = 0x01, CDS_TEST = 0x02, CDS_NORESET = 0x10000000;
+
+        public static List<DisplayDeviceInfo> GetDisplays()
+        {
+            var result = new List<DisplayDeviceInfo>();
+            for (uint i = 0; ; i++)
+            {
+                var dd = NewDisplayDevice();
+                if (!NativeMethods.EnumDisplayDevices(null, i, ref dd, 0)) break;
+                if ((dd.StateFlags & DISPLAY_DEVICE_ATTACHED_TO_DESKTOP) == 0) continue;
+
+                var info = new DisplayDeviceInfo
+                {
+                    DeviceName = dd.DeviceName,
+                    AdapterName = dd.DeviceString,
+                    IsPrimary = (dd.StateFlags & DISPLAY_DEVICE_PRIMARY_DEVICE) != 0
+                };
+
+                var monitor = NewDisplayDevice();
+                info.MonitorName = NativeMethods.EnumDisplayDevices(dd.DeviceName, 0, ref monitor, 0)
+                    ? monitor.DeviceString : "Display";
+
+                var dm = NewDevMode();
+                if (NativeMethods.EnumDisplaySettingsEx(dd.DeviceName, ENUM_CURRENT_SETTINGS, ref dm, 0))
+                    info.Current = ToMode(dm);
+
+                for (int m = 0; ; m++)
+                {
+                    var mode = NewDevMode();
+                    if (!NativeMethods.EnumDisplaySettingsEx(dd.DeviceName, m, ref mode, 0)) break;
+                    info.Modes.Add(ToMode(mode));
+                }
+                if (info.Current != null) result.Add(info);
+            }
+            return result;
+        }
+
+        /// <summary>Returns DISP_CHANGE_* (0 = success).</summary>
+        public static int TestDisplayMode(string deviceName, DisplayMode mode)
+        {
+            var dm = BuildDevMode(deviceName, mode);
+            return NativeMethods.ChangeDisplaySettingsEx(deviceName, ref dm, IntPtr.Zero, CDS_TEST, IntPtr.Zero);
+        }
+
+        /// <summary>Applies dynamically (not persisted) so the 15-second safety timer can revert.</summary>
+        public static int ApplyDisplayModeTemporary(string deviceName, DisplayMode mode)
+        {
+            var dm = BuildDevMode(deviceName, mode);
+            return NativeMethods.ChangeDisplaySettingsEx(deviceName, ref dm, IntPtr.Zero, 0, IntPtr.Zero);
+        }
+
+        /// <summary>Writes the already-active mode to the registry without another mode switch.</summary>
+        public static int PersistDisplayMode(string deviceName, DisplayMode mode)
+        {
+            var dm = BuildDevMode(deviceName, mode);
+            return NativeMethods.ChangeDisplaySettingsEx(deviceName, ref dm, IntPtr.Zero, CDS_UPDATEREGISTRY | CDS_NORESET, IntPtr.Zero);
+        }
+
+        /// <summary>Restores the mode stored in the registry (the pre-change mode).</summary>
+        public static int RevertDisplayMode(string deviceName) =>
+            NativeMethods.ChangeDisplaySettingsEx(deviceName, IntPtr.Zero, IntPtr.Zero, 0, IntPtr.Zero);
+
+        public static string DescribeDisplayChangeResult(int code)
+        {
+            switch (code)
+            {
+                case 0: return "The display settings were changed.";
+                case 1: return "The computer must be restarted for the display settings to take effect.";
+                case -1: return "The display driver failed the specified graphics mode.";
+                case -2: return "The graphics mode is not supported by this display.";
+                case -3: return "Unable to write settings to the registry.";
+                case -4: return "Invalid display settings flags.";
+                case -5: return "Invalid display settings parameter.";
+                case -6: return "Display settings cannot be changed while the display is in use by another configuration.";
+                default: return "Display settings could not be changed (code " + code + ").";
+            }
+        }
+
+        private static NativeMethods.DISPLAY_DEVICE NewDisplayDevice()
+        {
+            var dd = new NativeMethods.DISPLAY_DEVICE();
+            dd.cb = Marshal.SizeOf(typeof(NativeMethods.DISPLAY_DEVICE));
+            return dd;
+        }
+
+        private static NativeMethods.DEVMODE NewDevMode()
+        {
+            var dm = new NativeMethods.DEVMODE();
+            dm.dmDeviceName = string.Empty;
+            dm.dmFormName = string.Empty;
+            dm.dmSize = (ushort)Marshal.SizeOf(typeof(NativeMethods.DEVMODE));
+            return dm;
+        }
+
+        private static DisplayMode ToMode(NativeMethods.DEVMODE dm) => new DisplayMode
+        {
+            Width = (int)dm.dmPelsWidth,
+            Height = (int)dm.dmPelsHeight,
+            BitsPerPixel = (int)dm.dmBitsPerPel,
+            Frequency = (int)dm.dmDisplayFrequency,
+            Orientation = (int)dm.dmDisplayOrientation,
+            PositionX = dm.dmPositionX,
+            PositionY = dm.dmPositionY
+        };
+
+        private static NativeMethods.DEVMODE BuildDevMode(string deviceName, DisplayMode mode)
+        {
+            var dm = NewDevMode();
+            NativeMethods.EnumDisplaySettingsEx(deviceName, ENUM_CURRENT_SETTINGS, ref dm, 0);
+            dm.dmSize = (ushort)Marshal.SizeOf(typeof(NativeMethods.DEVMODE));
+            dm.dmPelsWidth = (uint)mode.Width;
+            dm.dmPelsHeight = (uint)mode.Height;
+            dm.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT | DM_DISPLAYORIENTATION;
+            dm.dmDisplayOrientation = (uint)mode.Orientation;
+            if (mode.BitsPerPixel > 0) { dm.dmBitsPerPel = (uint)mode.BitsPerPixel; dm.dmFields |= DM_BITSPERPEL; }
+            if (mode.Frequency > 1) { dm.dmDisplayFrequency = (uint)mode.Frequency; dm.dmFields |= DM_DISPLAYFREQUENCY; }
+            return dm;
+        }
+    }
+}

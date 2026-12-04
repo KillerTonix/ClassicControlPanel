@@ -1,0 +1,50 @@
+<UserControl x:Class="ClassicControlPanel.Views.IconGridView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:ClassicControlPanel.Views">
+    <UserControl.Resources>
+        <!-- Large icons: 48px tile, dark-green label. -->
+        <DataTemplate x:Key="LargeItemTemplate">
+            <Button Style="{StaticResource IconItemButton}" Padding="4,2" HorizontalAlignment="Stretch"
+                    Command="{Binding OpenCommand}" CommandParameter="{Binding Id}" ToolTip="{Binding Description}">
+                <StackPanel Orientation="Horizontal">
+                    <v:AppletIcon IconSize="48" IconKey="{Binding IconKey}" Accent="{Binding Accent}" />
+                    <TextBlock Text="{Binding Name}" Foreground="{StaticResource Win7.GreenBrush}" FontSize="12.5"
+                               Margin="10,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" Width="170" />
+                </StackPanel>
+            </Button>
+        </DataTemplate>
+
+        <!-- Small icons: 16px tile. -->
+        <DataTemplate x:Key="SmallItemTemplate">
+            <Button Style="{StaticResource IconItemButton}" Padding="3,1" HorizontalAlignment="Stretch"
+                    Command="{Binding OpenCommand}" CommandParameter="{Binding Id}" ToolTip="{Binding Description}">
+                <StackPanel Orientation="Horizontal">
+                    <v:AppletIcon IconSize="16" IconKey="{Binding IconKey}" Accent="{Binding Accent}" />
+                    <TextBlock Text="{Binding Name}" Foreground="{StaticResource Win7.GreenBrush}"
+                               Margin="7,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Button>
+        </DataTemplate>
+
+        <ItemsPanelTemplate x:Key="LargePanel"><v:ColumnMajorPanel ItemWidth="262" ItemHeight="60" /></ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="SmallPanel"><v:ColumnMajorPanel ItemWidth="232" ItemHeight="25" /></ItemsPanelTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <ItemsControl ItemsSource="{Binding Items}" Margin="40,10,20,18" Focusable="False">
+            <ItemsControl.Style>
+                <Style TargetType="ItemsControl">
+                    <Setter Property="ItemsPanel" Value="{StaticResource LargePanel}" />
+                    <Setter Property="ItemTemplate" Value="{StaticResource LargeItemTemplate}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsLarge}" Value="False">
+                            <Setter Property="ItemsPanel" Value="{StaticResource SmallPanel}" />
+                            <Setter Property="ItemTemplate" Value="{StaticResource SmallItemTemplate}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ItemsControl.Style>
+        </ItemsControl>
+    </ScrollViewer>
+</UserControl>

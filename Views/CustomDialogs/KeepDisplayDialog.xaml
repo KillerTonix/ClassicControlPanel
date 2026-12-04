@@ -1,0 +1,20 @@
+<Window x:Class="ClassicControlPanel.Views.CustomDialogs.KeepDisplayDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Display Settings" Width="400" SizeToContent="Height"
+        ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Topmost="True"
+        FontFamily="Segoe UI" FontSize="12" TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True" Background="White">
+    <StackPanel>
+        <StackPanel Margin="18,16,18,16">
+            <TextBlock Text="Do you want to keep these display settings?" FontSize="15" Foreground="{StaticResource Win7.HeaderBrush}" />
+            <TextBlock x:Name="CountdownText" Margin="0,10,0,0" Foreground="{StaticResource Win7.GrayTextBrush}" />
+        </StackPanel>
+        <Border Background="#F0F0F0" BorderBrush="#DFDFDF" BorderThickness="0,1,0,0" Padding="12,10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="KeepButton" Style="{StaticResource DialogButton}" Content="Keep changes" Click="Keep_Click" />
+                <Button Style="{StaticResource DialogButton}" Content="Revert" IsDefault="True" IsCancel="True" Click="Revert_Click" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>

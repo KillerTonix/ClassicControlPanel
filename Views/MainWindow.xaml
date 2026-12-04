@@ -1,0 +1,126 @@
+<Window x:Class="ClassicControlPanel.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:ClassicControlPanel.Views"
+        xmlns:cd="clr-namespace:ClassicControlPanel.Views.CustomDialogs"
+        xmlns:vm="clr-namespace:ClassicControlPanel.ViewModels"
+        Title="{Binding WindowTitle}"
+        Width="1040" Height="720" MinWidth="680" MinHeight="440"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="12"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Background="White">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:HomePageViewModel}"><v:CategoryHomeView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AllItemsPageViewModel}"><v:IconGridView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CategoryPageViewModel}"><v:CategoryPageView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AppletViewModel}"><v:GenericSettingsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DisplayViewModel}"><cd:DisplayView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SystemViewModel}"><cd:SystemView /></DataTemplate>
+    </Window.Resources>
+
+    <Window.InputBindings>
+        <KeyBinding Key="Left" Modifiers="Alt" Command="{Binding BackCommand}" />
+        <KeyBinding Key="Right" Modifiers="Alt" Command="{Binding ForwardCommand}" />
+        <KeyBinding Key="BrowserBack" Command="{Binding BackCommand}" />
+        <KeyBinding Key="BrowserForward" Command="{Binding ForwardCommand}" />
+        <KeyBinding Key="F5" Command="{Binding RefreshCommand}" />
+        <KeyBinding Key="Home" Modifiers="Alt" Command="{Binding HomeCommand}" />
+    </Window.InputBindings>
+
+    <DockPanel>
+        <!-- ===================== Aero navigation bar ===================== -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource Win7.NavBarBrush}" BorderBrush="#A3B3C8" BorderThickness="0,0,0,1"
+                Padding="6,6,8,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource NavCircleButton}" Command="{Binding BackCommand}" ToolTip="Back (Alt+Left Arrow)">
+                        <Path Data="M0,5 L5,0 V3 H11 V7 H5 V10 Z" Fill="White" Width="11" Height="10" />
+                    </Button>
+                    <Button Style="{StaticResource NavCircleButton}" Command="{Binding ForwardCommand}" Margin="2,0,0,0" ToolTip="Forward (Alt+Right Arrow)">
+                        <Path Data="M11,5 L6,0 V3 H0 V7 H6 V10 Z" Fill="White" Width="11" Height="10" />
+                    </Button>
+                    <Button x:Name="RecentPagesButton" Style="{StaticResource FlatBarButton}" Width="15" Height="22" Padding="0"
+                            Click="RecentPages_Click" ToolTip="Recent Pages">
+                        <Path Data="M0,0 L7,0 L3.5,4 Z" Fill="#33475F" />
+                    </Button>
+                </StackPanel>
+
+                <!-- Breadcrumb address bar with refresh -->
+                <Border Grid.Column="1" Margin="6,0,8,0" Height="25" Background="White"
+                        BorderBrush="{StaticResource Win7.BarBorderBrush}" BorderThickness="1">
+                    <DockPanel LastChildFill="True">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource FlatBarButton}" Width="25" Padding="0"
+                                Command="{Binding RefreshCommand}" ToolTip="Refresh (F5)">
+                            <Grid Width="14" Height="14">
+                                <Path Stroke="#2D5B9A" StrokeThickness="1.8" Data="M11.6,4.4 A5,5 0 1 0 12,8.5" />
+                                <Path Fill="#2D5B9A" Data="M9,0.8 L13.6,1 L13,5.6 Z" />
+                            </Grid>
+                        </Button>
+                        <Border DockPanel.Dock="Right" Width="1" Background="#D4DCE6" Margin="0,2" />
+                        <v:AppletIcon IconSize="16" IconKey="computer" Accent="#3A72C0" Margin="4,0,3,0" VerticalAlignment="Center" />
+                        <ItemsControl x:Name="Breadcrumb" ItemsSource="{Binding Breadcrumbs}" VerticalAlignment="Center" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Style="{StaticResource FlatBarButton}" Height="21" Padding="5,0"
+                                                Content="{Binding Title}"
+                                                Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding Target}" />
+                                        <Button Style="{StaticResource FlatBarButton}" Height="21" Width="15" Padding="0"
+                                                Tag="{Binding}" Click="BreadcrumbArrow_Click"
+                                                Visibility="{Binding HasChildren, Converter={StaticResource BoolToVis}}">
+                                            <Path Data="M0,0 L4,4 L0,8 Z" Fill="#33475F" />
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+                </Border>
+
+                <!-- Search -->
+                <Grid Grid.Column="2" Width="235" Height="25">
+                    <TextBox x:Name="SearchBox" Style="{StaticResource SearchBox}" Tag="Search Control Panel"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" PreviewKeyDown="SearchBox_PreviewKeyDown" />
+                    <Button HorizontalAlignment="Right" Width="22" Margin="0,1,1,1" Padding="0"
+                            Style="{StaticResource FlatBarButton}" Command="{Binding ClearSearchCommand}"
+                            IsEnabled="{Binding HasSearchText}" ToolTip="Clear">
+                        <Grid>
+                            <Path Visibility="{Binding HasSearchText, Converter={StaticResource InverseBoolToVis}}"
+                                  Stroke="#5B6B80" StrokeThickness="1.7" Data="M5.5,1 A4.5,4.5 0 1 1 5.4,1 Z M8.8,8.8 L13,13" />
+                            <Path Visibility="{Binding HasSearchText, Converter={StaticResource BoolToVis}}"
+                                  Stroke="#5B6B80" StrokeThickness="1.6" Data="M1,1 L9,9 M9,1 L1,9" />
+                        </Grid>
+                    </Button>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- ===================== "Adjust your computer's settings" / View by ===================== -->
+        <Border DockPanel.Dock="Top" Padding="44,16,28,4"
+                Visibility="{Binding ShowViewByStrip, Converter={StaticResource BoolToVis}}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="View by:" Foreground="{StaticResource Win7.GrayTextBrush}" Margin="0,0,5,0" />
+                    <Button x:Name="ViewByButton" Style="{StaticResource LinkButton}" Content="{Binding ViewModeLabel}" Click="ViewBy_Click" />
+                    <Path Data="M0,0 L7,0 L3.5,4 Z" Fill="{StaticResource Win7.LinkBrush}" Margin="4,2,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Text="Adjust your computer's settings" FontSize="17" Foreground="{StaticResource Win7.HeaderBrush}" />
+            </DockPanel>
+        </Border>
+
+        <ContentControl Content="{Binding CurrentPage}" Focusable="False" />
+    </DockPanel>
+</Window>

@@ -1,0 +1,1173 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "system_security", "title": "System and Security", "icon": "shield", "accent": "#2E6FC0",
+      "links": [
+        { "text": "Review your computer's status", "applet": "action_center" },
+        { "text": "Back up your computer", "applet": "backup_restore" },
+        { "text": "Find and fix problems", "applet": "troubleshooting" }
+      ]
+    },
+    {
+      "id": "network_internet", "title": "Network and Internet", "icon": "globe", "accent": "#2C8FC9",
+      "links": [
+        { "text": "View network status and tasks", "applet": "network_sharing" },
+        { "text": "Choose homegroup and sharing options", "applet": "homegroup" }
+      ]
+    },
+    {
+      "id": "hardware_sound", "title": "Hardware and Sound", "icon": "printer", "accent": "#5D6F86",
+      "links": [
+        { "text": "View devices and printers", "applet": "devices_printers" },
+        { "text": "Add a device", "applet": "devices_printers" }
+      ]
+    },
+    {
+      "id": "programs", "title": "Programs", "icon": "programs", "accent": "#3D7F3A",
+      "links": [
+        { "text": "Uninstall a program", "applet": "programs_features", "section": "Uninstall or change a program" }
+      ]
+    },
+    {
+      "id": "user_accounts", "title": "User Accounts and Family Safety", "icon": "users", "accent": "#3A8D5A",
+      "links": [
+        { "text": "Add or remove user accounts", "applet": "user_accounts", "admin": true },
+        { "text": "Set up parental controls for any user", "applet": "parental_controls", "admin": true }
+      ]
+    },
+    {
+      "id": "appearance", "title": "Appearance and Personalization", "icon": "palette", "accent": "#7A4FB5",
+      "links": [
+        { "text": "Change the theme", "applet": "personalization" },
+        { "text": "Change desktop background", "applet": "personalization", "section": "Desktop Background" },
+        { "text": "Adjust screen resolution", "applet": "display" }
+      ]
+    },
+    {
+      "id": "clock_region", "title": "Clock, Language, and Region", "icon": "clock", "accent": "#2D7FB8",
+      "links": [
+        { "text": "Change keyboards or other input methods", "applet": "region", "section": "Keyboards and Languages" },
+        { "text": "Change date, time, or number formats", "applet": "region", "section": "Formats" }
+      ]
+    },
+    {
+      "id": "ease_of_access", "title": "Ease of Access", "icon": "access", "accent": "#1F7FC4",
+      "links": [
+        { "text": "Let Windows suggest settings", "applet": "ease_of_access" },
+        { "text": "Optimize visual display", "applet": "ease_of_access", "section": "Make the computer easier to see" }
+      ]
+    }
+  ],
+
+  "applets": [
+    {
+      "id": "action_center", "name": "Action Center", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Review recent messages and resolve problems", "icon": "flag", "accent": "#2E6FC0",
+      "description": "Action Center has detected the security products below. Change User Account Control settings to control how you are notified about changes to your computer.",
+      "keywords": [ "security", "uac", "user account control", "antivirus", "maintenance", "messages" ],
+      "tasks": [
+        { "text": "Review your computer's status and resolve issues", "applet": "action_center" },
+        { "text": "Change User Account Control settings", "applet": "action_center", "section": "User Account Control", "admin": true },
+        { "text": "Troubleshoot common computer problems", "applet": "troubleshooting" },
+        { "text": "Restore your computer to an earlier time", "applet": "recovery" }
+      ],
+      "see_also": [ "backup_restore", "windows_update", "performance" ]
+    },
+    {
+      "id": "admin_tools", "name": "Administrative Tools", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Administrative Tools", "icon": "wrench", "accent": "#6A7A8C",
+      "description": "Tools for system administrators and advanced users.",
+      "keywords": [ "services", "event viewer", "computer management", "task scheduler", "mmc", "disk" ],
+      "tasks": [
+        { "text": "Free up disk space", "applet": "admin_tools" },
+        { "text": "Schedule tasks", "applet": "admin_tools" },
+        { "text": "View event logs", "applet": "admin_tools" }
+      ],
+      "see_also": [ "system", "device_manager" ]
+    },
+    {
+      "id": "autoplay", "name": "AutoPlay", "categories": [ "hardware_sound" ], "view": "Generic",
+      "heading": "Choose what happens when you insert each type of media or device", "icon": "play", "accent": "#2F8B4A",
+      "description": "AutoPlay can start a program automatically when you insert a CD, DVD, USB drive or other removable media.",
+      "keywords": [ "cd", "dvd", "usb", "media", "autorun" ],
+      "tasks": [
+        { "text": "Change default settings for media or devices", "applet": "autoplay" },
+        { "text": "Play CDs or other media automatically", "applet": "autoplay" }
+      ],
+      "see_also": [ "default_programs" ]
+    },
+    {
+      "id": "backup_restore", "name": "Backup and Restore", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Back up or restore your files", "icon": "backup", "accent": "#3B7D3B",
+      "description": "Create restore points and back up your files. Windows Backup runs in its own window.",
+      "keywords": [ "backup", "restore", "system protection", "restore point", "system image" ],
+      "tasks": [
+        { "text": "Back up your computer", "applet": "backup_restore" },
+        { "text": "Restore files from backup", "applet": "backup_restore" },
+        { "text": "Create a restore point", "applet": "backup_restore", "section": "System protection", "admin": true }
+      ],
+      "see_also": [ "recovery", "action_center" ]
+    },
+    {
+      "id": "bitlocker", "name": "BitLocker Drive Encryption", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Help protect your files and folders by encrypting your drives", "icon": "lock", "accent": "#8A6D2F",
+      "description": "BitLocker Drive Encryption helps prevent unauthorized access to files stored on the drives shown below.",
+      "keywords": [ "encryption", "encrypt", "tpm", "drive" ],
+      "tasks": [
+        { "text": "Protect your computer by encrypting data on your disk", "applet": "bitlocker", "admin": true },
+        { "text": "Manage BitLocker", "applet": "bitlocker", "admin": true }
+      ],
+      "see_also": [ "admin_tools" ],
+      "notice": "BitLocker Drive Encryption is not available on this edition of Windows. You can still view the encryption status of your drives.",
+      "notice_when": "!Pro"
+    },
+    {
+      "id": "color_management", "name": "Color Management", "categories": [ "appearance" ], "view": "Generic",
+      "heading": "Color Management", "icon": "colors", "accent": "#B5552F",
+      "description": "Color profiles installed on this computer for displays, printers and scanners.",
+      "keywords": [ "icc", "icm", "profile", "calibrate", "color" ],
+      "tasks": [ { "text": "Change advanced color management settings", "applet": "color_management" } ],
+      "see_also": [ "display" ]
+    },
+    {
+      "id": "credential_manager", "name": "Credential Manager", "categories": [ "user_accounts" ], "view": "Generic",
+      "heading": "Store credentials for automatic logon", "icon": "key", "accent": "#B08A1E",
+      "description": "Use Credential Manager to store credentials, such as user names and passwords, that you use to log on to websites or other computers on a network.",
+      "keywords": [ "password", "credentials", "vault", "logon", "windows credentials" ],
+      "tasks": [ { "text": "Manage Windows Credentials", "applet": "credential_manager" } ],
+      "see_also": [ "user_accounts" ]
+    },
+    {
+      "id": "date_time", "name": "Date and Time", "categories": [ "clock_region" ], "view": "Custom", "custom_view": "DateTime",
+      "heading": "Date and Time", "icon": "clock", "accent": "#2D7FB8",
+      "description": "Set the date, time, and time zone.",
+      "keywords": [ "clock", "time zone", "daylight", "ntp", "internet time", "calendar" ],
+      "tasks": [
+        { "text": "Set the time and date", "applet": "date_time", "admin": true },
+        { "text": "Change the time zone", "applet": "date_time" },
+        { "text": "Add clocks for different time zones", "applet": "date_time", "section": "clocks" },
+        { "text": "Synchronize with an Internet time server", "applet": "date_time", "section": "internet", "admin": true }
+      ]
+    },
+    {
+      "id": "default_programs", "name": "Default Programs", "categories": [ "programs" ], "view": "Generic",
+      "heading": "Choose the programs that Windows uses by default", "icon": "defaults", "accent": "#3E7FBF",
+      "description": "These are the programs that open each file type and protocol for your account.",
+      "keywords": [ "file association", "open with", "extension", "protocol", "browser" ],
+      "tasks": [
+        { "text": "Set your default programs", "applet": "default_programs" },
+        { "text": "Make a file type always open in a specific program", "applet": "default_programs" }
+      ],
+      "see_also": [ "autoplay", "programs_features" ],
+      "win11_status": "UCPD",
+      "notice": "Windows 10 and Windows 11 protect default app choices with a hash, and Windows 11 adds UCPD.sys. The associations below are shown read-only. To change one, use the program's own 'Set as default' option.",
+      "notice_when": "Win8"
+    },
+    {
+      "id": "desktop_gadgets", "name": "Desktop Gadgets", "categories": [ "appearance", "programs" ], "view": "Generic",
+      "heading": "Desktop Gadgets", "icon": "gadget", "accent": "#5D6F86",
+      "description": "Gadgets are mini-programs that sit on your desktop.",
+      "keywords": [ "gadget", "sidebar", "widget" ],
+      "win11_status": "Removed",
+      "notice": "Windows Desktop Gadgets were discontinued after Windows 7 because of security vulnerabilities and are not available on this version of Windows.",
+      "notice_when": "Win8"
+    },
+    {
+      "id": "device_manager", "name": "Device Manager", "categories": [ "hardware_sound", "system_security" ], "view": "Generic",
+      "heading": "Device Manager", "icon": "chip", "accent": "#5D6F86",
+      "description": "Hardware installed on this computer, grouped by type. Devices with a problem are shown in red.",
+      "keywords": [ "driver", "hardware", "device", "problem", "pnp" ],
+      "tasks": [ { "text": "Update device drivers", "applet": "device_manager", "admin": true } ],
+      "see_also": [ "devices_printers", "system" ]
+    },
+    {
+      "id": "devices_printers", "name": "Devices and Printers", "categories": [ "hardware_sound" ], "view": "Generic",
+      "heading": "Devices and Printers", "icon": "printer", "accent": "#5D6F86",
+      "description": "Devices and printers connected to this computer.",
+      "keywords": [ "printer", "scanner", "bluetooth", "device", "fax", "default printer" ],
+      "tasks": [
+        { "text": "Add a device", "applet": "devices_printers" },
+        { "text": "Add a printer", "applet": "devices_printers" },
+        { "text": "Device Manager", "applet": "device_manager", "admin": true }
+      ],
+      "see_also": [ "device_manager", "mouse", "keyboard", "sound" ]
+    },
+    {
+      "id": "display", "name": "Display", "categories": [ "appearance" ], "view": "Custom", "custom_view": "Display",
+      "heading": "Change the appearance of your display", "icon": "monitor", "accent": "#3A72C0",
+      "description": "Adjust screen resolution, orientation, refresh rate and text size.",
+      "keywords": [ "resolution", "screen", "monitor", "dpi", "text size", "cleartype", "refresh rate", "orientation" ],
+      "tasks": [
+        { "text": "Make text and other items larger or smaller", "applet": "display" },
+        { "text": "Adjust screen resolution", "applet": "display" },
+        { "text": "Connect to an external display", "applet": "display" }
+      ],
+      "see_also": [ "personalization", "fonts" ]
+    },
+    {
+      "id": "ease_of_access", "name": "Ease of Access Center", "categories": [ "ease_of_access" ], "view": "Generic",
+      "heading": "Make your computer easier to use", "icon": "access", "accent": "#1F7FC4",
+      "description": "Quick access to common tools and settings that make the computer easier to see, hear and use.",
+      "keywords": [ "accessibility", "magnifier", "narrator", "on-screen keyboard", "high contrast", "animations" ],
+      "tasks": [
+        { "text": "Optimize visual display", "applet": "ease_of_access", "section": "Make the computer easier to see" },
+        { "text": "Change how your keyboard works", "applet": "ease_of_access", "section": "Make the keyboard easier to use" },
+        { "text": "Change how your mouse works", "applet": "ease_of_access", "section": "Make the mouse easier to use" },
+        { "text": "Start Magnifier, Narrator or On-Screen Keyboard", "applet": "ease_of_access", "section": "Quick access to common tools" }
+      ],
+      "see_also": [ "speech", "mouse", "keyboard" ]
+    },
+    {
+      "id": "folder_options", "name": "Folder Options", "categories": [ "appearance" ], "view": "Generic",
+      "heading": "Folder Options", "icon": "folder", "accent": "#C8962B",
+      "description": "Change how files and folders are displayed and how folders open.",
+      "keywords": [ "hidden files", "file extensions", "explorer", "navigation pane", "check boxes" ],
+      "tasks": [
+        { "text": "Show hidden files and folders", "applet": "folder_options", "section": "View" },
+        { "text": "Change the file type associated with a file extension", "applet": "default_programs" }
+      ],
+      "see_also": [ "default_programs" ]
+    },
+    {
+      "id": "fonts", "name": "Fonts", "categories": [ "appearance" ], "view": "Generic",
+      "heading": "Preview, delete, or show and hide fonts", "icon": "font", "accent": "#C7442B",
+      "description": "Fonts installed on this computer, and font smoothing settings.",
+      "keywords": [ "font", "cleartype", "typeface", "smoothing" ],
+      "tasks": [
+        { "text": "Adjust ClearType text", "applet": "fonts", "section": "Font settings" },
+        { "text": "Preview, delete, or show and hide fonts", "applet": "fonts" }
+      ],
+      "see_also": [ "display", "personalization" ]
+    },
+    {
+      "id": "homegroup", "name": "HomeGroup", "categories": [ "network_internet" ], "view": "Generic",
+      "heading": "Share with other home computers", "icon": "home", "accent": "#2C8FC9",
+      "description": "HomeGroup shares pictures, music, videos, documents and printers between computers on a home network.",
+      "keywords": [ "homegroup", "sharing", "home network" ],
+      "win11_status": "Removed",
+      "notice": "HomeGroup was removed in Windows 10 version 1803. Use file sharing and network discovery instead.",
+      "notice_when": "Build17134",
+      "see_also": [ "network_sharing" ]
+    },
+    {
+      "id": "internet_options", "name": "Internet Options", "categories": [ "network_internet" ], "view": "Generic",
+      "heading": "Internet Properties", "icon": "globe", "accent": "#2C8FC9",
+      "description": "Change your home page, proxy server and browsing history settings. These WinINet settings apply to every program that uses them.",
+      "keywords": [ "proxy", "home page", "browser", "lan settings", "pac", "browsing history" ],
+      "tasks": [
+        { "text": "Change your homepage", "applet": "internet_options", "section": "Home page" },
+        { "text": "Connect to the Internet through a proxy server", "applet": "internet_options", "section": "LAN settings" },
+        { "text": "Delete browsing history and cookies", "applet": "internet_options", "section": "Browsing history" }
+      ],
+      "see_also": [ "network_sharing" ]
+    },
+    {
+      "id": "keyboard", "name": "Keyboard", "categories": [ "hardware_sound" ], "view": "Generic",
+      "heading": "Keyboard Properties", "icon": "keyboard", "accent": "#5D6F86",
+      "description": "Change keyboard repeat and cursor blink settings.",
+      "keywords": [ "repeat", "delay", "cursor blink", "typing" ],
+      "tasks": [ { "text": "Change cursor blink rate", "applet": "keyboard", "section": "Speed" } ],
+      "see_also": [ "region", "ease_of_access" ]
+    },
+    {
+      "id": "location_sensors", "name": "Location and Other Sensors", "categories": [ "hardware_sound" ], "view": "Generic",
+      "heading": "Location and Other Sensors", "icon": "pin", "accent": "#2E8B57",
+      "description": "Choose whether programs can use location information on this computer.",
+      "keywords": [ "location", "gps", "sensors", "privacy" ],
+      "see_also": [ "region" ]
+    },
+    {
+      "id": "mouse", "name": "Mouse", "categories": [ "hardware_sound" ], "view": "Custom", "custom_view": "Mouse",
+      "heading": "Mouse Properties", "icon": "mouse", "accent": "#5D6F86",
+      "description": "Change button configuration, double-click speed, pointer options and wheel settings.",
+      "keywords": [ "pointer", "double-click", "wheel", "scroll", "buttons", "left-handed", "trails" ],
+      "tasks": [
+        { "text": "Change mouse settings", "applet": "mouse" },
+        { "text": "Change how the mouse pointer looks", "applet": "mouse", "section": "pointers" },
+        { "text": "Change mouse wheel settings", "applet": "mouse", "section": "wheel" }
+      ]
+    },
+    {
+      "id": "network_sharing", "name": "Network and Sharing Center", "categories": [ "network_internet" ], "view": "Generic",
+      "heading": "View your basic network information and set up connections", "icon": "network", "accent": "#2C8FC9",
+      "description": "Active networks and the network adapters on this computer.",
+      "keywords": [ "network", "wifi", "ethernet", "adapter", "ip address", "dns", "connection" ],
+      "tasks": [
+        { "text": "View network status and tasks", "applet": "network_sharing" },
+        { "text": "Change adapter settings", "applet": "network_sharing", "section": "Change adapter settings" },
+        { "text": "Flush the DNS resolver cache", "applet": "network_sharing", "section": "Troubleshoot" }
+      ],
+      "see_also": [ "internet_options", "windows_firewall", "homegroup" ]
+    },
+    {
+      "id": "notification_icons", "name": "Notification Area Icons", "categories": [ "appearance" ], "view": "Generic",
+      "heading": "Select which icons and notifications appear on the taskbar", "icon": "tray", "accent": "#3A72C0",
+      "description": "Control which icons appear in the notification area and how the clock is shown.",
+      "keywords": [ "tray", "system tray", "notification area", "clock", "icons" ],
+      "see_also": [ "taskbar" ]
+    },
+    {
+      "id": "parental_controls", "name": "Parental Controls", "categories": [ "user_accounts" ], "view": "Generic",
+      "heading": "Choose a user and set up Parental Controls", "icon": "users", "accent": "#3A8D5A",
+      "description": "Parental Controls limit the hours, games and programs a child account can use.",
+      "keywords": [ "family", "child", "time limits", "family safety" ],
+      "win11_status": "Removed",
+      "notice": "On Windows 8 and later, Parental Controls were replaced by Microsoft Family Safety, which is managed online with a Microsoft account.",
+      "notice_when": "Win8",
+      "see_also": [ "user_accounts" ]
+    },
+    {
+      "id": "performance", "name": "Performance Information and Tools", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Rate and improve your computer's performance", "icon": "gauge", "accent": "#2E6FC0",
+      "description": "The Windows Experience Index assesses key system components. You can also adjust visual effects and processor scheduling.",
+      "keywords": [ "experience index", "winsat", "visual effects", "performance", "animations", "advanced system settings" ],
+      "tasks": [
+        { "text": "Adjust visual effects", "applet": "performance", "section": "Visual effects" },
+        { "text": "Adjust processor scheduling", "applet": "performance", "section": "Processor scheduling", "admin": true }
+      ],
+      "see_also": [ "system", "power_options", "action_center" ]
+    },
+    {
+      "id": "personalization", "name": "Personalization", "categories": [ "appearance" ], "view": "Generic",
+      "heading": "Change the visuals and sounds on your computer", "icon": "palette", "accent": "#7A4FB5",
+      "description": "Change the desktop background, window color, screen saver and desktop icons.",
+      "keywords": [ "background", "wallpaper", "screen saver", "theme", "desktop icons", "dark mode", "transparency" ],
+      "tasks": [
+        { "text": "Change desktop background", "applet": "personalization", "section": "Desktop Background" },
+        { "text": "Change screen saver", "applet": "personalization", "section": "Screen Saver" },
+        { "text": "Change desktop icons", "applet": "personalization", "section": "Desktop Icons" },
+        { "text": "Change window colors", "applet": "personalization", "section": "Window Color" }
+      ],
+      "see_also": [ "display", "taskbar", "ease_of_access" ]
+    },
+    {
+      "id": "power_options", "name": "Power Options", "categories": [ "system_security", "hardware_sound" ], "view": "Generic",
+      "heading": "Select a power plan", "icon": "battery", "accent": "#3B8D3B",
+      "description": "Power plans control how your computer uses power. Changes to the plan settings apply to the active plan.",
+      "keywords": [ "power plan", "sleep", "hibernate", "lid", "power button", "battery", "display off" ],
+      "tasks": [
+        { "text": "Change what the power buttons do", "applet": "power_options", "section": "Power buttons and lid" },
+        { "text": "Change when the computer sleeps", "applet": "power_options", "section": "Plugged in" }
+      ],
+      "see_also": [ "personalization", "performance" ],
+      "notice": "This computer uses Modern Standby (S0 low power idle). Windows only offers the Balanced plan, and sleep enters Modern Standby instead of S3.",
+      "notice_when": "S0ix"
+    },
+    {
+      "id": "programs_features", "name": "Programs and Features", "categories": [ "programs" ], "view": "Generic",
+      "heading": "Uninstall or change a program", "icon": "programs", "accent": "#3D7F3A",
+      "description": "To uninstall a program, click Uninstall next to it in the list.",
+      "keywords": [ "uninstall", "remove", "add or remove programs", "updates", "windows features", "optional features" ],
+      "tasks": [
+        { "text": "Uninstall a program", "applet": "programs_features", "section": "Uninstall or change a program" },
+        { "text": "Turn Windows features on or off", "applet": "programs_features", "section": "Turn Windows features on or off", "admin": true },
+        { "text": "View installed updates", "applet": "programs_features", "section": "View installed updates" }
+      ],
+      "see_also": [ "default_programs", "windows_update" ]
+    },
+    {
+      "id": "recovery", "name": "Recovery", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Restore this computer to an earlier point in time", "icon": "restore", "accent": "#3B7D3B",
+      "description": "Use System Restore, the Windows Recovery Environment and the system repair tools.",
+      "keywords": [ "system restore", "recovery", "winre", "repair", "sfc", "dism" ],
+      "see_also": [ "backup_restore", "troubleshooting" ]
+    },
+    {
+      "id": "region", "name": "Region and Language", "categories": [ "clock_region" ], "view": "Generic",
+      "heading": "Region and Language", "icon": "globe", "accent": "#2D7FB8",
+      "description": "Change date, time and number formats, your location, and keyboards or input languages.",
+      "keywords": [ "format", "date format", "currency", "decimal", "language", "keyboard layout", "location", "locale" ],
+      "tasks": [
+        { "text": "Change date, time, or number formats", "applet": "region", "section": "Formats" },
+        { "text": "Change location", "applet": "region", "section": "Location" },
+        { "text": "Change keyboards or other input methods", "applet": "region", "section": "Keyboards and Languages" }
+      ],
+      "see_also": [ "date_time", "keyboard" ]
+    },
+    {
+      "id": "sound", "name": "Sound", "categories": [ "hardware_sound" ], "view": "Custom", "custom_view": "Sound",
+      "heading": "Sound", "icon": "speaker", "accent": "#5D6F86",
+      "description": "Manage audio devices, change sound schemes and communications behavior.",
+      "keywords": [ "audio", "volume", "speakers", "microphone", "sound scheme", "playback", "recording" ],
+      "tasks": [
+        { "text": "Adjust system volume", "applet": "sound" },
+        { "text": "Change system sounds", "applet": "sound", "section": "sounds" },
+        { "text": "Manage audio devices", "applet": "sound" }
+      ]
+    },
+    {
+      "id": "speech", "name": "Speech Recognition", "categories": [ "ease_of_access" ], "view": "Generic",
+      "heading": "Text to Speech", "icon": "mic", "accent": "#1F7FC4",
+      "description": "Choose the voice and speed used by programs that read text aloud.",
+      "keywords": [ "speech", "voice", "text to speech", "tts", "narrator" ],
+      "tasks": [ { "text": "Change text to speech settings", "applet": "speech" } ],
+      "see_also": [ "ease_of_access" ]
+    },
+    {
+      "id": "system", "name": "System", "categories": [ "system_security" ], "view": "Custom", "custom_view": "System",
+      "heading": "View basic information about your computer", "icon": "computer", "accent": "#3A72C0",
+      "description": "Windows edition, processor, memory, computer name and activation.",
+      "keywords": [ "computer name", "ram", "processor", "remote desktop", "remote assistance", "activation", "about" ],
+      "tasks": [
+        { "text": "View amount of RAM and processor speed", "applet": "system" },
+        { "text": "Allow remote access", "applet": "system", "section": "Remote settings", "admin": true },
+        { "text": "See the name of this computer", "applet": "system" }
+      ]
+    },
+    {
+      "id": "taskbar", "name": "Taskbar and Start Menu", "categories": [ "appearance" ], "view": "Generic",
+      "heading": "Taskbar and Start Menu Properties", "icon": "taskbar", "accent": "#3A72C0",
+      "description": "Customize the taskbar and Start menu.",
+      "keywords": [ "taskbar", "start menu", "auto-hide", "combine", "peek", "jump list", "widgets", "alignment" ],
+      "tasks": [
+        { "text": "Customize the Start menu", "applet": "taskbar", "section": "Start Menu" },
+        { "text": "Customize icons on the taskbar", "applet": "notification_icons" }
+      ],
+      "see_also": [ "notification_icons", "personalization" ]
+    },
+    {
+      "id": "troubleshooting", "name": "Troubleshooting", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Troubleshoot computer problems", "icon": "help", "accent": "#2E6FC0",
+      "description": "Run built-in repair tools to fix common problems.",
+      "keywords": [ "troubleshoot", "fix", "repair", "problem", "diagnose", "memory" ],
+      "see_also": [ "recovery", "action_center" ]
+    },
+    {
+      "id": "user_accounts", "name": "User Accounts", "categories": [ "user_accounts" ], "view": "Generic",
+      "heading": "Make changes to your user account", "icon": "user", "accent": "#3A8D5A",
+      "description": "Your account and the other accounts on this computer.",
+      "keywords": [ "account", "user", "password", "administrator", "picture", "uac" ],
+      "tasks": [
+        { "text": "Change your account picture", "applet": "user_accounts" },
+        { "text": "Add or remove user accounts", "applet": "user_accounts", "section": "Manage accounts", "admin": true },
+        { "text": "Change User Account Control settings", "applet": "action_center", "section": "User Account Control", "admin": true }
+      ],
+      "see_also": [ "credential_manager", "parental_controls" ]
+    },
+    {
+      "id": "windows_defender", "name": "Windows Defender", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Windows Defender", "icon": "castle", "accent": "#2E6FC0",
+      "description": "Protection against spyware and other potentially unwanted software.",
+      "keywords": [ "antivirus", "spyware", "malware", "defender", "real-time protection" ],
+      "see_also": [ "action_center", "windows_firewall" ]
+    },
+    {
+      "id": "windows_firewall", "name": "Windows Firewall", "categories": [ "system_security", "network_internet" ], "view": "Generic",
+      "heading": "Help protect your computer with Windows Firewall", "icon": "firewall", "accent": "#B5552F",
+      "description": "Windows Firewall can help prevent hackers or malicious software from gaining access to your computer through the Internet or a network. Changes are applied with netsh.exe.",
+      "keywords": [ "firewall", "ports", "block", "network profile", "netsh" ],
+      "tasks": [
+        { "text": "Turn Windows Firewall on or off", "applet": "windows_firewall", "admin": true },
+        { "text": "Restore defaults", "applet": "windows_firewall", "section": "Restore defaults", "admin": true }
+      ],
+      "see_also": [ "action_center", "network_sharing" ]
+    },
+    {
+      "id": "windows_update", "name": "Windows Update", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Change settings", "icon": "update", "accent": "#2E6FC0",
+      "description": "Choose how Windows can install updates. These settings are written as Windows Update policies.",
+      "keywords": [ "update", "patch", "automatic updates", "hotfix" ],
+      "tasks": [
+        { "text": "Turn automatic updating on or off", "applet": "windows_update", "admin": true },
+        { "text": "View installed updates", "applet": "programs_features", "section": "View installed updates" }
+      ],
+      "see_also": [ "programs_features", "action_center" ]
+    }
+  ],
+
+  "settings": [
+    { "id": "ac.security", "category": "system_security", "applet": "action_center", "section": "Security",
+      "label": "Security products", "control": "info_list", "backend_type": "provider", "provider": "SecurityProducts",
+      "requires_capability": "SecurityCenter" },
+    { "id": "ac.uac.level", "category": "system_security", "applet": "action_center", "section": "User Account Control",
+      "label": "Notify me about changes to my computer", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKLM", "registry_path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "value_name": "ConsentPromptBehaviorAdmin", "value_kind": "DWord", "default_value": "5", "requires_admin": true, "refresh_mechanism": "None",
+      "options": [
+        { "label": "Always notify", "value": "2" },
+        { "label": "Notify me only when programs try to make changes to my computer (default)", "value": "5" },
+        { "label": "Never notify", "value": "0" }
+      ] },
+    { "id": "ac.uac.securedesktop", "category": "system_security", "applet": "action_center", "section": "User Account Control",
+      "label": "Dim my desktop when prompting (secure desktop)", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKLM", "registry_path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "value_name": "PromptOnSecureDesktop", "value_kind": "DWord", "default_value": "1", "requires_admin": true, "refresh_mechanism": "None" },
+
+    { "id": "at.tools", "category": "system_security", "applet": "admin_tools", "label": "Administrative tools", "control": "info_list",
+      "backend_type": "provider", "provider": "AdminTools" },
+
+    { "id": "ap.enabled", "category": "hardware_sound", "applet": "autoplay", "label": "Use AutoPlay for all media and devices", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers",
+      "value_name": "DisableAutoplay", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "0",
+      "refresh_mechanism": "SHChangeNotify" },
+
+    { "id": "br.restorepoints", "category": "system_security", "applet": "backup_restore", "section": "System protection",
+      "label": "Restore points", "control": "info_list", "backend_type": "provider", "provider": "RestorePoints" },
+    { "id": "br.create", "category": "system_security", "applet": "backup_restore", "section": "System protection",
+      "label": "Create a restore point", "control": "action", "backend_type": "api", "api_or_command": "elevated:restore_point",
+      "requires_admin": true, "description": "Creates a restore point for the system drive right now. System protection must be turned on." },
+    { "id": "br.backup", "category": "system_security", "applet": "backup_restore", "section": "Backup",
+      "label": "Open Windows Backup", "control": "action", "backend_type": "api", "api_or_command": "launch:%windir%\\System32\\sdclt.exe",
+      "description": "Starts Backup and Restore (Windows 7) to set up or restore a file backup or a system image." },
+
+    { "id": "bl.volumes", "category": "system_security", "applet": "bitlocker", "label": "Drives", "control": "info_list",
+      "backend_type": "provider", "provider": "BitLockerVolumes" },
+
+    { "id": "cm.profiles", "category": "appearance", "applet": "color_management", "label": "Installed color profiles", "control": "info_list",
+      "backend_type": "provider", "provider": "ColorProfiles" },
+
+    { "id": "cr.list", "category": "user_accounts", "applet": "credential_manager", "label": "Windows and generic credentials", "control": "info_list",
+      "backend_type": "provider", "provider": "Credentials" },
+
+    { "id": "dp.assoc", "category": "programs", "applet": "default_programs", "label": "File type and protocol associations", "control": "info_list",
+      "backend_type": "provider", "provider": "DefaultAssociations", "win11_status": "UCPD" },
+
+    { "id": "dm.devices", "category": "hardware_sound", "applet": "device_manager", "label": "Devices", "control": "info_list",
+      "backend_type": "provider", "provider": "Devices" },
+    { "id": "dm.mmc", "category": "hardware_sound", "applet": "device_manager", "label": "Open the Device Manager console", "control": "action",
+      "backend_type": "api", "api_or_command": "launch:%windir%\\System32\\mmc.exe|devmgmt.msc",
+      "description": "Update, roll back, disable or uninstall drivers." },
+
+    { "id": "dv.list", "category": "hardware_sound", "applet": "devices_printers", "section": "Devices", "label": "Devices and printers", "control": "info_list",
+      "backend_type": "provider", "provider": "DevicesAndPrinters" },
+    { "id": "dv.defaultprinter", "category": "hardware_sound", "applet": "devices_printers", "section": "Printers",
+      "label": "Default printer", "control": "dropdown", "backend_type": "api", "api_or_command": "DefaultPrinter",
+      "options_provider": "Printers", "refresh_mechanism": "WM_SETTINGCHANGE:windows" },
+    { "id": "dv.legacyprinter", "category": "hardware_sound", "applet": "devices_printers", "section": "Printers",
+      "label": "Let Windows manage my default printer", "control": "checkbox",
+      "description": "When on, the default printer is the one you used most recently at your current location.",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+      "value_name": "LegacyDefaultPrinterMode", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "0",
+      "requires_capability": "Win10", "refresh_mechanism": "WM_SETTINGCHANGE:windows" },
+
+    { "id": "ds.textsize", "category": "appearance", "applet": "display", "section": "Text size",
+      "label": "Make it easier to read what's on your screen", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Control Panel\\Desktop",
+      "value_name": "LogPixels", "value_kind": "DWord", "default_value": "96", "refresh_mechanism": "LogoffRequired",
+      "options": [
+        { "label": "Smaller - 100% (default)", "value": "96", "also_set": [ { "name": "Win8DpiScaling", "value": "0", "kind": "DWord" } ] },
+        { "label": "Medium - 125%", "value": "120", "also_set": [ { "name": "Win8DpiScaling", "value": "1", "kind": "DWord" } ] },
+        { "label": "Larger - 150%", "value": "144", "also_set": [ { "name": "Win8DpiScaling", "value": "1", "kind": "DWord" } ] },
+        { "label": "Extra large - 200%", "value": "192", "also_set": [ { "name": "Win8DpiScaling", "value": "1", "kind": "DWord" } ] }
+      ] },
+    { "id": "ds.cleartype", "category": "appearance", "applet": "display", "section": "Text size",
+      "label": "Turn on ClearType", "control": "checkbox", "backend_type": "spi", "spi_get": 8202, "spi_set": 8203, "spi_set_mode": "pv",
+      "on_value": "2", "off_value": "1", "refresh_mechanism": "SPIF_SENDCHANGE" },
+
+    { "id": "ea.tool.magnifier", "category": "ease_of_access", "applet": "ease_of_access", "section": "Quick access to common tools",
+      "label": "Start Magnifier", "control": "action", "backend_type": "api", "api_or_command": "launch:%windir%\\System32\\Magnify.exe" },
+    { "id": "ea.tool.narrator", "category": "ease_of_access", "applet": "ease_of_access", "section": "Quick access to common tools",
+      "label": "Start Narrator", "control": "action", "backend_type": "api", "api_or_command": "launch:%windir%\\System32\\Narrator.exe" },
+    { "id": "ea.tool.osk", "category": "ease_of_access", "applet": "ease_of_access", "section": "Quick access to common tools",
+      "label": "Start On-Screen Keyboard", "control": "action", "backend_type": "api", "api_or_command": "launch:%windir%\\System32\\osk.exe" },
+    { "id": "ea.see.animations", "category": "ease_of_access", "applet": "ease_of_access", "section": "Make the computer easier to see",
+      "label": "Turn off all unnecessary animations (when possible)", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 4162, "spi_set": 4163, "spi_set_mode": "pv", "on_value": "0", "off_value": "1",
+      "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "ea.see.focus", "category": "ease_of_access", "applet": "ease_of_access", "section": "Make the computer easier to see",
+      "label": "Make the focus rectangle thicker", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 8206, "spi_set": 8207, "spi_set_mode": "pv", "on_value": "2", "off_value": "1",
+      "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "ea.see.caret", "category": "ease_of_access", "applet": "ease_of_access", "section": "Make the computer easier to see",
+      "label": "Set the thickness of the blinking cursor", "control": "dropdown",
+      "backend_type": "spi", "spi_get": 8198, "spi_set": 8199, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE",
+      "options": [
+        { "label": "1", "value": "1" }, { "label": "2", "value": "2" }, { "label": "3", "value": "3" },
+        { "label": "4", "value": "4" }, { "label": "5", "value": "5" }
+      ] },
+    { "id": "ea.see.duration", "category": "ease_of_access", "applet": "ease_of_access", "section": "Make the computer easier to see",
+      "label": "How long should Windows notification dialog boxes stay open?", "control": "dropdown",
+      "backend_type": "spi", "spi_get": 8214, "spi_set": 8215, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE",
+      "options": [
+        { "label": "5 seconds", "value": "5" }, { "label": "7 seconds", "value": "7" }, { "label": "15 seconds", "value": "15" },
+        { "label": "30 seconds", "value": "30" }, { "label": "1 minute", "value": "60" }, { "label": "5 minutes", "value": "300" }
+      ] },
+    { "id": "ea.kb.cues", "category": "ease_of_access", "applet": "ease_of_access", "section": "Make the keyboard easier to use",
+      "label": "Underline keyboard shortcuts and access keys", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 4106, "spi_set": 4107, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "ea.mouse.hover", "category": "ease_of_access", "applet": "ease_of_access", "section": "Make the mouse easier to use",
+      "label": "Activate a window by hovering over it with the mouse", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 4096, "spi_set": 4097, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "ea.mouse.snap", "category": "ease_of_access", "applet": "ease_of_access", "section": "Make the mouse easier to use",
+      "label": "Prevent windows from being automatically arranged when moved to the edge of the screen", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 130, "spi_set": 131, "spi_set_mode": "pv", "on_value": "0", "off_value": "1",
+      "refresh_mechanism": "SPIF_SENDCHANGE" },
+
+    { "id": "fo.navall", "category": "appearance", "applet": "folder_options", "section": "Navigation pane",
+      "label": "Show all folders", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "NavPaneShowAllFolders", "value_kind": "DWord", "default_value": "0", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState;SHChangeNotify" },
+    { "id": "fo.navexpand", "category": "appearance", "applet": "folder_options", "section": "Navigation pane",
+      "label": "Automatically expand to current folder", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "NavPaneExpandToCurrentFolder", "value_kind": "DWord", "default_value": "0", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState;SHChangeNotify" },
+    { "id": "fo.hidden", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Hidden files and folders", "control": "radio",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "Hidden", "value_kind": "DWord", "default_value": "2", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState;SHChangeNotify",
+      "options": [
+        { "label": "Don't show hidden files, folders, or drives", "value": "2" },
+        { "label": "Show hidden files, folders, and drives", "value": "1" }
+      ] },
+    { "id": "fo.hideext", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Hide extensions for known file types", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "HideFileExt", "value_kind": "DWord", "default_value": "1", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState;SHChangeNotify" },
+    { "id": "fo.superhidden", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Hide protected operating system files (Recommended)", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "ShowSuperHidden", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "0",
+      "refresh_mechanism": "WM_SETTINGCHANGE:ShellState;SHChangeNotify" },
+    { "id": "fo.iconsonly", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Always show icons, never thumbnails", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "IconsOnly", "value_kind": "DWord", "default_value": "0", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState;SHChangeNotify" },
+    { "id": "fo.fullpath", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Display the full path in the title bar", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\CabinetState",
+      "value_name": "FullPath", "value_kind": "DWord", "default_value": "0", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState;SHChangeNotify" },
+    { "id": "fo.separate", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Launch folder windows in a separate process", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "SeparateProcess", "value_kind": "DWord", "default_value": "0", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState" },
+    { "id": "fo.compcolor", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Show encrypted or compressed NTFS files in color", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "ShowCompColor", "value_kind": "DWord", "default_value": "1", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState;SHChangeNotify" },
+    { "id": "fo.infotip", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Show pop-up description for folder and desktop items", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "ShowInfoTip", "value_kind": "DWord", "default_value": "1", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState" },
+    { "id": "fo.previewhandlers", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Show preview handlers in preview pane", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "ShowPreviewHandlers", "value_kind": "DWord", "default_value": "1", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState" },
+    { "id": "fo.checkboxes", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Use check boxes to select items", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "AutoCheckSelect", "value_kind": "DWord", "default_value": "0", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState;SHChangeNotify" },
+    { "id": "fo.sharingwizard", "category": "appearance", "applet": "folder_options", "section": "View",
+      "label": "Use Sharing Wizard (Recommended)", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "SharingWizardOn", "value_kind": "DWord", "default_value": "1", "refresh_mechanism": "WM_SETTINGCHANGE:ShellState" },
+
+    { "id": "ft.smoothing", "category": "appearance", "applet": "fonts", "section": "Font settings",
+      "label": "Smooth edges of screen fonts", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 74, "spi_set": 75, "spi_set_mode": "ui", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "ft.cleartype", "category": "appearance", "applet": "fonts", "section": "Font settings",
+      "label": "Turn on ClearType", "control": "checkbox", "backend_type": "spi", "spi_get": 8202, "spi_set": 8203, "spi_set_mode": "pv",
+      "on_value": "2", "off_value": "1", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "ft.list", "category": "appearance", "applet": "fonts", "section": "Installed fonts",
+      "label": "Fonts", "control": "info_list", "backend_type": "provider", "provider": "Fonts" },
+
+    { "id": "hg.status", "category": "network_internet", "applet": "homegroup", "label": "HomeGroup Provider service", "control": "info",
+      "backend_type": "api", "api_or_command": "ServiceStatus:HomeGroupProvider", "default_value": "Not available" },
+
+    { "id": "io.homepage", "category": "network_internet", "applet": "internet_options", "section": "Home page",
+      "label": "Home page", "control": "text",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Internet Explorer\\Main",
+      "value_name": "Start Page", "value_kind": "String", "refresh_mechanism": "WinINet" },
+    { "id": "io.clearonexit", "category": "network_internet", "applet": "internet_options", "section": "Browsing history",
+      "label": "Delete browsing history on exit", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Internet Explorer\\Privacy",
+      "value_name": "ClearBrowsingHistoryOnExit", "value_kind": "DWord", "default_value": "0", "refresh_mechanism": "WinINet" },
+    { "id": "io.proxyenable", "category": "network_internet", "applet": "internet_options", "section": "LAN settings",
+      "label": "Use a proxy server for your LAN", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+      "value_name": "ProxyEnable", "value_kind": "DWord", "default_value": "0", "refresh_mechanism": "WinINet" },
+    { "id": "io.proxyserver", "category": "network_internet", "applet": "internet_options", "section": "LAN settings",
+      "label": "Proxy server (address:port)", "control": "text",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+      "value_name": "ProxyServer", "value_kind": "String", "empty_deletes": true, "refresh_mechanism": "WinINet" },
+    { "id": "io.proxybypass", "category": "network_internet", "applet": "internet_options", "section": "LAN settings",
+      "label": "Do not use proxy server for addresses beginning with", "control": "text",
+      "description": "Use semicolons ( ; ) to separate entries. Add <local> to bypass the proxy for local addresses.",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+      "value_name": "ProxyOverride", "value_kind": "String", "empty_deletes": true, "refresh_mechanism": "WinINet" },
+    { "id": "io.pac", "category": "network_internet", "applet": "internet_options", "section": "LAN settings",
+      "label": "Use automatic configuration script (address)", "control": "text",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+      "value_name": "AutoConfigURL", "value_kind": "String", "empty_deletes": true, "refresh_mechanism": "WinINet" },
+
+    { "id": "kb.delay", "category": "hardware_sound", "applet": "keyboard", "section": "Speed",
+      "label": "Repeat delay", "control": "slider", "backend_type": "spi", "spi_get": 22, "spi_set": 23, "spi_set_mode": "ui",
+      "min": 0, "max": 3, "reverse": true, "left_label": "Long", "right_label": "Short", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "kb.rate", "category": "hardware_sound", "applet": "keyboard", "section": "Speed",
+      "label": "Repeat rate", "control": "slider", "backend_type": "spi", "spi_get": 10, "spi_set": 11, "spi_set_mode": "ui",
+      "min": 0, "max": 31, "left_label": "Slow", "right_label": "Fast", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "kb.blink", "category": "hardware_sound", "applet": "keyboard", "section": "Speed",
+      "label": "Cursor blink rate", "control": "slider", "backend_type": "api", "api_or_command": "CaretBlinkTime",
+      "min": 200, "max": 1200, "reverse": true, "left_label": "Slow", "right_label": "Fast", "unit": "ms",
+      "refresh_mechanism": "WM_SETTINGCHANGE" },
+    { "id": "kb.hardware", "category": "hardware_sound", "applet": "keyboard", "section": "Hardware",
+      "label": "Keyboards", "control": "info_list", "backend_type": "provider", "provider": "Keyboards" },
+
+    { "id": "ls.user", "category": "hardware_sound", "applet": "location_sensors", "section": "Location",
+      "label": "Let apps use my location", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+      "value_name": "Value", "value_kind": "String", "on_value": "Allow", "off_value": "Deny", "default_value": "Allow",
+      "requires_capability": "Win10", "refresh_mechanism": "None" },
+    { "id": "ls.system", "category": "hardware_sound", "applet": "location_sensors", "section": "Location",
+      "label": "Allow location access on this device (all users)", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKLM", "registry_path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+      "value_name": "Value", "value_kind": "String", "on_value": "Allow", "off_value": "Deny", "default_value": "Allow",
+      "requires_admin": true, "requires_capability": "Win10", "refresh_mechanism": "None" },
+
+    { "id": "ns.networks", "category": "network_internet", "applet": "network_sharing", "section": "View your active networks",
+      "label": "Active networks", "control": "info_list", "backend_type": "provider", "provider": "NetworkSummary" },
+    { "id": "ns.adapters", "category": "network_internet", "applet": "network_sharing", "section": "Change adapter settings",
+      "label": "Network adapters", "control": "info_list", "backend_type": "provider", "provider": "NetworkAdapters" },
+    { "id": "ns.flushdns", "category": "network_internet", "applet": "network_sharing", "section": "Troubleshoot",
+      "label": "Flush DNS resolver cache", "control": "action", "backend_type": "api", "api_or_command": "api:FlushDns",
+      "description": "Clears cached name lookups. Use this when a website or computer name resolves to an old address." },
+
+    { "id": "ni.autotray", "category": "appearance", "applet": "notification_icons", "section": "Notification area",
+      "label": "Always show all icons and notifications on the taskbar", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+      "value_name": "EnableAutoTray", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "1",
+      "win11_status": "Removed", "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings" },
+    { "id": "ni.seconds", "category": "appearance", "applet": "notification_icons", "section": "Clock",
+      "label": "Show seconds in the system clock", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "ShowSecondsInSystemClock", "value_kind": "DWord", "default_value": "0",
+      "requires_capability": "Win10", "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings" },
+
+    { "id": "pf.vfx.dragfull", "category": "system_security", "applet": "performance", "section": "Visual effects",
+      "label": "Show window contents while dragging", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 38, "spi_set": 37, "spi_set_mode": "ui", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "pf.vfx.client", "category": "system_security", "applet": "performance", "section": "Visual effects",
+      "label": "Animate controls and elements inside windows", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 4162, "spi_set": 4163, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "pf.vfx.combo", "category": "system_security", "applet": "performance", "section": "Visual effects",
+      "label": "Slide open combo boxes", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 4100, "spi_set": 4101, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "pf.vfx.listbox", "category": "system_security", "applet": "performance", "section": "Visual effects",
+      "label": "Smooth-scroll list boxes", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 4102, "spi_set": 4103, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "pf.vfx.menu", "category": "system_security", "applet": "performance", "section": "Visual effects",
+      "label": "Fade or slide menus into view", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 4098, "spi_set": 4099, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "pf.vfx.tooltip", "category": "system_security", "applet": "performance", "section": "Visual effects",
+      "label": "Fade or slide ToolTips into view", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 4118, "spi_set": 4119, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "pf.vfx.cursorshadow", "category": "system_security", "applet": "performance", "section": "Visual effects",
+      "label": "Show shadows under mouse pointer", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 4122, "spi_set": 4123, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "pf.vfx.dropshadow", "category": "system_security", "applet": "performance", "section": "Visual effects",
+      "label": "Show shadows under windows", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 4132, "spi_set": 4133, "spi_set_mode": "pv", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "pf.vfx.fontsmooth", "category": "system_security", "applet": "performance", "section": "Visual effects",
+      "label": "Smooth edges of screen fonts", "control": "checkbox",
+      "backend_type": "spi", "spi_get": 74, "spi_set": 75, "spi_set_mode": "ui", "refresh_mechanism": "SPIF_SENDCHANGE" },
+    { "id": "pf.sched", "category": "system_security", "applet": "performance", "section": "Processor scheduling",
+      "label": "Adjust for best performance of", "control": "radio",
+      "backend_type": "registry", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+      "value_name": "Win32PrioritySeparation", "value_kind": "DWord", "default_value": "2", "requires_admin": true, "refresh_mechanism": "None",
+      "options": [
+        { "label": "Programs", "value": "38" },
+        { "label": "Background services", "value": "24" }
+      ] },
+    { "id": "pf.winsat", "category": "system_security", "applet": "performance", "section": "Windows Experience Index",
+      "label": "Assessment scores", "control": "info_list", "backend_type": "provider", "provider": "WinSAT" },
+    { "id": "pf.winsat.run", "category": "system_security", "applet": "performance", "section": "Windows Experience Index",
+      "label": "Re-run the assessment", "control": "action", "backend_type": "api", "api_or_command": "elevated:winsat.exe|formal",
+      "requires_admin": true, "description": "The assessment can take several minutes. Close other programs first." },
+
+    { "id": "ps.wallpaper", "category": "appearance", "applet": "personalization", "section": "Desktop Background",
+      "label": "Picture location", "control": "file", "file_filter": "Pictures (*.jpg;*.jpeg;*.bmp;*.png;*.gif)|*.jpg;*.jpeg;*.bmp;*.png;*.gif|All files (*.*)|*.*",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Control Panel\\Desktop",
+      "value_name": "Wallpaper", "value_kind": "String", "refresh_mechanism": "Wallpaper" },
+    { "id": "ps.wallstyle", "category": "appearance", "applet": "personalization", "section": "Desktop Background",
+      "label": "Picture position", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Control Panel\\Desktop",
+      "value_name": "WallpaperStyle", "value_kind": "String", "default_value": "10", "refresh_mechanism": "Wallpaper",
+      "options": [
+        { "label": "Fill", "value": "10", "also_set": [ { "name": "TileWallpaper", "value": "0", "kind": "String" } ] },
+        { "label": "Fit", "value": "6", "also_set": [ { "name": "TileWallpaper", "value": "0", "kind": "String" } ] },
+        { "label": "Stretch", "value": "2", "also_set": [ { "name": "TileWallpaper", "value": "0", "kind": "String" } ] },
+        { "label": "Center", "value": "0", "also_set": [ { "name": "TileWallpaper", "value": "0", "kind": "String" } ] }
+      ] },
+    { "id": "ps.lighttheme.apps", "category": "appearance", "applet": "personalization", "section": "Window Color",
+      "label": "App mode", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "value_name": "AppsUseLightTheme", "value_kind": "DWord", "default_value": "1",
+      "requires_capability": "Win10", "refresh_mechanism": "WM_SETTINGCHANGE:ImmersiveColorSet",
+      "options": [ { "label": "Light", "value": "1" }, { "label": "Dark", "value": "0" } ] },
+    { "id": "ps.lighttheme.system", "category": "appearance", "applet": "personalization", "section": "Window Color",
+      "label": "Windows mode (taskbar and Start)", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "value_name": "SystemUsesLightTheme", "value_kind": "DWord", "default_value": "0",
+      "requires_capability": "Build18282", "refresh_mechanism": "WM_SETTINGCHANGE:ImmersiveColorSet",
+      "options": [ { "label": "Light", "value": "1" }, { "label": "Dark", "value": "0" } ] },
+    { "id": "ps.transparency", "category": "appearance", "applet": "personalization", "section": "Window Color",
+      "label": "Enable transparency", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "value_name": "EnableTransparency", "value_kind": "DWord", "default_value": "1",
+      "requires_capability": "Win10", "refresh_mechanism": "WM_SETTINGCHANGE:ImmersiveColorSet" },
+    { "id": "ps.accentprevalence", "category": "appearance", "applet": "personalization", "section": "Window Color",
+      "label": "Show accent color on title bars and window borders", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\DWM",
+      "value_name": "ColorPrevalence", "value_kind": "DWord", "default_value": "0",
+      "requires_capability": "Win10", "refresh_mechanism": "WM_SETTINGCHANGE:ImmersiveColorSet" },
+    { "id": "ps.ss.file", "category": "appearance", "applet": "personalization", "section": "Screen Saver",
+      "label": "Screen saver", "control": "dropdown", "options_provider": "ScreenSavers",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Control Panel\\Desktop",
+      "value_name": "SCRNSAVE.EXE", "value_kind": "String", "empty_deletes": true, "refresh_mechanism": "WM_SETTINGCHANGE" },
+    { "id": "ps.ss.timeout", "category": "appearance", "applet": "personalization", "section": "Screen Saver",
+      "label": "Wait", "control": "dropdown", "backend_type": "spi", "spi_get": 14, "spi_set": 15, "spi_set_mode": "ui",
+      "refresh_mechanism": "SPIF_SENDCHANGE",
+      "options": [
+        { "label": "1 minute", "value": "60" }, { "label": "3 minutes", "value": "180" }, { "label": "5 minutes", "value": "300" },
+        { "label": "10 minutes", "value": "600" }, { "label": "15 minutes", "value": "900" }, { "label": "20 minutes", "value": "1200" },
+        { "label": "30 minutes", "value": "1800" }, { "label": "1 hour", "value": "3600" }
+      ] },
+    { "id": "ps.ss.secure", "category": "appearance", "applet": "personalization", "section": "Screen Saver",
+      "label": "On resume, display logon screen", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Control Panel\\Desktop",
+      "value_name": "ScreenSaverIsSecure", "value_kind": "String", "default_value": "0", "refresh_mechanism": "WM_SETTINGCHANGE" },
+    { "id": "ps.icon.computer", "category": "appearance", "applet": "personalization", "section": "Desktop Icons",
+      "label": "Computer", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "value_name": "{20D04FE0-3AEA-1069-A2D8-08002B30309D}", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "1",
+      "refresh_mechanism": "SHChangeNotify" },
+    { "id": "ps.icon.userfiles", "category": "appearance", "applet": "personalization", "section": "Desktop Icons",
+      "label": "User's Files", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "value_name": "{59031a47-3f72-44a7-89c5-5595fe6b30ee}", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "1",
+      "refresh_mechanism": "SHChangeNotify" },
+    { "id": "ps.icon.network", "category": "appearance", "applet": "personalization", "section": "Desktop Icons",
+      "label": "Network", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "value_name": "{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "1",
+      "refresh_mechanism": "SHChangeNotify" },
+    { "id": "ps.icon.recycle", "category": "appearance", "applet": "personalization", "section": "Desktop Icons",
+      "label": "Recycle Bin", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "value_name": "{645FF040-5081-101B-9F08-00AA002F954E}", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "0",
+      "refresh_mechanism": "SHChangeNotify" },
+    { "id": "ps.icon.controlpanel", "category": "appearance", "applet": "personalization", "section": "Desktop Icons",
+      "label": "Control Panel", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "value_name": "{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "1",
+      "refresh_mechanism": "SHChangeNotify" },
+
+    { "id": "po.plan", "category": "system_security", "applet": "power_options", "section": "Preferred plan",
+      "label": "Power plan", "control": "dropdown", "backend_type": "api", "api_or_command": "ActivePowerScheme",
+      "options_provider": "PowerSchemes", "refresh_mechanism": "None" },
+    { "id": "po.ac.display", "category": "system_security", "applet": "power_options", "section": "Plugged in",
+      "label": "Turn off the display", "control": "dropdown", "backend_type": "api",
+      "api_or_command": "PowerAC:7516b95f-f776-4464-8c53-06167f40cc99:3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e", "refresh_mechanism": "None",
+      "options": [
+        { "label": "1 minute", "value": "60" }, { "label": "2 minutes", "value": "120" }, { "label": "5 minutes", "value": "300" },
+        { "label": "10 minutes", "value": "600" }, { "label": "15 minutes", "value": "900" }, { "label": "20 minutes", "value": "1200" },
+        { "label": "30 minutes", "value": "1800" }, { "label": "1 hour", "value": "3600" }, { "label": "2 hours", "value": "7200" },
+        { "label": "5 hours", "value": "18000" }, { "label": "Never", "value": "0" }
+      ] },
+    { "id": "po.ac.sleep", "category": "system_security", "applet": "power_options", "section": "Plugged in",
+      "label": "Put the computer to sleep", "control": "dropdown", "backend_type": "api",
+      "api_or_command": "PowerAC:238c9fa8-0aad-41ed-83f4-97be242c8f20:29f6c1db-86da-48c5-9fdb-f2b67b1f44da", "refresh_mechanism": "None",
+      "options": [
+        { "label": "1 minute", "value": "60" }, { "label": "5 minutes", "value": "300" }, { "label": "10 minutes", "value": "600" },
+        { "label": "15 minutes", "value": "900" }, { "label": "30 minutes", "value": "1800" }, { "label": "1 hour", "value": "3600" },
+        { "label": "2 hours", "value": "7200" }, { "label": "5 hours", "value": "18000" }, { "label": "Never", "value": "0" }
+      ] },
+    { "id": "po.ac.hibernate", "category": "system_security", "applet": "power_options", "section": "Plugged in",
+      "label": "Hibernate after", "control": "dropdown", "backend_type": "api", "requires_capability": "S4",
+      "api_or_command": "PowerAC:238c9fa8-0aad-41ed-83f4-97be242c8f20:9d7815a6-7ee4-497e-8888-515a05f02364", "refresh_mechanism": "None",
+      "options": [
+        { "label": "30 minutes", "value": "1800" }, { "label": "1 hour", "value": "3600" }, { "label": "3 hours", "value": "10800" },
+        { "label": "5 hours", "value": "18000" }, { "label": "Never", "value": "0" }
+      ] },
+    { "id": "po.dc.display", "category": "system_security", "applet": "power_options", "section": "On battery",
+      "label": "Turn off the display", "control": "dropdown", "backend_type": "api", "requires_capability": "Battery",
+      "api_or_command": "PowerDC:7516b95f-f776-4464-8c53-06167f40cc99:3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e", "refresh_mechanism": "None",
+      "options": [
+        { "label": "1 minute", "value": "60" }, { "label": "2 minutes", "value": "120" }, { "label": "5 minutes", "value": "300" },
+        { "label": "10 minutes", "value": "600" }, { "label": "15 minutes", "value": "900" }, { "label": "20 minutes", "value": "1200" },
+        { "label": "30 minutes", "value": "1800" }, { "label": "1 hour", "value": "3600" }, { "label": "Never", "value": "0" }
+      ] },
+    { "id": "po.dc.sleep", "category": "system_security", "applet": "power_options", "section": "On battery",
+      "label": "Put the computer to sleep", "control": "dropdown", "backend_type": "api", "requires_capability": "Battery",
+      "api_or_command": "PowerDC:238c9fa8-0aad-41ed-83f4-97be242c8f20:29f6c1db-86da-48c5-9fdb-f2b67b1f44da", "refresh_mechanism": "None",
+      "options": [
+        { "label": "1 minute", "value": "60" }, { "label": "5 minutes", "value": "300" }, { "label": "10 minutes", "value": "600" },
+        { "label": "15 minutes", "value": "900" }, { "label": "30 minutes", "value": "1800" }, { "label": "1 hour", "value": "3600" },
+        { "label": "2 hours", "value": "7200" }, { "label": "Never", "value": "0" }
+      ] },
+    { "id": "po.ac.lid", "category": "system_security", "applet": "power_options", "section": "Power buttons and lid",
+      "label": "When I close the lid (plugged in)", "control": "dropdown", "backend_type": "api", "requires_capability": "Lid",
+      "api_or_command": "PowerAC:4f971e89-eebd-4455-a8de-9e59040e7347:5ca83367-6e45-459f-a27b-476b1d01c936", "refresh_mechanism": "None",
+      "options": [
+        { "label": "Do nothing", "value": "0" }, { "label": "Sleep", "value": "1" }, { "label": "Hibernate", "value": "2" }, { "label": "Shut down", "value": "3" }
+      ] },
+    { "id": "po.dc.lid", "category": "system_security", "applet": "power_options", "section": "Power buttons and lid",
+      "label": "When I close the lid (on battery)", "control": "dropdown", "backend_type": "api", "requires_capability": "Lid,Battery",
+      "api_or_command": "PowerDC:4f971e89-eebd-4455-a8de-9e59040e7347:5ca83367-6e45-459f-a27b-476b1d01c936", "refresh_mechanism": "None",
+      "options": [
+        { "label": "Do nothing", "value": "0" }, { "label": "Sleep", "value": "1" }, { "label": "Hibernate", "value": "2" }, { "label": "Shut down", "value": "3" }
+      ] },
+    { "id": "po.ac.button", "category": "system_security", "applet": "power_options", "section": "Power buttons and lid",
+      "label": "When I press the power button (plugged in)", "control": "dropdown", "backend_type": "api",
+      "api_or_command": "PowerAC:4f971e89-eebd-4455-a8de-9e59040e7347:7648efa3-dd9c-4e3e-b566-50f929386280", "refresh_mechanism": "None",
+      "options": [
+        { "label": "Do nothing", "value": "0" }, { "label": "Sleep", "value": "1" }, { "label": "Hibernate", "value": "2" },
+        { "label": "Shut down", "value": "3" }, { "label": "Turn off the display", "value": "4" }
+      ] },
+    { "id": "po.dc.button", "category": "system_security", "applet": "power_options", "section": "Power buttons and lid",
+      "label": "When I press the power button (on battery)", "control": "dropdown", "backend_type": "api", "requires_capability": "Battery",
+      "api_or_command": "PowerDC:4f971e89-eebd-4455-a8de-9e59040e7347:7648efa3-dd9c-4e3e-b566-50f929386280", "refresh_mechanism": "None",
+      "options": [
+        { "label": "Do nothing", "value": "0" }, { "label": "Sleep", "value": "1" }, { "label": "Hibernate", "value": "2" },
+        { "label": "Shut down", "value": "3" }, { "label": "Turn off the display", "value": "4" }
+      ] },
+
+    { "id": "pg.programs", "category": "programs", "applet": "programs_features", "section": "Uninstall or change a program",
+      "label": "Installed programs", "control": "info_list", "backend_type": "provider", "provider": "InstalledPrograms" },
+    { "id": "pg.updates", "category": "programs", "applet": "programs_features", "section": "View installed updates",
+      "label": "Installed updates", "control": "info_list", "backend_type": "provider", "provider": "InstalledUpdates" },
+    { "id": "pg.features", "category": "programs", "applet": "programs_features", "section": "Turn Windows features on or off",
+      "label": "Windows features", "control": "info_list", "backend_type": "provider", "provider": "WindowsFeatures",
+      "description": "Features are enabled or disabled with dism.exe. Some changes require a restart." },
+
+    { "id": "rc.winre", "category": "system_security", "applet": "recovery", "section": "Windows Recovery Environment",
+      "label": "Recovery environment status", "control": "info_list", "backend_type": "provider", "provider": "WinRE" },
+    { "id": "rc.winre.enable", "category": "system_security", "applet": "recovery", "section": "Windows Recovery Environment",
+      "label": "Enable Windows RE", "control": "action", "backend_type": "api", "api_or_command": "elevated:reagentc.exe|/enable",
+      "requires_admin": true },
+    { "id": "rc.rstrui", "category": "system_security", "applet": "recovery", "section": "System Restore",
+      "label": "Open System Restore", "control": "action", "backend_type": "api", "api_or_command": "launch:%windir%\\System32\\rstrui.exe",
+      "description": "Undo recent system changes, but leave files such as documents, pictures and music unchanged." },
+    { "id": "rc.restorepoints", "category": "system_security", "applet": "recovery", "section": "System Restore",
+      "label": "Restore points", "control": "info_list", "backend_type": "provider", "provider": "RestorePoints" },
+
+    { "id": "rg.shortdate", "category": "clock_region", "applet": "region", "section": "Formats",
+      "label": "Short date", "control": "dropdown", "backend_type": "nls", "api_or_command": "31", "refresh_mechanism": "WM_SETTINGCHANGE:intl",
+      "options": [
+        { "label": "M/d/yyyy", "value": "M/d/yyyy" }, { "label": "M/d/yy", "value": "M/d/yy" }, { "label": "MM/dd/yy", "value": "MM/dd/yy" },
+        { "label": "MM/dd/yyyy", "value": "MM/dd/yyyy" }, { "label": "yy/MM/dd", "value": "yy/MM/dd" }, { "label": "yyyy-MM-dd", "value": "yyyy-MM-dd" },
+        { "label": "dd-MMM-yy", "value": "dd-MMM-yy" }, { "label": "dd/MM/yyyy", "value": "dd/MM/yyyy" }, { "label": "dd.MM.yyyy", "value": "dd.MM.yyyy" }
+      ] },
+    { "id": "rg.longdate", "category": "clock_region", "applet": "region", "section": "Formats",
+      "label": "Long date", "control": "dropdown", "backend_type": "nls", "api_or_command": "32", "refresh_mechanism": "WM_SETTINGCHANGE:intl",
+      "options": [
+        { "label": "dddd, MMMM d, yyyy", "value": "dddd, MMMM d, yyyy" }, { "label": "MMMM d, yyyy", "value": "MMMM d, yyyy" },
+        { "label": "dddd, d MMMM, yyyy", "value": "dddd, d MMMM, yyyy" }, { "label": "d MMMM, yyyy", "value": "d MMMM, yyyy" },
+        { "label": "d MMMM yyyy", "value": "d MMMM yyyy" }, { "label": "dddd, d MMMM yyyy", "value": "dddd, d MMMM yyyy" }
+      ] },
+    { "id": "rg.shorttime", "category": "clock_region", "applet": "region", "section": "Formats",
+      "label": "Short time", "control": "dropdown", "backend_type": "nls", "api_or_command": "121", "refresh_mechanism": "WM_SETTINGCHANGE:intl",
+      "options": [
+        { "label": "h:mm tt", "value": "h:mm tt" }, { "label": "hh:mm tt", "value": "hh:mm tt" },
+        { "label": "H:mm", "value": "H:mm" }, { "label": "HH:mm", "value": "HH:mm" }
+      ] },
+    { "id": "rg.longtime", "category": "clock_region", "applet": "region", "section": "Formats",
+      "label": "Long time", "control": "dropdown", "backend_type": "nls", "api_or_command": "4099", "refresh_mechanism": "WM_SETTINGCHANGE:intl",
+      "options": [
+        { "label": "h:mm:ss tt", "value": "h:mm:ss tt" }, { "label": "hh:mm:ss tt", "value": "hh:mm:ss tt" },
+        { "label": "H:mm:ss", "value": "H:mm:ss" }, { "label": "HH:mm:ss", "value": "HH:mm:ss" }
+      ] },
+    { "id": "rg.firstday", "category": "clock_region", "applet": "region", "section": "Formats",
+      "label": "First day of week", "control": "dropdown", "backend_type": "nls", "api_or_command": "4108", "refresh_mechanism": "WM_SETTINGCHANGE:intl",
+      "options": [
+        { "label": "Monday", "value": "0" }, { "label": "Tuesday", "value": "1" }, { "label": "Wednesday", "value": "2" },
+        { "label": "Thursday", "value": "3" }, { "label": "Friday", "value": "4" }, { "label": "Saturday", "value": "5" }, { "label": "Sunday", "value": "6" }
+      ] },
+    { "id": "rg.decimal", "category": "clock_region", "applet": "region", "section": "Numbers",
+      "label": "Decimal symbol", "control": "dropdown", "backend_type": "nls", "api_or_command": "14", "refresh_mechanism": "WM_SETTINGCHANGE:intl",
+      "options": [ { "label": ". (period)", "value": "." }, { "label": ", (comma)", "value": "," } ] },
+    { "id": "rg.thousand", "category": "clock_region", "applet": "region", "section": "Numbers",
+      "label": "Digit grouping symbol", "control": "dropdown", "backend_type": "nls", "api_or_command": "15", "refresh_mechanism": "WM_SETTINGCHANGE:intl",
+      "options": [
+        { "label": ", (comma)", "value": "," }, { "label": ". (period)", "value": "." }, { "label": "(space)", "value": " " }, { "label": "' (apostrophe)", "value": "'" }
+      ] },
+    { "id": "rg.list", "category": "clock_region", "applet": "region", "section": "Numbers",
+      "label": "List separator", "control": "dropdown", "backend_type": "nls", "api_or_command": "12", "refresh_mechanism": "WM_SETTINGCHANGE:intl",
+      "options": [ { "label": ", (comma)", "value": "," }, { "label": "; (semicolon)", "value": ";" } ] },
+    { "id": "rg.measure", "category": "clock_region", "applet": "region", "section": "Numbers",
+      "label": "Measurement system", "control": "dropdown", "backend_type": "nls", "api_or_command": "13", "refresh_mechanism": "WM_SETTINGCHANGE:intl",
+      "options": [ { "label": "Metric", "value": "0" }, { "label": "U.S.", "value": "1" } ] },
+    { "id": "rg.location", "category": "clock_region", "applet": "region", "section": "Location",
+      "label": "Current location", "control": "info", "backend_type": "api", "api_or_command": "UserLocation" },
+    { "id": "rg.inputs", "category": "clock_region", "applet": "region", "section": "Keyboards and Languages",
+      "label": "Installed input languages", "control": "info_list", "backend_type": "provider", "provider": "InputLanguages" },
+
+    { "id": "sp.voice", "category": "ease_of_access", "applet": "speech", "section": "Voice",
+      "label": "Voice selection", "control": "dropdown", "options_provider": "SpeechVoices",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Speech\\Voices",
+      "value_name": "DefaultTokenId", "value_kind": "String", "refresh_mechanism": "None" },
+    { "id": "sp.rate", "category": "ease_of_access", "applet": "speech", "section": "Voice",
+      "label": "Voice speed", "control": "slider",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Speech\\Voices",
+      "value_name": "DefaultTTSRate", "value_kind": "DWord", "default_value": "0",
+      "min": -10, "max": 10, "left_label": "Slow", "right_label": "Fast", "refresh_mechanism": "None" },
+    { "id": "sp.preview", "category": "ease_of_access", "applet": "speech", "section": "Voice",
+      "label": "Preview Voice", "control": "action", "backend_type": "api", "api_or_command": "api:SpeakPreview",
+      "description": "Plays a sample with the currently applied voice." },
+
+    { "id": "sy.description", "category": "system_security", "applet": "system", "section": "Computer description",
+      "label": "Computer description", "control": "text",
+      "description": "For example: \"Kitchen Computer\" or \"Mary's Computer\".",
+      "backend_type": "registry", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+      "value_name": "srvcomment", "value_kind": "String", "requires_admin": true, "refresh_mechanism": "None" },
+    { "id": "sy.remote.assist", "category": "system_security", "applet": "system", "section": "Remote settings",
+      "label": "Allow Remote Assistance connections to this computer", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+      "value_name": "fAllowToGetHelp", "value_kind": "DWord", "default_value": "1", "requires_admin": true, "refresh_mechanism": "None" },
+    { "id": "sy.remote.desktop", "category": "system_security", "applet": "system", "section": "Remote settings",
+      "label": "Allow connections from computers running any version of Remote Desktop", "control": "checkbox",
+      "description": "The Windows Firewall exception for Remote Desktop is not changed here; enable it in Windows Firewall if needed.",
+      "backend_type": "registry", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Control\\Terminal Server",
+      "value_name": "fDenyTSConnections", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "1",
+      "requires_admin": true, "requires_capability": "Pro", "refresh_mechanism": "None" },
+    { "id": "sy.remote.nla", "category": "system_security", "applet": "system", "section": "Remote settings",
+      "label": "Allow connections only from computers running Remote Desktop with Network Level Authentication", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp",
+      "value_name": "UserAuthentication", "value_kind": "DWord", "default_value": "1",
+      "requires_admin": true, "requires_capability": "Pro", "refresh_mechanism": "None" },
+    { "id": "sy.restorepoint", "category": "system_security", "applet": "system", "section": "System protection",
+      "label": "Create a restore point", "control": "action", "backend_type": "api", "api_or_command": "elevated:restore_point",
+      "requires_admin": true },
+
+    { "id": "tb.autohide", "category": "appearance", "applet": "taskbar", "section": "Taskbar appearance",
+      "label": "Auto-hide the taskbar", "control": "checkbox", "backend_type": "api", "api_or_command": "TaskbarAutoHide",
+      "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings" },
+    { "id": "tb.lock", "category": "appearance", "applet": "taskbar", "section": "Taskbar appearance",
+      "label": "Lock the taskbar", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "TaskbarSizeMove", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "0",
+      "win11_status": "Removed", "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings" },
+    { "id": "tb.small", "category": "appearance", "applet": "taskbar", "section": "Taskbar appearance",
+      "label": "Use small taskbar buttons", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "TaskbarSmallIcons", "value_kind": "DWord", "default_value": "0",
+      "win11_status": "Removed", "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings" },
+    { "id": "tb.glom", "category": "appearance", "applet": "taskbar", "section": "Taskbar appearance",
+      "label": "Taskbar buttons", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "TaskbarGlomLevel", "value_kind": "DWord", "default_value": "0", "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings",
+      "options": [
+        { "label": "Always combine, hide labels", "value": "0" },
+        { "label": "Combine when taskbar is full", "value": "1" },
+        { "label": "Never combine", "value": "2" }
+      ] },
+    { "id": "tb.peek", "category": "appearance", "applet": "taskbar", "section": "Taskbar appearance",
+      "label": "Use Aero Peek to preview the desktop", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "DisablePreviewDesktop", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "0",
+      "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings" },
+    { "id": "tb.align", "category": "appearance", "applet": "taskbar", "section": "Taskbar appearance",
+      "label": "Taskbar alignment", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "TaskbarAl", "value_kind": "DWord", "default_value": "1",
+      "requires_capability": "Win11", "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings",
+      "options": [ { "label": "Left (classic)", "value": "0" }, { "label": "Center", "value": "1" } ] },
+    { "id": "tb.widgets", "category": "appearance", "applet": "taskbar", "section": "Taskbar appearance",
+      "label": "Show the Widgets button", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "TaskbarDa", "value_kind": "DWord", "default_value": "1",
+      "requires_capability": "Win11", "win11_status": "UCPD", "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings" },
+    { "id": "tb.trackprogs", "category": "appearance", "applet": "taskbar", "section": "Start Menu",
+      "label": "Store and display recently opened programs in the Start menu", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "Start_TrackProgs", "value_kind": "DWord", "default_value": "1", "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings" },
+    { "id": "tb.trackdocs", "category": "appearance", "applet": "taskbar", "section": "Start Menu",
+      "label": "Store and display recently opened items in the Start menu and the taskbar", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value_name": "Start_TrackDocs", "value_kind": "DWord", "default_value": "1", "refresh_mechanism": "WM_SETTINGCHANGE:TraySettings" },
+
+    { "id": "ts.version", "category": "system_security", "applet": "troubleshooting", "section": "System",
+      "label": "Windows version", "control": "info", "backend_type": "api", "api_or_command": "OsVersion" },
+    { "id": "ts.dns", "category": "system_security", "applet": "troubleshooting", "section": "Network and Internet",
+      "label": "Flush the DNS resolver cache", "control": "action", "backend_type": "api", "api_or_command": "api:FlushDns" },
+    { "id": "ts.time", "category": "system_security", "applet": "troubleshooting", "section": "Clock",
+      "label": "Resynchronize the clock with the time server", "control": "action", "backend_type": "api", "api_or_command": "api:ResyncTime",
+      "requires_admin": true },
+    { "id": "ts.sfc", "category": "system_security", "applet": "troubleshooting", "section": "System and Security",
+      "label": "Check system files (sfc /scannow)", "control": "action", "backend_type": "api", "api_or_command": "elevated:sfc.exe|/scannow",
+      "requires_admin": true, "description": "Scans protected system files and replaces corrupted files with a cached copy." },
+    { "id": "ts.dism", "category": "system_security", "applet": "troubleshooting", "section": "System and Security",
+      "label": "Repair the Windows component store (DISM)", "control": "action", "backend_type": "api",
+      "api_or_command": "elevated:dism.exe|/Online /Cleanup-Image /RestoreHealth", "requires_admin": true, "requires_capability": "Win8",
+      "description": "Repairs the image that sfc uses as its source. May download files from Windows Update." },
+    { "id": "ts.memory", "category": "system_security", "applet": "troubleshooting", "section": "System and Security",
+      "label": "Check the computer for memory problems", "control": "action", "backend_type": "api",
+      "api_or_command": "launch:%windir%\\System32\\MdSched.exe" },
+
+    { "id": "ua.current", "category": "user_accounts", "applet": "user_accounts", "section": "Your account",
+      "label": "Your account", "control": "info_list", "backend_type": "provider", "provider": "CurrentUser" },
+    { "id": "ua.users", "category": "user_accounts", "applet": "user_accounts", "section": "Manage accounts",
+      "label": "Local user accounts", "control": "info_list", "backend_type": "provider", "provider": "LocalUsers" },
+    { "id": "ua.netplwiz", "category": "user_accounts", "applet": "user_accounts", "section": "Manage accounts",
+      "label": "Advanced user account management", "control": "action", "backend_type": "api",
+      "api_or_command": "launch:%windir%\\System32\\Netplwiz.exe" },
+    { "id": "ua.uac", "category": "user_accounts", "applet": "user_accounts", "section": "Manage accounts",
+      "label": "Change User Account Control settings", "control": "action", "backend_type": "api", "api_or_command": "applet:action_center" },
+    { "id": "ua.creds", "category": "user_accounts", "applet": "user_accounts", "section": "Manage accounts",
+      "label": "Manage your credentials", "control": "action", "backend_type": "api", "api_or_command": "applet:credential_manager" },
+
+    { "id": "wd.status", "category": "system_security", "applet": "windows_defender", "label": "Protection status", "control": "info_list",
+      "backend_type": "provider", "provider": "DefenderStatus" },
+
+    { "id": "fw.domain", "category": "system_security", "applet": "windows_firewall", "section": "Domain network location settings",
+      "label": "Turn on Windows Firewall", "control": "checkbox",
+      "backend_type": "command", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile",
+      "value_name": "EnableFirewall", "value_kind": "DWord", "default_value": "1",
+      "write_command": "netsh.exe advfirewall set domainprofile state {arg}", "on_arg": "on", "off_arg": "off",
+      "requires_admin": true, "refresh_mechanism": "None" },
+    { "id": "fw.domain.notify", "category": "system_security", "applet": "windows_firewall", "section": "Domain network location settings",
+      "label": "Notify me when Windows Firewall blocks a new program", "control": "checkbox",
+      "backend_type": "command", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile",
+      "value_name": "DisableNotifications", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "0",
+      "write_command": "netsh.exe advfirewall set domainprofile settings inboundusernotification {arg}", "on_arg": "enable", "off_arg": "disable",
+      "requires_admin": true, "refresh_mechanism": "None" },
+    { "id": "fw.private", "category": "system_security", "applet": "windows_firewall", "section": "Home or work (private) network location settings",
+      "label": "Turn on Windows Firewall", "control": "checkbox",
+      "backend_type": "command", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\StandardProfile",
+      "value_name": "EnableFirewall", "value_kind": "DWord", "default_value": "1",
+      "write_command": "netsh.exe advfirewall set privateprofile state {arg}", "on_arg": "on", "off_arg": "off",
+      "requires_admin": true, "refresh_mechanism": "None" },
+    { "id": "fw.private.notify", "category": "system_security", "applet": "windows_firewall", "section": "Home or work (private) network location settings",
+      "label": "Notify me when Windows Firewall blocks a new program", "control": "checkbox",
+      "backend_type": "command", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\StandardProfile",
+      "value_name": "DisableNotifications", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "0",
+      "write_command": "netsh.exe advfirewall set privateprofile settings inboundusernotification {arg}", "on_arg": "enable", "off_arg": "disable",
+      "requires_admin": true, "refresh_mechanism": "None" },
+    { "id": "fw.public", "category": "system_security", "applet": "windows_firewall", "section": "Public network location settings",
+      "label": "Turn on Windows Firewall", "control": "checkbox",
+      "backend_type": "command", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile",
+      "value_name": "EnableFirewall", "value_kind": "DWord", "default_value": "1",
+      "write_command": "netsh.exe advfirewall set publicprofile state {arg}", "on_arg": "on", "off_arg": "off",
+      "requires_admin": true, "refresh_mechanism": "None" },
+    { "id": "fw.public.notify", "category": "system_security", "applet": "windows_firewall", "section": "Public network location settings",
+      "label": "Notify me when Windows Firewall blocks a new program", "control": "checkbox",
+      "backend_type": "command", "registry_hive": "HKLM", "registry_path": "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile",
+      "value_name": "DisableNotifications", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "0",
+      "write_command": "netsh.exe advfirewall set publicprofile settings inboundusernotification {arg}", "on_arg": "enable", "off_arg": "disable",
+      "requires_admin": true, "refresh_mechanism": "None" },
+    { "id": "fw.reset", "category": "system_security", "applet": "windows_firewall", "section": "Restore defaults",
+      "label": "Restore defaults", "control": "action", "backend_type": "api", "api_or_command": "elevated:netsh.exe|advfirewall reset",
+      "requires_admin": true, "description": "Removes all firewall settings that you have configured for all network locations." },
+
+    { "id": "wu.au", "category": "system_security", "applet": "windows_update", "section": "Important updates",
+      "label": "Important updates", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKLM", "registry_path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "value_name": "AUOptions", "value_kind": "DWord", "default_value": "4", "requires_admin": true,
+      "win11_status": "PolicyHome", "refresh_mechanism": "None",
+      "options": [
+        { "label": "Install updates automatically (recommended)", "value": "4", "also_set": [ { "name": "NoAutoUpdate", "value": "0", "kind": "DWord" } ] },
+        { "label": "Download updates but let me choose whether to install them", "value": "3", "also_set": [ { "name": "NoAutoUpdate", "value": "0", "kind": "DWord" } ] },
+        { "label": "Check for updates but let me choose whether to download and install them", "value": "2", "also_set": [ { "name": "NoAutoUpdate", "value": "0", "kind": "DWord" } ] },
+        { "label": "Never check for updates (not recommended)", "value": "1", "also_set": [ { "name": "NoAutoUpdate", "value": "1", "kind": "DWord" } ] }
+      ] },
+    { "id": "wu.recommended", "category": "system_security", "applet": "windows_update", "section": "Recommended updates",
+      "label": "Give me recommended updates the same way I receive important updates", "control": "checkbox",
+      "backend_type": "registry", "registry_hive": "HKLM", "registry_path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "value_name": "IncludeRecommendedUpdates", "value_kind": "DWord", "default_value": "1", "requires_admin": true,
+      "win11_status": "PolicyHome", "refresh_mechanism": "None" },
+    { "id": "wu.service", "category": "system_security", "applet": "windows_update", "section": "Status",
+      "label": "Windows Update service", "control": "info", "backend_type": "api", "api_or_command": "ServiceStatus:wuauserv" },
+    { "id": "wu.installed", "category": "system_security", "applet": "windows_update", "section": "Status",
+      "label": "Installed updates", "control": "action", "backend_type": "api", "api_or_command": "applet:programs_features" }
+  ]
+}

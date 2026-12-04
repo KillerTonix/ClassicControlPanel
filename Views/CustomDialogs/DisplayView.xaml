@@ -1,0 +1,144 @@
+<UserControl x:Class="ClassicControlPanel.Views.CustomDialogs.DisplayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:ClassicControlPanel.Views">
+    <!-- Screen Resolution page. DataContext: DisplayViewModel. -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource LeftPane}">
+            <StackPanel>
+                <Button Style="{StaticResource LeftPaneLink}" Content="Control Panel Home" Command="{Binding HomeCommand}" />
+                <TextBlock Text="Adjust resolution" FontWeight="Bold" Margin="0,8,0,3" />
+                <TextBlock Text="See also" Style="{StaticResource LeftPaneHeaderText}" />
+                <ItemsControl ItemsSource="{Binding SeeAlso}" ItemTemplate="{StaticResource LeftPaneTaskTemplate}" Focusable="False" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                <StackPanel Margin="26,16,26,20" HorizontalAlignment="Left" MaxWidth="760">
+                    <TextBlock Text="Change the appearance of your display" Style="{StaticResource PageTitleText}" />
+
+                    <!-- Monitor layout -->
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="380" Height="170" Background="#F5F8FC" BorderBrush="#D9E2EC" BorderThickness="1">
+                            <ItemsControl ItemsSource="{Binding Monitors}" Focusable="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><Canvas /></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemContainerStyle>
+                                    <Style TargetType="ContentPresenter">
+                                        <Setter Property="Canvas.Left" Value="{Binding Left}" />
+                                        <Setter Property="Canvas.Top" Value="{Binding Top}" />
+                                    </Style>
+                                </ItemsControl.ItemContainerStyle>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Command="{Binding SelectCommand}" Width="{Binding Width}" Height="{Binding Height}"
+                                                Cursor="Hand" FocusVisualStyle="{x:Null}" ToolTip="{Binding Label}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Bd" Background="{StaticResource Win7.MonitorBrush}" BorderBrush="#2F5F9E"
+                                                            BorderThickness="1" CornerRadius="2">
+                                                        <TextBlock Text="{Binding Number}" Foreground="White" FontSize="26" FontWeight="Bold"
+                                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource Win7.MonitorSelectedBrush}" />
+                                                            <Setter TargetName="Bd" Property="BorderBrush" Value="#0B2F6B" />
+                                                            <Setter TargetName="Bd" Property="BorderThickness" Value="2" />
+                                                        </DataTrigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                        <StackPanel VerticalAlignment="Bottom" Margin="10,0,0,0">
+                            <Button Style="{StaticResource DialogButton}" Content="Detect" Command="{Binding DetectCommand}" Margin="0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Mode selection -->
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="300" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.Resources>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                            </Style>
+                            <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                <Setter Property="Margin" Value="0,4" />
+                            </Style>
+                        </Grid.Resources>
+
+                        <TextBlock Text="Display:" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Monitors}" SelectedItem="{Binding SelectedMonitor}" DisplayMemberPath="Label" />
+
+                        <TextBlock Grid.Row="1" Text="Resolution:" />
+                        <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Resolutions}" SelectedItem="{Binding SelectedResolution}" DisplayMemberPath="Label" />
+
+                        <TextBlock Grid.Row="2" Text="Orientation:" />
+                        <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Orientations}" SelectedItem="{Binding SelectedOrientation}" DisplayMemberPath="Label" />
+
+                        <TextBlock Grid.Row="3" Text="Refresh rate:" />
+                        <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding RefreshRates}" SelectedItem="{Binding SelectedRefreshRate}" DisplayMemberPath="Label" />
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource GrayText}" Margin="0,10,0,0"
+                               Text="After you click Apply, Windows switches to the new mode and asks whether to keep it. If you do not answer within 15 seconds, the previous settings are restored." />
+
+                    <!-- Catalog settings (text size, ClearType) -->
+                    <v:SettingsPanel DataContext="{Binding Settings}" Margin="0,6,0,0" />
+
+                    <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,12,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource Win7.GrayTextBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource Win7.ErrorBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Row="1" Style="{StaticResource CommandBarBorder}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource DialogButton}" Content="OK" IsDefault="True" Command="{Binding OkCommand}" />
+                    <Button Style="{StaticResource DialogButton}" Content="Cancel" IsCancel="True" Command="{Binding CancelCommand}" />
+                    <Button Style="{StaticResource DialogButton}" Command="{Binding ApplyCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{StaticResource UacShield}" Width="14" Height="14" Margin="0,0,4,0"
+                                   Visibility="{Binding ApplyNeedsShield, Converter={StaticResource BoolToVis}}" />
+                            <TextBlock Text="Apply" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

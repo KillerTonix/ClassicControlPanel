@@ -1,0 +1,191 @@
+<Window x:Class="ClassicControlPanel.Views.CustomDialogs.DateTimeDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Date and Time" Width="460" Height="530"
+        ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="12" TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True" Background="#F0F0F0">
+    <Window.Resources>
+        <Style TargetType="GroupBox" BasedOn="{StaticResource {x:Type GroupBox}}">
+            <Setter Property="Margin" Value="0,8,0,4" />
+            <Setter Property="Padding" Value="8,6" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Margin="7">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button Style="{StaticResource DialogButton}" Content="OK" IsDefault="True" Command="{Binding OkCommand}" />
+            <Button Style="{StaticResource DialogButton}" Content="Cancel" IsCancel="True" Command="{Binding CancelCommand}" />
+            <Button Style="{StaticResource DialogButton}" Command="{Binding ApplyCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="{StaticResource UacShield}" Width="14" Height="14" Margin="0,0,4,0"
+                           Visibility="{Binding ApplyNeedsShield, Converter={StaticResource BoolToVis}}" />
+                    <TextBlock Text="Apply" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="2,6,0,0"
+                   Visibility="{Binding HasStatus, Converter={StaticResource BoolToVis}}">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{StaticResource Win7.GrayTextBrush}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource Win7.ErrorBrush}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+
+        <TabControl SelectedIndex="{Binding SelectedTab}">
+            <!-- Date and Time -->
+            <TabItem Header="Date and Time">
+                <StackPanel Margin="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Analog clock -->
+                        <Grid Width="124" Height="124" Margin="0,0,16,0">
+                            <Ellipse Stroke="#8FA4BE" StrokeThickness="2">
+                                <Ellipse.Fill>
+                                    <RadialGradientBrush GradientOrigin="0.4,0.3">
+                                        <GradientStop Color="#FFFFFFFF" Offset="0" />
+                                        <GradientStop Color="#FFE6EEF8" Offset="0.85" />
+                                        <GradientStop Color="#FFC7D5E8" Offset="1" />
+                                    </RadialGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <ItemsControl Focusable="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><Grid /></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemsSource>
+                                    <x:Array Type="{x:Type sys:Double}" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                        <sys:Double>0</sys:Double><sys:Double>30</sys:Double><sys:Double>60</sys:Double><sys:Double>90</sys:Double>
+                                        <sys:Double>120</sys:Double><sys:Double>150</sys:Double><sys:Double>180</sys:Double><sys:Double>210</sys:Double>
+                                        <sys:Double>240</sys:Double><sys:Double>270</sys:Double><sys:Double>300</sys:Double><sys:Double>330</sys:Double>
+                                    </x:Array>
+                                </ItemsControl.ItemsSource>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Width="124" Height="124">
+                                            <Rectangle Width="3" Height="9" Fill="#3B5378" VerticalAlignment="Top" Margin="0,6,0,0" />
+                                            <Grid.RenderTransform>
+                                                <RotateTransform Angle="{Binding}" CenterX="62" CenterY="62" />
+                                            </Grid.RenderTransform>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Canvas Width="124" Height="124">
+                                <Rectangle Canvas.Left="59.5" Canvas.Top="30" Width="5" Height="34" RadiusX="2" RadiusY="2" Fill="#1E2F4A">
+                                    <Rectangle.RenderTransform>
+                                        <RotateTransform Angle="{Binding HourAngle}" CenterX="2.5" CenterY="32" />
+                                    </Rectangle.RenderTransform>
+                                </Rectangle>
+                                <Rectangle Canvas.Left="60.5" Canvas.Top="16" Width="3" Height="48" RadiusX="1.5" RadiusY="1.5" Fill="#1E2F4A">
+                                    <Rectangle.RenderTransform>
+                                        <RotateTransform Angle="{Binding MinuteAngle}" CenterX="1.5" CenterY="46" />
+                                    </Rectangle.RenderTransform>
+                                </Rectangle>
+                                <Rectangle Canvas.Left="61.25" Canvas.Top="12" Width="1.5" Height="58" Fill="#C0392B">
+                                    <Rectangle.RenderTransform>
+                                        <RotateTransform Angle="{Binding SecondAngle}" CenterX="0.75" CenterY="50" />
+                                    </Rectangle.RenderTransform>
+                                </Rectangle>
+                                <Ellipse Canvas.Left="58" Canvas.Top="58" Width="8" Height="8" Fill="#1E2F4A" />
+                            </Canvas>
+                        </Grid>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock><Run Text="Date: " /><Run Text="{Binding DateText, Mode=OneWay}" /></TextBlock>
+                            <TextBlock Margin="0,4,0,12"><Run Text="Time: " /><Run Text="{Binding TimeText, Mode=OneWay}" /></TextBlock>
+                            <Button HorizontalAlignment="Left" Padding="10,2" Command="{Binding ChangeDateTimeCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="{StaticResource UacShield}" Width="14" Height="14" Margin="0,0,4,0"
+                                           Visibility="{Binding ShowShieldForTime, Converter={StaticResource BoolToVis}}" />
+                                    <TextBlock Text="Change date and time…" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Inline date/time editor (applied with UAC on OK/Apply) -->
+                    <Border BorderBrush="#B5C3D3" BorderThickness="1" Background="White" Padding="8" Margin="0,10,0,0"
+                            Visibility="{Binding IsEditingDateTime, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Orientation="Horizontal">
+                            <Calendar SelectedDate="{Binding EditDate, Mode=TwoWay}" DisplayDate="{Binding EditDate, Mode=OneWay}" />
+                            <StackPanel Margin="12,0,0,0">
+                                <TextBlock Text="Time (HH:mm:ss):" />
+                                <TextBox Text="{Binding EditTime, UpdateSourceTrigger=PropertyChanged}" Width="90" HorizontalAlignment="Left" Margin="0,4,0,8" />
+                                <Button Style="{StaticResource LinkButton}" Content="Cancel change" Command="{Binding CancelEditCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <GroupBox Header="Time zone">
+                        <StackPanel>
+                            <ComboBox ItemsSource="{Binding TimeZones}" SelectedItem="{Binding SelectedZone}" DisplayMemberPath="DisplayName" />
+                            <CheckBox Content="Automatically adjust clock for Daylight Saving Time" Margin="0,8,0,0"
+                                      IsChecked="{Binding AutoDst}" IsEnabled="{Binding ZoneSupportsDst}" />
+                            <TextBlock Text="{Binding DstText}" Style="{StaticResource GrayText}" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Additional Clocks -->
+            <TabItem Header="Additional Clocks">
+                <StackPanel Margin="10">
+                    <TextBlock TextWrapping="Wrap"
+                               Text="Additional clocks can display the time in other time zones. You can view them by clicking on or hovering over the taskbar clock." />
+                    <ItemsControl ItemsSource="{Binding Clocks}" Margin="0,8,0,0" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <GroupBox Margin="0,6,0,0">
+                                    <StackPanel>
+                                        <CheckBox Content="Show this clock" IsChecked="{Binding Enabled}" />
+                                        <StackPanel IsEnabled="{Binding Enabled}" Margin="18,6,0,0">
+                                            <TextBlock Text="Select time zone:" />
+                                            <ComboBox Margin="0,3,0,6" SelectedItem="{Binding Zone}" DisplayMemberPath="DisplayName"
+                                                      ItemsSource="{Binding DataContext.TimeZones, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                            <TextBlock Text="Enter display name:" />
+                                            <TextBox Margin="0,3,0,0" Text="{Binding DisplayName, UpdateSourceTrigger=PropertyChanged}" MaxLength="15" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </GroupBox>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Internet Time -->
+            <TabItem Header="Internet Time">
+                <StackPanel Margin="10">
+                    <TextBlock TextWrapping="Wrap" Text="Keep the computer clock accurate by synchronizing it with an Internet time server." />
+                    <CheckBox Content="Synchronize with an Internet time server" IsChecked="{Binding NtpEnabled}" Margin="0,14,0,8" />
+                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding NtpEnabled}" Margin="18,0,0,0">
+                        <TextBlock Text="Server:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <ComboBox Width="210" IsEditable="True" ItemsSource="{Binding NtpServers}"
+                                  Text="{Binding NtpServer, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Margin="8,0,0,0" Padding="10,2" Command="{Binding UpdateNowCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{StaticResource UacShield}" Width="14" Height="14" Margin="0,0,4,0"
+                                       Visibility="{Binding ShowShieldForTime, Converter={StaticResource BoolToVis}}" />
+                                <TextBlock Text="Update now" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock Text="{Binding NtpStatus}" Style="{StaticResource GrayText}" Margin="18,12,0,0" />
+                    <TextBlock Style="{StaticResource GrayText}" Margin="0,18,0,0"
+                               Text="Changing the time server or turning synchronization on or off requires administrator permission. Windows Time uses w32tm.exe to apply the change." />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

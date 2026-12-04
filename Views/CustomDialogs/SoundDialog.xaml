@@ -1,0 +1,157 @@
+<Window x:Class="ClassicControlPanel.Views.CustomDialogs.SoundDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:ClassicControlPanel.Views"
+        Title="Sound" Width="430" Height="520"
+        ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="12" TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True" Background="#F0F0F0">
+    <Window.Resources>
+        <CollectionViewSource x:Key="EventsView" Source="{Binding Events}">
+            <CollectionViewSource.GroupDescriptions>
+                <PropertyGroupDescription PropertyName="Group" />
+            </CollectionViewSource.GroupDescriptions>
+        </CollectionViewSource>
+
+        <!-- Endpoint row: icon, name, adapter, status, default check badge -->
+        <DataTemplate x:Key="DeviceTemplate">
+            <Grid Margin="2,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid>
+                    <v:AppletIcon IconSize="32" IconKey="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}}" Accent="#5B6F86" />
+                    <Ellipse Width="14" Height="14" Fill="#2EA043" Stroke="White" StrokeThickness="1.2" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                             Margin="0,0,-3,-3" Visibility="{Binding IsDefault, Converter={StaticResource BoolToVis}}" />
+                    <Path Data="M0,3 L2.5,5.5 L7,0.5" Stroke="White" StrokeThickness="1.6" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                          Margin="0,0,0.5,0.5" Visibility="{Binding IsDefault, Converter={StaticResource BoolToVis}}" />
+                </Grid>
+                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                    <TextBlock Text="{Binding Name}" />
+                    <TextBlock Text="{Binding Description}" Foreground="{StaticResource Win7.GrayTextBrush}" />
+                    <TextBlock Text="{Binding Status}" Foreground="{StaticResource Win7.GrayTextBrush}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel Margin="7">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button Style="{StaticResource DialogButton}" Content="OK" IsDefault="True" Command="{Binding OkCommand}" />
+            <Button Style="{StaticResource DialogButton}" Content="Cancel" IsCancel="True" Command="{Binding CancelCommand}" />
+            <Button Style="{StaticResource DialogButton}" Content="Apply" Command="{Binding ApplyCommand}" />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="2,6,0,0"
+                   Foreground="{StaticResource Win7.GrayTextBrush}" Visibility="{Binding HasStatus, Converter={StaticResource BoolToVis}}" />
+
+        <TabControl SelectedIndex="{Binding SelectedTab}">
+            <!-- Playback -->
+            <TabItem Header="Playback">
+                <DockPanel Margin="8">
+                    <TextBlock DockPanel.Dock="Top" Text="Select a playback device below to modify its settings:" Margin="0,0,0,6" />
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" DataContext="{Binding SelectedPlayback}"
+                                Visibility="{Binding Converter={StaticResource NullToVis}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Volume:" Width="55" VerticalAlignment="Center" />
+                            <Slider Width="210" Minimum="0" Maximum="100" Value="{Binding Volume}" IsSnapToTickEnabled="True" TickFrequency="1" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Volume}" Width="30" Margin="6,0,0,0" VerticalAlignment="Center" />
+                            <CheckBox Content="Mute" IsChecked="{Binding Muted}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Button DockPanel.Dock="Bottom" Style="{StaticResource DialogButton}" Content="Set Default" HorizontalAlignment="Right"
+                            Margin="0,6,0,0" Command="{Binding SetDefaultPlaybackCommand}" />
+                    <Grid>
+                        <ListBox ItemsSource="{Binding PlaybackDevices}" SelectedItem="{Binding SelectedPlayback}" Tag="speaker"
+                                 ItemTemplate="{StaticResource DeviceTemplate}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                        <TextBlock Text="No audio devices are installed." HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Foreground="{StaticResource Win7.GrayTextBrush}"
+                                   Visibility="{Binding HasPlaybackDevices, Converter={StaticResource InverseBoolToVis}}" />
+                    </Grid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Recording -->
+            <TabItem Header="Recording">
+                <DockPanel Margin="8">
+                    <TextBlock DockPanel.Dock="Top" Text="Select a recording device below to modify its settings:" Margin="0,0,0,6" />
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" DataContext="{Binding SelectedRecording}"
+                                Visibility="{Binding Converter={StaticResource NullToVis}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Level:" Width="55" VerticalAlignment="Center" />
+                            <Slider Width="210" Minimum="0" Maximum="100" Value="{Binding Volume}" IsSnapToTickEnabled="True" TickFrequency="1" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Volume}" Width="30" Margin="6,0,0,0" VerticalAlignment="Center" />
+                            <CheckBox Content="Mute" IsChecked="{Binding Muted}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Button DockPanel.Dock="Bottom" Style="{StaticResource DialogButton}" Content="Set Default" HorizontalAlignment="Right"
+                            Margin="0,6,0,0" Command="{Binding SetDefaultRecordingCommand}" />
+                    <Grid>
+                        <ListBox ItemsSource="{Binding RecordingDevices}" SelectedItem="{Binding SelectedRecording}" Tag="mic"
+                                 ItemTemplate="{StaticResource DeviceTemplate}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                        <TextBlock Text="No recording devices are installed." HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Foreground="{StaticResource Win7.GrayTextBrush}"
+                                   Visibility="{Binding HasRecordingDevices, Converter={StaticResource InverseBoolToVis}}" />
+                    </Grid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Sounds -->
+            <TabItem Header="Sounds">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Style="{StaticResource GrayText}" Foreground="{StaticResource Win7.TextBrush}"
+                                   Text="A sound theme is a set of sounds applied to events in Windows and programs. You can select an existing scheme or modify individual sounds." />
+                        <TextBlock Text="Sound Scheme:" Margin="0,8,0,3" />
+                        <ComboBox ItemsSource="{Binding Schemes}" SelectedItem="{Binding SelectedScheme}" DisplayMemberPath="Name" />
+                        <TextBlock Text="Program Events:" Margin="0,10,0,3" />
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <TextBlock Text="Sounds:" Margin="0,0,0,3" />
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource DialogButton}" Content="Browse…" Command="{Binding BrowseCommand}" />
+                            <Button DockPanel.Dock="Right" Style="{StaticResource DialogButton}" Content="Test" Command="{Binding TestCommand}" />
+                            <Button DockPanel.Dock="Right" Style="{StaticResource DialogButton}" Content="(None)" MinWidth="55" Command="{Binding ClearSoundCommand}" />
+                            <TextBox Text="{Binding SelectedEvent.Path, UpdateSourceTrigger=PropertyChanged}" Height="23" VerticalContentAlignment="Center" />
+                        </DockPanel>
+                    </StackPanel>
+                    <ListBox ItemsSource="{Binding Source={StaticResource EventsView}}" SelectedItem="{Binding SelectedEvent}"
+                             VirtualizingPanel.IsVirtualizingWhenGrouping="True">
+                        <ListBox.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="2,6,0,2" />
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </ListBox.GroupStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="14,0,0,0">
+                                    <Grid Width="16" Height="16" Margin="0,0,5,0">
+                                        <Path Data="M2,6 H5 L9,2 V14 L5,10 H2 Z" Fill="#3B5B85"
+                                              Visibility="{Binding HasSound, Converter={StaticResource BoolToVis}}" />
+                                    </Grid>
+                                    <TextBlock Text="{Binding Label}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Communications -->
+            <TabItem Header="Communications">
+                <StackPanel Margin="12">
+                    <TextBlock TextWrapping="Wrap" Text="Windows can automatically adjust the volume of different sounds when you are using your PC to place or receive telephone calls." />
+                    <TextBlock Text="When Windows detects communications activity:" Margin="0,14,0,8" />
+                    <RadioButton GroupName="Duck" Content="Mute all other sounds" IsChecked="{Binding DuckMute}" Margin="10,3" />
+                    <RadioButton GroupName="Duck" Content="Reduce the volume of other sounds by 80%" IsChecked="{Binding DuckReduce80}" Margin="10,3" />
+                    <RadioButton GroupName="Duck" Content="Reduce the volume of other sounds by 50%" IsChecked="{Binding DuckReduce50}" Margin="10,3" />
+                    <RadioButton GroupName="Duck" Content="Do nothing" IsChecked="{Binding DuckNothing}" Margin="10,3" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
