@@ -118,7 +118,7 @@
           { "text": "Change default settings for media or devices", "applet": "autoplay" },
           { "text": "Make a file type always open in a specific program" },
           { "text": "Set your default programs" } ] },
-        { "applet": "desktop_gadgets", "links": [
+        { "applet": "desktop_gadgets", "when": "Win7", "links": [
           { "text": "Add gadgets to the desktop" },
           { "text": "Get more gadgets online" },
           { "text": "Uninstall a gadget" },
@@ -161,7 +161,7 @@
           { "text": "Make text and other items larger or smaller", "section": "Text size" },
           { "text": "Adjust screen resolution", "section": "resolution" },
           { "text": "Connect to an external display", "section": "resolution" } ] },
-        { "applet": "desktop_gadgets", "links": [
+        { "applet": "desktop_gadgets", "when": "Win7", "links": [
           { "text": "Add gadgets to the desktop" },
           { "text": "Get more gadgets online" },
           { "text": "Uninstall a gadget" },
@@ -196,7 +196,7 @@
           { "text": "Set the time and date" },
           { "text": "Change the time zone" },
           { "text": "Add clocks for different time zones", "section": "clocks" },
-          { "text": "Add the Clock gadget to the desktop", "applet": "desktop_gadgets" } ] },
+          { "text": "Add the Clock gadget to the desktop", "applet": "desktop_gadgets", "when": "Win7" } ] },
         { "applet": "region", "links": [
           { "text": "Install or uninstall display languages", "section": "Keyboards and Languages", "admin": true, "when": "MultiLanguage" },
           { "text": "Change display language", "section": "Keyboards and Languages", "when": "MultiLanguage" },
@@ -522,7 +522,7 @@
     },
     {
       "id": "personalization", "icon_sources": [ "clsid:{ED834ED6-4B5A-4bfe-8F11-A626DCB6A921}", "res:imageres.dll,-197" ], 
-      "name": "Personalization", "categories": [ "appearance" ], "view": "Generic",
+      "name": "Personalization", "categories": [ "appearance" ], "view": "Custom", "custom_view": "Personalization",
       "heading": "Change the visuals and sounds on your computer", "icon": "palette", "accent": "#7A4FB5",
       "description": "Change the desktop background, window color, screen saver and desktop icons.",
       "keywords": [ "background", "wallpaper", "screen saver", "theme", "desktop icons", "dark mode", "transparency" ],
@@ -531,6 +531,12 @@
         { "text": "Change screen saver", "applet": "personalization", "section": "Screen Saver" },
         { "text": "Change desktop icons", "applet": "personalization", "section": "Desktop Icons" },
         { "text": "Change window colors", "applet": "personalization", "section": "Window Color" }
+      ],
+      "subpages": [
+        { "id": "Desktop Background", "title": "Desktop Background" },
+        { "id": "Window Color", "title": "Window Color and Appearance" },
+        { "id": "Screen Saver", "title": "Screen Saver Settings" },
+        { "id": "Desktop Icons", "title": "Desktop Icon Settings" }
       ],
       "see_also": [ "display", "taskbar", "ease_of_access" ]
     },

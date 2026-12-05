@@ -581,6 +581,178 @@ namespace ClassicControlPanel.Services
             if (icon != IntPtr.Zero) NativeMethods.DestroyIcon(icon);
         }
 
+        // ---- Resource-only module reads (bitmaps, strings) ------------------------------------------
+        // Modules are mapped as data files (no code runs); callers must never pass a .cpl module.
+
+        private const uint LOAD_LIBRARY_AS_DATAFILE = 0x2, LOAD_LIBRARY_AS_IMAGE_RESOURCE = 0x20;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct BITMAP
+        {
+            public int bmType, bmWidth, bmHeight, bmWidthBytes;
+            public short bmPlanes, bmBitsPixel;
+            public IntPtr bmBits;
+        }
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern IntPtr LoadLibraryEx(string lpFileName, IntPtr hFile, uint dwFlags);
+        [DllImport("kernel32.dll")]
+        private static extern bool FreeLibrary(IntPtr hModule);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr LoadImage(IntPtr hinst, IntPtr name, uint type, int cx, int cy, uint fuLoad);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern int LoadString(IntPtr hInstance, uint uID, StringBuilder lpBuffer, int nBufferMax);
+        [DllImport("gdi32.dll")]
+        private static extern int GetObject(IntPtr h, int c, ref BITMAP pv);
+        [DllImport("gdi32.dll")]
+        private static extern bool DeleteObject(IntPtr ho);
+
+        private static IntPtr LoadDataModule(string module)
+        {
+            if (string.IsNullOrEmpty(module) || module.EndsWith(".cpl", StringComparison.OrdinalIgnoreCase)) return IntPtr.Zero;
+            return LoadLibraryEx(module, IntPtr.Zero, LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE);
+        }
+
+        /// <summary>
+        /// Reads a 24/32-bit bitmap resource as top-down BGRA pixels (alpha 255 for 24-bit). Returns false when the
+        /// module or resource is missing.
+        /// </summary>
+        public static bool TryLoadBitmapResource(string module, int id, out int width, out int height, out byte[] bgra)
+        {
+            width = height = 0;
+            bgra = null;
+            IntPtr h = LoadDataModule(module);
+            if (h == IntPtr.Zero) return false;
+            try
+            {
+                const uint IMAGE_BITMAP = 0, LR_CREATEDIBSECTION = 0x2000;
+                IntPtr hb = LoadImage(h, (IntPtr)id, IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION);
+                if (hb == IntPtr.Zero) return false;
+                try
+                {
+                    var bm = new BITMAP();
+                    if (GetObject(hb, Marshal.SizeOf(typeof(BITMAP)), ref bm) == 0 || bm.bmBits == IntPtr.Zero) return false;
+                    if (bm.bmBitsPixel != 32 && bm.bmBitsPixel != 24) return false;
+                    width = bm.bmWidth;
+                    height = Math.Abs(bm.bmHeight);
+                    var raw = new byte[bm.bmWidthBytes * height];
+                    Marshal.Copy(bm.bmBits, raw, 0, raw.Length);
+                    bgra = new byte[width * height * 4];
+                    int bytes = bm.bmBitsPixel / 8;
+                    for (int y = 0; y < height; y++)
+                    {
+                        int src = (height - 1 - y) * bm.bmWidthBytes;   // DIB sections are bottom-up
+                        int dst = y * width * 4;
+                        for (int x = 0; x < width; x++, src += bytes, dst += 4)
+                        {
+                            bgra[dst] = raw[src];
+                            bgra[dst + 1] = raw[src + 1];
+                            bgra[dst + 2] = raw[src + 2];
+                            bgra[dst + 3] = bytes == 4 ? raw[src + 3] : (byte)255;
+                        }
+                    }
+                    return true;
+                }
+                finally { DeleteObject(hb); }
+            }
+            finally { FreeLibrary(h); }
+        }
+
+        /// <summary>A string-table entry of a module (e.g. a screen saver's name, id 1), or null.</summary>
+        public static string LoadModuleString(string module, uint id)
+        {
+            IntPtr h = LoadDataModule(module);
+            if (h == IntPtr.Zero) return null;
+            try
+            {
+                var sb = new StringBuilder(512);
+                return LoadString(h, id, sb, sb.Capacity) > 0 ? sb.ToString() : null;
+            }
+            finally { FreeLibrary(h); }
+        }
+
+        // ---- Shell properties (read-only) ---------------------------------------------------------------
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct PROPERTYKEY { public Guid fmtid; public uint pid; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct PROPVARIANT { public ushort vt, r1, r2, r3; public IntPtr p; public int p2; }
+
+        [ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IPropertyStore
+        {
+            [PreserveSig] int GetCount(out uint count);
+            [PreserveSig] int GetAt(uint index, out PROPERTYKEY key);
+            [PreserveSig] int GetValue(ref PROPERTYKEY key, out PROPVARIANT value);
+            [PreserveSig] int SetValue(ref PROPERTYKEY key, ref PROPVARIANT value);
+            [PreserveSig] int Commit();
+        }
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+        private static extern int SHGetPropertyStoreFromParsingName(string path, IntPtr pbc, int flags, ref Guid riid, out IPropertyStore store);
+        [DllImport("ole32.dll")]
+        private static extern int PropVariantClear(ref PROPVARIANT pv);
+
+        /// <summary>A file's System.Title as Explorer shows it (e.g. a wallpaper's "Harmony"), or null.</summary>
+        public static string GetFileTitle(string path)
+        {
+            var iid = typeof(IPropertyStore).GUID;
+            IPropertyStore store = null;
+            try
+            {
+                if (SHGetPropertyStoreFromParsingName(path, IntPtr.Zero, 0, ref iid, out store) != 0 || store == null) return null;
+                var key = new PROPERTYKEY { fmtid = new Guid("F29F85E0-4FF9-1068-AB91-08002B27B3D9"), pid = 2 };   // PKEY_Title
+                if (store.GetValue(ref key, out PROPVARIANT pv) != 0) return null;
+                try
+                {
+                    const ushort VT_LPWSTR = 31;
+                    return pv.vt == VT_LPWSTR && pv.p != IntPtr.Zero ? Marshal.PtrToStringUni(pv.p) : null;
+                }
+                finally { PropVariantClear(ref pv); }
+            }
+            catch (COMException) { return null; }
+            finally { if (store != null) Marshal.ReleaseComObject(store); }
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct SHFILEINFO
+        {
+            public IntPtr hIcon;
+            public int iIcon;
+            public uint dwAttributes;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string szDisplayName;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 80)] public string szTypeName;
+        }
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr SHGetFileInfo(string path, uint attributes, ref SHFILEINFO info, uint size, uint flags);
+
+        /// <summary>
+        /// The name Explorer shows for a file, localized through the folder's desktop.ini (Windows 7's img0.jpg is
+        /// "Harmony"), without the extension; or null.
+        /// </summary>
+        public static string GetFileDisplayName(string path)
+        {
+            const uint SHGFI_DISPLAYNAME = 0x200;
+            var info = new SHFILEINFO();
+            if (SHGetFileInfo(path, 0, ref info, (uint)Marshal.SizeOf(typeof(SHFILEINFO)), SHGFI_DISPLAYNAME) == IntPtr.Zero) return null;
+            string name = info.szDisplayName;
+            if (string.IsNullOrWhiteSpace(name)) return null;
+            string ext = System.IO.Path.GetExtension(path);
+            if (!string.IsNullOrEmpty(ext) && name.EndsWith(ext, StringComparison.OrdinalIgnoreCase)) name = name.Substring(0, name.Length - ext.Length);
+            return name;
+        }
+
+        /// <summary>The two-letter code of the user's location (e.g. "US"), or "".</summary>
+        public static string GetUserCountryCode()
+        {
+            const int GEOCLASS_NATION = 16, GEO_ISO2 = 4;
+            int geo = NativeMethods.GetUserGeoID(GEOCLASS_NATION);
+            var sb = new StringBuilder(16);
+            return NativeMethods.GetGeoInfo(geo, GEO_ISO2, sb, sb.Capacity, 0) > 0 ? sb.ToString() : string.Empty;
+        }
+
         // ---- SystemParametersInfo ------------------------------------------------------------------
 
         public const int SPI_SETDESKWALLPAPER = 0x0014;

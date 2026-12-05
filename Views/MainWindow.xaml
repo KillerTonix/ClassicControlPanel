@@ -18,6 +18,7 @@
         <DataTemplate DataType="{x:Type vm:CategoryPageViewModel}"><v:CategoryPageView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:AppletViewModel}"><v:GenericSettingsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:DisplayViewModel}"><cd:DisplayView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PersonalizationViewModel}"><cd:PersonalizationView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:SystemViewModel}"><cd:SystemView /></DataTemplate>
     </Window.Resources>
 

@@ -21,6 +21,11 @@ namespace ClassicControlPanel.Views.CustomDialogs
         public DisplayView() => InitializeComponent();
     }
 
+    public partial class PersonalizationView : UserControl
+    {
+        public PersonalizationView() => InitializeComponent();
+    }
+
     public partial class SystemView : UserControl
     {
         public SystemView() => InitializeComponent();

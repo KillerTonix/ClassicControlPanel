@@ -1,15 +1,24 @@
-# Host-side helpers for testing the app in the VirtualBox VM "win7" (Windows 7 SP1). See README.md.
-# Usage:  . .\Tools\VmTest\vm.ps1 ; Deploy-App ; Start-App autoplay ; Invoke-GuestUi .\my-test.ps1 ; Save-Shot name
+# Host-side helpers for testing the app in the VirtualBox VMs "win7" (Windows 7 SP1, the default) and
+# "Windows 8.1". See README.md.
+# Usage:  . .\Tools\VmTest\vm.ps1 ; [Use-Vm 'Windows 8.1'] ; Deploy-App ; Start-App autoplay ; Invoke-GuestUi .\my-test.ps1 ; Save-Shot name
 $script:vb = 'C:\Program Files\Oracle\VirtualBox\VBoxManage.exe'
-$script:vm = 'win7'
-$script:guestUser = 'Artur'
+# VM name -> guest user (logged on, blank password).
+$script:vmUsers = @{ 'win7' = 'Artur'; 'Windows 8.1' = 'ArturT' }
 if ($null -eq $script:guestPass) { $script:guestPass = '' }
 $script:repo = Split-Path (Split-Path $PSScriptRoot)
 $script:build = Join-Path $script:repo 'bin\Debug\net48'
 $script:out = Join-Path $PSScriptRoot 'out'
-$script:guestDir = "C:\Users\$script:guestUser\CCP"      # app build in the guest
-$script:guestUi = "C:\Users\$script:guestUser\CCPUI"     # UI Automation scripts + output in the guest
 New-Item -ItemType Directory -Force $script:out | Out-Null
+
+# Selects the VM the other helpers talk to (default "win7").
+function Use-Vm([string]$name) {
+    if (-not $script:vmUsers.ContainsKey($name)) { throw "unknown VM '$name' (known: $($script:vmUsers.Keys -join ', '))" }
+    $script:vm = $name
+    $script:guestUser = $script:vmUsers[$name]
+    $script:guestDir = "C:\Users\$script:guestUser\CCP"      # app build in the guest
+    $script:guestUi = "C:\Users\$script:guestUser\CCPUI"     # UI Automation scripts + output in the guest
+}
+if ($script:vm) { Use-Vm $script:vm } else { Use-Vm 'win7' }
 
 # ---- guest commands (run in a separate, non-interactive logon session at medium integrity) ----
 function Invoke-Guest([string]$cmd) {

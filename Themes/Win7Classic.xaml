@@ -323,6 +323,25 @@
         </DockPanel>
     </DataTemplate>
 
+        <!-- Left pane task on applet pages (Display, Personalization): 23px rows, 24px with the hanging UAC shield (measured). -->
+        <DataTemplate x:Key="PaneTaskRowTemplate">
+            <Grid>
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Height" Value="23" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ShowShield}" Value="True">
+                                <Setter Property="Height" Value="24" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <!-- The link is taller than the row pitch: let it overhang instead of being clipped. -->
+                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource LeftPaneTaskTemplate}" VerticalAlignment="Top"
+                                  Margin="0,0,0,-12" />
+            </Grid>
+        </DataTemplate>
+
     <!-- Category-page task link: links flow along the line with a thin bar after each one but the last, and wrap
          (measured on Windows 7 SP1: 11px before and 10px after a 1x14px #CFCFCF bar, 17px lines, 18px with the shield;
          the shield hangs 2px left of the link's slot). -->

@@ -277,9 +277,14 @@ namespace ClassicControlPanel.ViewModels
                         DialogViewModelBase page = null;
                         if (def.CustomView == "Display") page = new DisplayViewModel(this, def, entry.Section);
                         else if (def.CustomView == "System") page = new SystemViewModel(this, def);
+                        else if (def.CustomView == "Personalization" && entry.Section == null) page = new PersonalizationViewModel(this, def);
                         if (page != null) { page.Reload(); return page; }
                     }
-                    var vm = new AppletViewModel(this, def, Catalog.SettingsFor(def.Id));
+                    // A sub-page of a generic applet (e.g. Personalization > Screen Saver) shows that section's settings.
+                    var settings = Catalog.SettingsFor(def.Id);
+                    if (entry.Section != null && settings.Any(i => string.Equals(i.Section, entry.Section, StringComparison.OrdinalIgnoreCase)))
+                        settings = settings.Where(i => string.Equals(i.Section, entry.Section, StringComparison.OrdinalIgnoreCase)).ToList();
+                    var vm = new AppletViewModel(this, def, settings);
                     _ = vm.LoadAsync();
                     return vm;
                 }

@@ -1,14 +1,17 @@
 # VmTest: run the app inside the Windows 7 reference VM
 
-Tests the real backends (registry, Explorer COM, netapi32, UAC) on Windows 7 SP1, using the VirtualBox VM `win7`. The host is Windows 10, so these code paths can't be checked there.
+Tests the real backends (registry, Explorer COM, netapi32, UAC) on Windows 7 SP1 and Windows 8.1, using the VirtualBox VMs `win7` (user `Artur`, the default) and `Windows 8.1` (user `ArturT`; select it with `Use-Vm 'Windows 8.1'`). The host is Windows 10, so these code paths can't be checked there.
 
-## One-time guest setup (already done on `win7`)
+## One-time guest setup (already done on `win7` and `Windows 8.1`)
 
 1. **Blank-password guest logons.** `VBoxManage guestcontrol` logs on as `Artur` with a blank password. Windows refuses that by default, so this is set from an elevated prompt inside the VM:
    `HKLM\SYSTEM\CurrentControlSet\Control\Lsa\LimitBlankPasswordUse = 0`
    The VM uses NAT, so nothing outside the host can reach it. Set the value back to 1 to undo.
 2. **Elevated UI task.** Guest commands run at medium integrity and can't drive an elevated window (UIPI). For that, `Invoke-GuestUi -High` uses the scheduled task `CCPUiHigh`. Register it once from an elevated prompt in the VM:
-   `schtasks /create /tn CCPUiHigh /tr C:\Users\Artur\CCPUI\ccp-run.cmd /sc once /st 23:59 /it /rl highest /f`
+   `schtasks /create /tn CCPUiHigh /tr C:\Users\<user>\CCPUI\ccp-run.cmd /sc once /st 23:59 /it /rl highest /f`
+3. **.NET Framework 4.8** (Windows 8.1 ships with 4.5.1): run Microsoft's offline installer `ndp48-x86-x64-allos-enu.exe /q /norestart` elevated, then restart the VM.
+
+The `Windows 8.1` VM elevates administrators without a prompt (`ConsentPromptBehaviorAdmin = 0`), so UAC tests there need no Alt+Y.
 
 ## Use
 
@@ -25,7 +28,7 @@ Invoke-Guest 'reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\
 A guest test script dot-sources the helpers that `Invoke-GuestUi` copies next to it. They run under PowerShell 2.0: there is no `-in`; use `-contains`.
 
 ```powershell
-. C:\Users\Artur\CCPUI\uia.ps1
+. (Join-Path (Split-Path $MyInvocation.MyCommand.Path) uia.ps1)   # both VMs; PowerShell 2.0 has no $PSScriptRoot in scripts
 $w = Get-AppWindow
 $combo = @(Find-All $w ([System.Windows.Automation.ControlType]::ComboBox))[0]
 Select-Combo $combo 'Take no action'

@@ -153,25 +153,6 @@
             </DrawingImage.Drawing>
         </DrawingImage>
 
-        <!-- Left pane task: 23px rows (24px with the hanging UAC shield), as measured. -->
-        <DataTemplate x:Key="DisplayPaneTaskTemplate">
-            <Grid>
-                <Grid.Style>
-                    <Style TargetType="Grid">
-                        <Setter Property="Height" Value="23" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding ShowShield}" Value="True">
-                                <Setter Property="Height" Value="24" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Grid.Style>
-                <!-- The link is taller than the row pitch: let it overhang instead of being clipped. -->
-                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource LeftPaneTaskTemplate}" VerticalAlignment="Top"
-                                  Margin="0,0,0,-12" />
-            </Grid>
-        </DataTemplate>
-
         <Style x:Key="Win7PageButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Width" Value="74" />
             <Setter Property="Height" Value="21" />
@@ -191,12 +172,12 @@
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,5">
                         <TextBlock Text="See also" Foreground="{StaticResource Win7.GrayTextBrush}" Height="18" />
-                        <ItemsControl ItemsSource="{Binding SeeAlso}" ItemTemplate="{StaticResource DisplayPaneTaskTemplate}" Focusable="False" />
+                        <ItemsControl ItemsSource="{Binding SeeAlso}" ItemTemplate="{StaticResource PaneTaskRowTemplate}" Focusable="False" />
                     </StackPanel>
                     <StackPanel>
                         <Button Style="{StaticResource LeftPaneLink}" Content="Control Panel Home" Command="{Binding HomeCommand}"
                                 Margin="0,5,0,15" HorizontalAlignment="Left" />
-                        <ItemsControl ItemsSource="{Binding Tasks}" ItemTemplate="{StaticResource DisplayPaneTaskTemplate}" Focusable="False" />
+                        <ItemsControl ItemsSource="{Binding Tasks}" ItemTemplate="{StaticResource PaneTaskRowTemplate}" Focusable="False" />
                     </StackPanel>
                 </DockPanel>
             </Border>

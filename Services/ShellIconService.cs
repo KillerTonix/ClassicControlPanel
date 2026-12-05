@@ -68,6 +68,41 @@ namespace ClassicControlPanel.Services
             return image;
         }
 
+        /// <summary>
+        /// A bitmap resource of an OS module (e.g. the theme thumbnail parts in themeui.dll), read at runtime like the
+        /// icons: nothing is bundled. Returns a frozen image or null. .cpl modules are never loaded.
+        /// </summary>
+        public static BitmapSource GetBitmap(string module, int id)
+        {
+            string path = Path.IsPathRooted(module) ? module : Path.Combine(Environment.SystemDirectory, module);
+            string key = "bmp|" + path + "|" + id.ToString(CultureInfo.InvariantCulture);
+            lock (Gate)
+            {
+                if (Cache.TryGetValue(key, out var cached)) return cached as BitmapSource;
+            }
+
+            BitmapSource image = null;
+            try
+            {
+                if (!path.EndsWith(LegacyAppletExtension, StringComparison.OrdinalIgnoreCase) &&
+                    Win32Interop.TryLoadBitmapResource(path, id, out int w, out int h, out byte[] bgra))
+                {
+                    // Bitmaps meant for AlphaBlend are premultiplied: no color channel exceeds its alpha.
+                    bool premultiplied = true;
+                    for (int i = 0; i < bgra.Length && premultiplied; i += 4)
+                        premultiplied = bgra[i] <= bgra[i + 3] && bgra[i + 1] <= bgra[i + 3] && bgra[i + 2] <= bgra[i + 3];
+                    image = BitmapSource.Create(w, h, 96, 96, premultiplied ? PixelFormats.Pbgra32 : PixelFormats.Bgra32, null, bgra, w * 4);
+                    image.Freeze();
+                }
+            }
+            catch (Exception)
+            {
+                image = null;
+            }
+            lock (Gate) Cache[key] = image;
+            return image;
+        }
+
         /// <summary>Splits "a;b;c" (as used in XAML attributes) into sources.</summary>
         public static IEnumerable<string> Split(string text) =>
             (text ?? string.Empty).Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim());
