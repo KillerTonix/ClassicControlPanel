@@ -1,0 +1,77 @@
+<l:LookDialog x:Class="ClassicControlPanel.Views.Look.ColorManagementDialog"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:l="clr-namespace:ClassicControlPanel.Views.Look"
+              Title="Color Management" DialogFont="9">
+    <!-- Generated from Tools/VmTest/out/ref/Color_Management*.txt (Windows 7 SP1): every control at its measured position.
+         Bound to catalog settings: none. Everything else is look-only. -->
+    <Canvas Width="724" Height="530">
+        <TabControl Style="{StaticResource L.DlgTabs}" Canvas.Left="6" Canvas.Top="7" Width="712" Height="487" SelectedIndex="{Binding SelectedTab}">
+            <TabItem Header="Devices">
+                <Canvas Width="704" Height="461">
+                    <TextBlock Text="Device:" TextWrapping="Wrap" Canvas.Left="18" Canvas.Top="23" Width="92" />
+                    <Image Canvas.Left="114" Canvas.Top="13" l:LookIcon.Source="res:imageres.dll,-101|res:imageres.dll,-109" l:LookIcon.Size="32" />
+                    <ComboBox Canvas.Left="152" Canvas.Top="19" Width="534" Height="23" AutomationProperties.Name="Device selection" SelectedIndex="0"><ComboBoxItem Content="Display: 1. Generic PnP Monitor" /></ComboBox>
+                    <CheckBox Content="Use my settings for this device" Canvas.Left="152" Canvas.Top="51" IsChecked="False" />
+                    <Button Content="Identify monitors" Canvas.Left="529" Canvas.Top="47" Width="158" Height="26" />
+                    <TextBlock Text="Profiles associated with this device:" TextWrapping="Wrap" Canvas.Left="18" Canvas.Top="111" Width="524" />
+                    <ListView Canvas.Left="18" Canvas.Top="135" Width="669" Height="227" AutomationProperties.Name="Profiles associated with this device"><ListView.View><GridView><GridViewColumn Header="Name" Width="432" /><GridViewColumn Header="File name" Width="215" /></GridView></ListView.View></ListView>
+                    <Button Content="Add..." Canvas.Left="18" Canvas.Top="371" Width="88" Height="26" IsEnabled="False" />
+                    <Button Content="Remove" Canvas.Left="114" Canvas.Top="371" Width="88" Height="26" IsEnabled="False" />
+                    <Button Content="Set as Default Profile" Canvas.Left="511" Canvas.Top="371" Width="158" Height="26" IsEnabled="False" />
+                    <Border Canvas.Left="12" Canvas.Top="407" Width="765" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <Button Content="Profiles" Canvas.Left="581" Canvas.Top="420" Width="105" Height="26" IsEnabled="False" />
+                </Canvas>
+            </TabItem>
+            <TabItem Header="All Profiles">
+                <Canvas Width="704" Height="461">
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Description" Canvas.Left="18" Canvas.Top="246" Width="674" Height="173" />
+                    <TextBlock Text="The following profiles are installed on your system:" Canvas.Left="18" Canvas.Top="13" />
+                    <ListView Canvas.Left="18" Canvas.Top="34" Width="674" Height="203" AutomationProperties.Name="Installed profiles"><ListView.View><GridView><GridViewColumn Header="Name" Width="432" /><GridViewColumn Header="File name" Width="215" /></GridView></ListView.View></ListView>
+                    <TextBlock Text="Created:" Canvas.Left="26" Canvas.Top="268" />
+                    <TextBox Style="{StaticResource L.DlgValue}" Canvas.Left="123" Canvas.Top="268" Width="551" AutomationProperties.Name="Created" Text="" />
+                    <TextBlock Text="Color Space:" Canvas.Left="26" Canvas.Top="289" />
+                    <TextBox Style="{StaticResource L.DlgValue}" Canvas.Left="123" Canvas.Top="289" Width="551" AutomationProperties.Name="Color Space" Text="" />
+                    <TextBlock Text="Device Model:" Canvas.Left="26" Canvas.Top="309" />
+                    <TextBox Style="{StaticResource L.DlgValue}" Canvas.Left="123" Canvas.Top="309" Width="551" AutomationProperties.Name="Device Model" Text="" />
+                    <TextBlock Text="PCS:" Canvas.Left="26" Canvas.Top="330" />
+                    <TextBox Style="{StaticResource L.DlgValue}" Canvas.Left="123" Canvas.Top="330" Width="551" AutomationProperties.Name="PCS" Text="" />
+                    <TextBlock Text="CMM:" Canvas.Left="26" Canvas.Top="351" />
+                    <TextBox Style="{StaticResource L.DlgValue}" Canvas.Left="123" Canvas.Top="351" Width="551" AutomationProperties.Name="CMM" Text="" />
+                    <TextBlock Text="Version:" Canvas.Left="26" Canvas.Top="371" />
+                    <TextBox Style="{StaticResource L.DlgValue}" Canvas.Left="123" Canvas.Top="371" Width="551" AutomationProperties.Name="Version" Text="" />
+                    <TextBox Style="{StaticResource L.DlgValue}" Canvas.Left="123" Canvas.Top="392" Width="551" AutomationProperties.Name="Text" Text="" />
+                    <Button Content="Add..." Canvas.Left="508" Canvas.Top="426" Width="88" Height="26" />
+                    <Button Content="Remove" Canvas.Left="604" Canvas.Top="426" Width="88" Height="26" IsEnabled="False" />
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Advanced">
+                <Canvas Width="704" Height="461">
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Windows Color System Defaults" Canvas.Left="18" Canvas.Top="15" Width="669" Height="90" />
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="ICC Rendering Intent to WCS Gamut Mapping" Canvas.Left="18" Canvas.Top="109" Width="669" Height="180" />
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Display Calibration" Canvas.Left="18" Canvas.Top="293" Width="669" Height="92" />
+                    <TextBlock Text="Device profile:" Canvas.Left="26" Canvas.Top="39" />
+                    <ComboBox Canvas.Left="280" Canvas.Top="39" Width="397" Height="23" AutomationProperties.Name="Device profile" SelectedIndex="0"><ComboBoxItem Content="System default (sRGB IEC61966-2.1)" /></ComboBox>
+                    <TextBlock Text="Viewing conditions profile:" Canvas.Left="26" Canvas.Top="69" />
+                    <ComboBox Canvas.Left="280" Canvas.Top="69" Width="397" Height="23" AutomationProperties.Name="Viewing conditions profile" SelectedIndex="0"><ComboBoxItem Content="System default (WCS profile for sRGB viewing conditions)" /></ComboBox>
+                    <TextBlock Text="Default rendering intent:" Canvas.Left="26" Canvas.Top="133" />
+                    <ComboBox Canvas.Left="280" Canvas.Top="133" Width="397" Height="23" AutomationProperties.Name="Default rendering intent" SelectedIndex="0"><ComboBoxItem Content="System default (Perceptual)" /></ComboBox>
+                    <TextBlock Text="Perceptual (photo images):" Canvas.Left="26" Canvas.Top="163" />
+                    <ComboBox Canvas.Left="280" Canvas.Top="163" Width="397" Height="23" AutomationProperties.Name="Perceptual (photo images)" SelectedIndex="0"><ComboBoxItem Content="System default (Photography)" /></ComboBox>
+                    <TextBlock Text="Relative Colorimetric (line art):" Canvas.Left="26" Canvas.Top="193" />
+                    <ComboBox Canvas.Left="280" Canvas.Top="193" Width="397" Height="23" AutomationProperties.Name="Relative Colorimetric (line art)" SelectedIndex="0"><ComboBoxItem Content="System default (Proofing and line art)" /></ComboBox>
+                    <TextBlock Text="Absolute Colorimetric (simulate paper):" Canvas.Left="26" Canvas.Top="223" />
+                    <ComboBox Canvas.Left="280" Canvas.Top="223" Width="397" Height="23" AutomationProperties.Name="Absolute Colorimetric (simulate paper)" SelectedIndex="0"><ComboBoxItem Content="System default (Proofing - simulate paper/media color)" /></ComboBox>
+                    <TextBlock Text="Business Graphics (charts and graphs):" Canvas.Left="26" Canvas.Top="253" />
+                    <ComboBox Canvas.Left="280" Canvas.Top="253" Width="397" Height="23" AutomationProperties.Name="Business Graphics (charts and graphs)" SelectedIndex="0"><ComboBoxItem Content="System default (Charts and graphs)" /></ComboBox>
+                    <Button Content="Calibrate display" Canvas.Left="39" Canvas.Top="313" Width="205" Height="26" />
+                    <Button Content="Reload current calibrations" Canvas.Left="39" Canvas.Top="347" Width="205" Height="26" IsEnabled="False" />
+                    <CheckBox Canvas.Left="289" Canvas.Top="315" Width="389" IsChecked="False" IsEnabled="False" AutomationProperties.Name="Use Windows display calibration"><TextBlock Text="Use Windows display calibration" TextWrapping="Wrap" /></CheckBox>
+                    <TextBlock Text="Color settings are stored separately for each user. To make changes for new users and shared printers, click Change system defaults." TextWrapping="Wrap" Canvas.Left="18" Canvas.Top="392" Width="684" />
+                    <Button Content="Change system defaults..." Canvas.Left="18" Canvas.Top="428" Width="175" Height="26" />
+                </Canvas>
+            </TabItem>
+        </TabControl>
+        <Button Content="Close" Canvas.Left="643" Canvas.Top="500" Width="75" Height="23" IsCancel="True" IsDefault="True" Command="{Binding OkCommand}" />
+    </Canvas>
+</l:LookDialog>

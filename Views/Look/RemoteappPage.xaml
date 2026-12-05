@@ -1,0 +1,16 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.RemoteappPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- RemoteApp and Desktop Connections (reference: Tools/VmTest/out/ref/RemoteApp_and_Desktop_Connections.png). Look-only. -->
+    <l:Win7Page>
+        <l:Win7Page.Pane>
+            <Button Style="{StaticResource L.PaneLink}" Content="Set up a new connection with RemoteApp and Desktop Connections" MaxWidth="165" />
+        </l:Win7Page.Pane>
+
+        <StackPanel Margin="13,1,0,0">
+            <TextBlock Style="{StaticResource L.Title}" Text="Connect to desktops and programs at your workplace" />
+            <TextBlock Text="There are currently no connections available on this computer." Margin="0,20,0,0" />
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>

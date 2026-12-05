@@ -112,6 +112,11 @@ namespace ClassicControlPanel.ViewModels
         /// <summary>Shows a modal dialog for a dialog ViewModel (Mouse, Sound, Date and Time).</summary>
         public static Func<object, bool?> ShowDialog = _ => null;
 
+        /// <summary>
+        /// "page" or "dialog" when a Windows 7 look-alike screen exists for an applet id (Views/Look), else null.
+        /// </summary>
+        public static Func<string, string> LookKind = _ => null;
+
         /// <summary>Shows "Keep these display settings?" with a 15-second auto-revert. Returns true to keep.</summary>
         public static Func<bool> ConfirmDisplaySettings = () => true;
 

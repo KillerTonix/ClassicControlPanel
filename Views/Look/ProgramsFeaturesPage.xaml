@@ -1,0 +1,83 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.ProgramsFeaturesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Programs and Features (reference: Tools/VmTest/out/ref/Programs_and_Features.png): Explorer folder view with an 88px
+         title band, Organize bar, details list of the installed programs (catalog pg.programs) and a details pane. -->
+    <l:Win7Page Scrolls="False">
+        <l:Win7Page.Pane>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="View installed updates" Command="{Binding OpenCommand}" CommandParameter="programs_features/View installed updates" />
+                <DockPanel>
+                    <Image Style="{StaticResource L.PaneShield}" />
+                    <Button Style="{StaticResource L.PaneLink}" Content="Turn Windows features on or off" MaxWidth="160"
+                            Command="{Binding OpenCommand}" CommandParameter="programs_features/Turn Windows features on or off" />
+                </DockPanel>
+            </StackPanel>
+        </l:Win7Page.Pane>
+
+        <DockPanel DataContext="{Binding Settings[pg.programs]}">
+            <StackPanel DockPanel.Dock="Top" Height="88" Background="White">
+                <TextBlock Style="{StaticResource L.Title}" Margin="33,19,0,0" Text="Uninstall or change a program" />
+                <TextBlock Text="To uninstall a program, select it from the list and then click Uninstall, Change, or Repair." Margin="33,15,0,0" />
+            </StackPanel>
+            <Border DockPanel.Dock="Top" Style="{StaticResource L.ExplorerBar}">
+                <Button Style="{StaticResource L.ExplorerBarButton}" AutomationProperties.Name="Organize" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Organize" />
+                        <Path Data="M 0,0 L 7,0 L 3.5,4 Z" Fill="#1E395B" Margin="6,1,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Border>
+            <Border DockPanel.Dock="Bottom" Style="{StaticResource L.DetailsPane}">
+                <StackPanel Orientation="Horizontal" Margin="18,0,0,0">
+                    <Image l:LookIcon.Applet="programs_features" l:LookIcon.Size="48" Width="45" Height="45" />
+                    <StackPanel Margin="14,4,0,0" VerticalAlignment="Top">
+                        <TextBlock Text="Currently installed programs" />
+                        <TextBlock Text="{Binding Table.Rows.Count, StringFormat={}{0} programs installed}" Foreground="#5A5A5A" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Grid>
+                <ListView ItemsSource="{Binding Table.Rows}" BorderThickness="0" ItemContainerStyle="{StaticResource L.DetailsRow}" AutomationProperties.Name="Installed programs"
+                          VirtualizingPanel.ScrollUnit="Pixel">
+                    <ListView.View>
+                        <GridView ColumnHeaderContainerStyle="{StaticResource L.DetailsHeader}">
+                            <GridViewColumn Header="Name" Width="318">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Grid Width="16" Height="16" Margin="0,0,4,0">
+                                                <!-- Programs without an icon of their own get the generic program icon. -->
+                                                <Image l:LookIcon.Source="res:imageres.dll,-15" l:LookIcon.Size="16">
+                                                    <Image.Style>
+                                                        <Style TargetType="Image">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Image}" Value="{x:Null}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Image.Style>
+                                                </Image>
+                                                <Image Source="{Binding Image}" Width="16" Height="16" />
+                                            </Grid>
+                                            <TextBlock Text="{Binding Cells[0]}" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Publisher" Width="192" DisplayMemberBinding="{Binding Cells[1]}" />
+                            <GridViewColumn Header="Installed On" Width="80" DisplayMemberBinding="{Binding Cells[2]}" />
+                            <GridViewColumn Header="Size" Width="80" DisplayMemberBinding="{Binding Cells[3]}" />
+                            <GridViewColumn Header="Version" Width="128" DisplayMemberBinding="{Binding Cells[4]}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+                <TextBlock Text="Loading…" Foreground="{StaticResource Win7.GrayTextBrush}" HorizontalAlignment="Center" Margin="0,40,0,0"
+                           Visibility="{Binding IsTableLoading, Converter={StaticResource BoolToVis}}" />
+            </Grid>
+        </DockPanel>
+    </l:Win7Page>
+</UserControl>

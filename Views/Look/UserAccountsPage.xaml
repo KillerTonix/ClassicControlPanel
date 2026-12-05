@@ -1,0 +1,83 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.UserAccountsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- User Accounts (reference: Tools/VmTest/out/ref/User_Accounts.png). The tile and the account links are the catalog's
+         working ua.* settings (account picture, name and type; password, rename, type, UAC). -->
+    <UserControl.Resources>
+        <Style x:Key="Task" TargetType="Button" BasedOn="{StaticResource LinkButton}">
+            <Setter Property="Margin" Value="0,3,0,4" />
+        </Style>
+        <Style x:Key="ShieldRow" TargetType="DockPanel">
+            <Setter Property="Margin" Value="-22,0,0,0" />
+        </Style>
+        <Style x:Key="RowShield" TargetType="Image">
+            <Setter Property="Source" Value="{DynamicResource UacShield}" />
+            <Setter Property="Width" Value="16" />
+            <Setter Property="Height" Value="16" />
+            <Setter Property="Margin" Value="0,2,6,0" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+    </UserControl.Resources>
+    <l:Win7Page>
+        <l:Win7Page.Pane>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Manage your credentials" Command="{Binding OpenCommand}" CommandParameter="credential_manager" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Create a password reset disk" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Link online IDs" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Manage your file encryption certificates" MaxWidth="160" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Configure advanced user profile properties" MaxWidth="145" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Change my environment variables" MaxWidth="145" />
+            </StackPanel>
+        </l:Win7Page.Pane>
+        <l:Win7Page.SeeAlso>
+            <Button Style="{StaticResource L.PaneLink}" Content="Parental Controls" Command="{Binding OpenCommand}" CommandParameter="parental_controls" />
+        </l:Win7Page.SeeAlso>
+
+        <StackPanel Width="580" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource L.Title}" Text="Make changes to your user account" />
+            <Grid Margin="0,14,0,0">
+                <StackPanel Margin="22,0,0,0" HorizontalAlignment="Left">
+                    <Button Style="{StaticResource Task}" Content="{Binding Settings[ua.password].Label}" Command="{Binding Settings[ua.password].ActionCommand}" />
+                    <Button Style="{StaticResource Task}" Content="Change your picture" />
+                    <DockPanel Style="{StaticResource ShieldRow}">
+                        <Image Style="{StaticResource RowShield}" />
+                        <Button Style="{StaticResource Task}" Content="Change your account name" Command="{Binding Settings[ua.rename].ActionCommand}" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource ShieldRow}">
+                        <Image Style="{StaticResource RowShield}" />
+                        <Button Style="{StaticResource Task}" Content="Change your account type" Command="{Binding Settings[ua.type].ActionCommand}" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource ShieldRow}" Margin="-22,28,0,0">
+                        <Image Style="{StaticResource RowShield}" />
+                        <Button Style="{StaticResource Task}" Content="Manage another account" Command="{Binding OpenCommand}" CommandParameter="user_accounts/Manage another account" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource ShieldRow}">
+                        <Image Style="{StaticResource RowShield}" />
+                        <Button Style="{StaticResource Task}" Content="Change User Account Control settings" Command="{Binding OpenCommand}"
+                                CommandParameter="action_center/User Account Control" />
+                    </DockPanel>
+                </StackPanel>
+                <!-- Account tile: 240x87, 64px picture in a frame, name and account type. -->
+                <Border Width="240" Height="87" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,0,0" CornerRadius="2"
+                        BorderBrush="#A7C1E0" BorderThickness="1" DataContext="{Binding Settings[ua.tile]}" SnapsToDevicePixels="True">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#F4F8FD" Offset="0" />
+                            <GradientStop Color="#E7EFFA" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <StackPanel Orientation="Horizontal" Margin="12,0,0,0">
+                        <Border Width="68" Height="68" Background="White" BorderBrush="#A6B4C8" BorderThickness="1" Padding="1" CornerRadius="3">
+                            <Image Source="{Binding FirstRow.Image}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                        </Border>
+                        <StackPanel Margin="8,12,0,0" VerticalAlignment="Top">
+                            <TextBlock Text="{Binding FirstRow.Cells[0]}" FontSize="15" />
+                            <TextBlock Text="{Binding FirstRow.Cells[1]}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>

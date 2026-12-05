@@ -1,0 +1,52 @@
+<l:LookDialog x:Class="ClassicControlPanel.Views.Look.TaskbarDialog"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:l="clr-namespace:ClassicControlPanel.Views.Look"
+              Title="Taskbar and Start Menu Properties">
+    <!-- Generated from Tools/VmTest/out/ref/Taskbar_and_Start_Menu*.txt (Windows 7 SP1): every control at its measured position.
+         Bound to catalog settings: tb.autohide, tb.glom, tb.lock, tb.peek, tb.small, tb.trackdocs, tb.trackprogs. Everything else is look-only. -->
+    <Canvas Width="398" Height="423">
+        <TabControl Style="{StaticResource L.DlgTabs}" Canvas.Left="6" Canvas.Top="7" Width="386" Height="380" SelectedIndex="{Binding SelectedTab}">
+            <TabItem Header="Taskbar">
+                <Canvas Width="378" Height="354">
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Taskbar appearance" Canvas.Left="11" Canvas.Top="11" Width="357" Height="148" />
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Notification area" Canvas.Left="11" Canvas.Top="166" Width="357" Height="55" />
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Preview desktop with Aero Peek" Canvas.Left="11" Canvas.Top="228" Width="357" Height="78" />
+                    <CheckBox Content="Lock the taskbar" Canvas.Left="20" Canvas.Top="29" IsChecked="{Binding Settings[tb.lock].IsChecked}" />
+                    <CheckBox Content="Auto-hide the taskbar" Canvas.Left="20" Canvas.Top="52" IsChecked="{Binding Settings[tb.autohide].IsChecked}" />
+                    <CheckBox Content="Use small icons" Canvas.Left="20" Canvas.Top="75" IsChecked="{Binding Settings[tb.small].IsChecked}" />
+                    <TextBlock Text="Taskbar location on screen:" Canvas.Left="20" Canvas.Top="102" />
+                    <ComboBox Canvas.Left="176" Canvas.Top="98" Width="165" Height="21" AutomationProperties.Name="Taskbar location on screen" SelectedIndex="0"><ComboBoxItem Content="Bottom" /></ComboBox>
+                    <TextBlock Text="Taskbar buttons:" Canvas.Left="20" Canvas.Top="132" />
+                    <ComboBox Canvas.Left="176" Canvas.Top="127" Width="165" Height="21" AutomationProperties.Name="Taskbar buttons" ItemsSource="{Binding Settings[tb.glom].Options}" DisplayMemberPath="Label" SelectedItem="{Binding Settings[tb.glom].SelectedOption}" />
+                    <TextBlock Text="Customize which icons and notifications appear in the notification area." TextWrapping="Wrap" Canvas.Left="20" Canvas.Top="184" Width="258" />
+                    <Button Content="Customize..." Command="{Binding OpenCommand}" CommandParameter="notification_icons" Canvas.Left="282" Canvas.Top="184" Width="75" Height="23" />
+                    <TextBlock Text="Temporarily view the desktop when you move your mouse to the Show desktop button at end of the taskbar." TextWrapping="Wrap" Canvas.Left="20" Canvas.Top="245" Width="344" />
+                    <CheckBox Content="Use Aero Peek to preview the desktop" Canvas.Left="20" Canvas.Top="278" IsChecked="{Binding Settings[tb.peek].IsChecked}" IsEnabled="False" />
+                    <TextBlock Canvas.Left="11" Canvas.Top="325"><Hyperlink Style="{StaticResource L.Hyperlink}">How do I customize the taskbar?</Hyperlink></TextBlock>
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Start Menu">
+                <Canvas Width="378" Height="354">
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Privacy" Canvas.Left="11" Canvas.Top="89" Width="357" Height="81" />
+                    <TextBlock Text="To customize how links, icons, and menus look and behave in the Start menu, click Customize." TextWrapping="Wrap" Canvas.Left="11" Canvas.Top="11" Width="273" />
+                    <Button Content="Customize..." Canvas.Left="288" Canvas.Top="7" Width="80" Height="23" />
+                    <TextBlock Text="Power button action:" Canvas.Left="11" Canvas.Top="57" />
+                    <ComboBox Canvas.Left="125" Canvas.Top="52" Width="150" Height="21" AutomationProperties.Name="Power button action" SelectedIndex="0"><ComboBoxItem Content="Shut down" /></ComboBox>
+                    <CheckBox Content="Store and display recently opened programs in the Start menu " Canvas.Left="21" Canvas.Top="111" IsChecked="{Binding Settings[tb.trackprogs].IsChecked}" />
+                    <CheckBox Canvas.Left="21" Canvas.Top="133" Width="340" IsChecked="{Binding Settings[tb.trackdocs].IsChecked}" AutomationProperties.Name="Store and display recently opened items in the Start menu and the taskbar"><TextBlock Text="Store and display recently opened items in the Start menu and the taskbar" TextWrapping="Wrap" /></CheckBox>
+                    <TextBlock Canvas.Left="11" Canvas.Top="325"><Hyperlink Style="{StaticResource L.Hyperlink}">How do I change the way the Start menu looks?</Hyperlink></TextBlock>
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Toolbars">
+                <Canvas Width="378" Height="354">
+                    <TextBlock Text="Select which toolbars to add to the taskbar." TextWrapping="Wrap" Canvas.Left="11" Canvas.Top="11" Width="357" />
+                    <Border Style="{StaticResource L.DlgList}" Canvas.Left="11" Canvas.Top="33" Width="354" Height="260"><StackPanel Margin="1" AutomationProperties.Name="Toolbars"><CheckBox Content="Address" Margin="3,1,0,1" /><CheckBox Content="Links" Margin="3,1,0,1" /><CheckBox Content="Tablet PC Input Panel" Margin="3,1,0,1" /><CheckBox Content="Desktop" Margin="3,1,0,1" /></StackPanel></Border>
+                </Canvas>
+            </TabItem>
+        </TabControl>
+        <Button Content="OK" Canvas.Left="155" Canvas.Top="393" Width="75" Height="23" IsDefault="True" Command="{Binding OkCommand}" />
+        <Button Content="Cancel" Canvas.Left="236" Canvas.Top="393" Width="75" Height="23" IsCancel="True" Command="{Binding CancelCommand}" />
+        <Button Content="_Apply" Canvas.Left="317" Canvas.Top="393" Width="75" Height="23" Command="{Binding ApplyCommand}" />
+    </Canvas>
+</l:LookDialog>

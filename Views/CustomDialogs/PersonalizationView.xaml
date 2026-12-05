@@ -82,33 +82,32 @@
             <Button Style="{StaticResource ThemeTileButton}" Command="{Binding ApplyCommand}" CommandParameter="{Binding}"
                     AutomationProperties.Name="{Binding Name}" ToolTip="{Binding Name}">
                 <Canvas>
-                    <!-- Slide show: the next two pictures fanned out behind the first. -->
-                    <Border Canvas.Left="56" Canvas.Top="1" Width="74" Height="50" Style="{StaticResource WallpaperCard}"
-                            Visibility="{Binding Wallpaper2, Converter={StaticResource NullToVis}}">
-                        <Border.RenderTransform><SkewTransform AngleY="-6" /></Border.RenderTransform>
-                        <Image Source="{Binding Wallpaper2}" Stretch="UniformToFill" />
-                    </Border>
-                    <Border Canvas.Left="45" Canvas.Top="6" Width="80" Height="55" Style="{StaticResource WallpaperCard}"
-                            Visibility="{Binding Wallpaper1, Converter={StaticResource NullToVis}}">
-                        <Border.RenderTransform><SkewTransform AngleY="-6" /></Border.RenderTransform>
-                        <Image Source="{Binding Wallpaper1}" Stretch="UniformToFill" />
-                    </Border>
-                    <!-- Single picture (or desktop color): 97x61 at (34,11). -->
-                    <Border Canvas.Left="34" Canvas.Top="11" Width="97" Height="61" Background="{Binding Background}">
+                    <!-- Slide show (measured): three 72x46 cards slanting down to the right, the first picture at the
+                         back: (50,6), (38,16), (28,28). -->
+                    <Grid Visibility="{Binding IsSlideShow, Converter={StaticResource BoolToVis}}">
+                        <Border Margin="50,6,0,0" Width="72" Height="46" Style="{StaticResource WallpaperCard}"
+                                HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Border.RenderTransform><SkewTransform AngleY="9.5" /></Border.RenderTransform>
+                            <Image Source="{Binding Wallpaper0}" Stretch="UniformToFill" />
+                        </Border>
+                        <Border Margin="38,16,0,0" Width="72" Height="46" Style="{StaticResource WallpaperCard}"
+                                HorizontalAlignment="Left" VerticalAlignment="Top"
+                                Visibility="{Binding Wallpaper1, Converter={StaticResource NullToVis}}">
+                            <Border.RenderTransform><SkewTransform AngleY="9.5" /></Border.RenderTransform>
+                            <Image Source="{Binding Wallpaper1}" Stretch="UniformToFill" />
+                        </Border>
+                        <Border Margin="28,28,0,0" Width="72" Height="46" Style="{StaticResource WallpaperCard}"
+                                HorizontalAlignment="Left" VerticalAlignment="Top"
+                                Visibility="{Binding Wallpaper2, Converter={StaticResource NullToVis}}">
+                            <Border.RenderTransform><SkewTransform AngleY="9.5" /></Border.RenderTransform>
+                            <Image Source="{Binding Wallpaper2}" Stretch="UniformToFill" />
+                        </Border>
+                    </Grid>
+                    <!-- Single picture (or the desktop color): 97x61 at (34,11). -->
+                    <Border Canvas.Left="34" Canvas.Top="11" Width="97" Height="61" Background="{Binding Background}"
+                            Visibility="{Binding IsSlideShow, Converter={StaticResource InverseBoolToVis}}">
                         <Border.Style>
-                            <Style TargetType="Border" BasedOn="{StaticResource WallpaperCard}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsSlideShow}" Value="True">
-                                        <Setter Property="Canvas.Left" Value="30" />
-                                        <Setter Property="Canvas.Top" Value="16" />
-                                        <Setter Property="Width" Value="88" />
-                                        <Setter Property="Height" Value="62" />
-                                        <Setter Property="RenderTransform">
-                                            <Setter.Value><SkewTransform AngleY="-6" /></Setter.Value>
-                                        </Setter>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
+                            <Style TargetType="Border" BasedOn="{StaticResource WallpaperCard}" />
                         </Border.Style>
                         <Image Source="{Binding Wallpaper0}" Stretch="UniformToFill" />
                     </Border>

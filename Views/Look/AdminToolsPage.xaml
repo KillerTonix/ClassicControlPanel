@@ -1,0 +1,94 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.AdminToolsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Administrative Tools (reference: Tools/VmTest/out/ref/Administrative_Tools.png): an Explorer window - Organize bar,
+         navigation tree, details list. The list is the catalog's at.tools; double-click opens a tool. -->
+    <UserControl.Resources>
+        <Style x:Key="Nav" TargetType="ContentControl">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Height" Value="21" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <Image l:LookIcon.Source="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" l:LookIcon.Size="16" Margin="0,0,5,0" />
+                            <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="NavRoot" TargetType="ContentControl" BasedOn="{StaticResource Nav}">
+            <Setter Property="Margin" Value="20,0,0,0" />
+        </Style>
+        <Style x:Key="NavChild" TargetType="ContentControl" BasedOn="{StaticResource Nav}">
+            <Setter Property="Margin" Value="30,0,0,0" />
+        </Style>
+    </UserControl.Resources>
+    <l:Win7Page ShowPane="False" Scrolls="False">
+        <DockPanel DataContext="{Binding Settings[at.tools]}">
+            <Border DockPanel.Dock="Top" Style="{StaticResource L.ExplorerBar}">
+                <Button Style="{StaticResource L.ExplorerBarButton}" AutomationProperties.Name="Organize" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Organize" />
+                        <Path Data="M 0,0 L 7,0 L 3.5,4 Z" Fill="#1E395B" Margin="6,1,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Border>
+            <Border DockPanel.Dock="Bottom" Style="{StaticResource L.DetailsPane}">
+                <StackPanel Orientation="Horizontal" Margin="18,0,0,0">
+                    <Image l:LookIcon.Applet="admin_tools" l:LookIcon.Size="48" Width="45" Height="45" />
+                    <TextBlock Text="{Binding Table.Rows.Count, StringFormat={}{0} items}" Margin="14,4,0,0" VerticalAlignment="Top" />
+                </StackPanel>
+            </Border>
+            <!-- Navigation pane. -->
+            <Border DockPanel.Dock="Left" Width="159" BorderBrush="#D6E5F5" BorderThickness="0,0,1,0" Background="White">
+                <StackPanel Margin="0,6,0,0">
+                    <ContentControl Style="{StaticResource NavRoot}" Content="Favorites" Tag="res:imageres.dll,-1024" />
+                    <ContentControl Style="{StaticResource NavChild}" Content="Desktop" Tag="res:imageres.dll,-183|res:imageres.dll,-110" />
+                    <ContentControl Style="{StaticResource NavChild}" Content="Downloads" Tag="res:imageres.dll,-184" />
+                    <ContentControl Style="{StaticResource NavChild}" Content="Recent Places" Tag="res:imageres.dll,-117" />
+                    <ContentControl Style="{StaticResource NavRoot}" Content="Libraries" Tag="res:imageres.dll,-1023" Margin="20,21,0,0" />
+                    <ContentControl Style="{StaticResource NavChild}" Content="Documents" Tag="res:imageres.dll,-112" />
+                    <ContentControl Style="{StaticResource NavChild}" Content="Music" Tag="res:imageres.dll,-108" />
+                    <ContentControl Style="{StaticResource NavChild}" Content="Pictures" Tag="res:imageres.dll,-113" />
+                    <ContentControl Style="{StaticResource NavChild}" Content="Videos" Tag="res:imageres.dll,-189" />
+                    <ContentControl Style="{StaticResource NavRoot}" Content="Homegroup" Tag="res:imageres.dll,-1013" Margin="20,21,0,0" />
+                    <ContentControl Style="{StaticResource NavRoot}" Content="Computer" Tag="res:imageres.dll,-109" Margin="20,21,0,0" />
+                    <ContentControl Style="{StaticResource NavRoot}" Content="Network" Tag="res:imageres.dll,-25" Margin="20,21,0,0" />
+                </StackPanel>
+            </Border>
+            <ListView ItemsSource="{Binding Table.Rows}" BorderThickness="0" ItemContainerStyle="{StaticResource L.DetailsRow}" Padding="12,0,0,0" AutomationProperties.Name="Administrative tools">
+                <ListView.View>
+                    <GridView ColumnHeaderContainerStyle="{StaticResource L.DetailsHeader}">
+                        <GridViewColumn Header="Name" Width="258">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                                        <StackPanel.InputBindings>
+                                            <MouseBinding Gesture="LeftDoubleClick" CommandParameter="{Binding Actions[0]}"
+                                                          Command="{Binding DataContext.RowActionCommand, RelativeSource={RelativeSource AncestorType=ListView}}" />
+                                        </StackPanel.InputBindings>
+                                        <Image l:LookIcon.Source="res:imageres.dll,-114" l:LookIcon.Size="16" Margin="0,0,5,0" />
+                                        <TextBlock Text="{Binding Cells[0]}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Type" Width="120">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate><TextBlock Text="Shortcut" Foreground="#6D6D6D" /></DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Description" Width="420">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate><TextBlock Text="{Binding Cells[1]}" Foreground="#6D6D6D" TextTrimming="CharacterEllipsis" /></DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </DockPanel>
+    </l:Win7Page>
+</UserControl>

@@ -1,0 +1,25 @@
+<l:LookDialog x:Class="ClassicControlPanel.Views.Look.PhoneModemDialog"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:l="clr-namespace:ClassicControlPanel.Views.Look"
+              Title="Location Information" DialogFont="tahoma">
+    <!-- Generated from Tools/VmTest/out/ref/Phone_and_Modem*.txt (Windows 7 SP1): every control at its measured position.
+         Bound to catalog settings: none. Everything else is look-only. -->
+    <Canvas Width="372" Height="361">
+        <TextBlock Text="Before you can make any phone or modem connections, Windows needs the following information about your current location." TextWrapping="Wrap" Canvas.Left="11" Canvas.Top="11" Width="362" />
+        <TextBlock Text="What country/region are you in now?" Canvas.Left="11" Canvas.Top="54" />
+        <ComboBox Canvas.Left="11" Canvas.Top="73" Width="252" Height="21" AutomationProperties.Name="What country/region are you in now?" SelectedIndex="0"><ComboBoxItem Content="United States" /></ComboBox>
+        <TextBlock Text="What area code (or city code) are you in now?" Canvas.Left="11" Canvas.Top="106" />
+        <TextBox Canvas.Left="11" Canvas.Top="124" Width="60" Height="20" AutomationProperties.Name="What area code (or city code) are you in now?" Text="" />
+        <TextBlock Text="If you need to specify a carrier code, what is it?" Canvas.Left="11" Canvas.Top="154" />
+        <TextBox Canvas.Left="11" Canvas.Top="172" Width="60" Height="20" AutomationProperties.Name="If you need to specify a carrier code, what is it?" Text="" />
+        <TextBlock Text="If you dial a number to access an outside line, what is it?" Canvas.Left="11" Canvas.Top="203" />
+        <TextBox Canvas.Left="11" Canvas.Top="221" Width="60" Height="20" AutomationProperties.Name="If you dial a number to access an outside line, what is it?" Text="" />
+        <TextBlock Text="The phone system at this location uses:" Canvas.Left="11" Canvas.Top="255" />
+        <RadioButton Canvas.Left="11" Canvas.Top="273" Width="90" GroupName="Location Information/" IsChecked="True" AutomationProperties.Name="Tone dialing"><TextBlock Text="Tone dialing" TextWrapping="Wrap" /></RadioButton>
+        <RadioButton Canvas.Left="104" Canvas.Top="273" Width="90" GroupName="Location Information/" IsChecked="False" AutomationProperties.Name="Pulse dialing"><TextBlock Text="Pulse dialing" TextWrapping="Wrap" /></RadioButton>
+        <Border Canvas.Left="0" Canvas.Top="314" Width="372" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+        <Button Content="OK" Canvas.Left="206" Canvas.Top="327" Width="75" Height="23" IsDefault="True" Command="{Binding OkCommand}" />
+        <Button Content="Cancel" Canvas.Left="287" Canvas.Top="327" Width="75" Height="23" IsCancel="True" Command="{Binding CancelCommand}" />
+    </Canvas>
+</l:LookDialog>

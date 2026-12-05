@@ -239,6 +239,7 @@
         { "text": "Troubleshoot common computer problems", "applet": "troubleshooting" },
         { "text": "Restore your computer to an earlier time", "applet": "recovery" }
       ],
+      "subpages": [ { "id": "User Account Control", "title": "User Account Control Settings" } ],
       "see_also": [ "backup_restore", "windows_update", "performance" ]
     },
     {
@@ -685,6 +686,48 @@
         { "text": "View installed updates", "applet": "programs_features", "section": "View installed updates" }
       ],
       "see_also": [ "programs_features", "action_center" ]
+    },
+    {
+      "id": "getting_started", "icon_sources": [ "clsid:{CB1B7F8C-C50A-4176-B604-9E24DEE8D4D1}", "res:imageres.dll,-81" ],
+      "name": "Getting Started", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Get started with Windows", "icon": "help", "accent": "#2E6FC0",
+      "description": "Learn about Windows features and start personalizing your computer.",
+      "keywords": [ "welcome", "start", "tour", "new" ]
+    },
+    {
+      "id": "indexing_options", "icon_sources": [ "clsid:{87D66A43-7B11-4A28-9811-C86EE395ACF7}", "res:srchadmin.dll,-201" ],
+      "name": "Indexing Options", "categories": [ "system_security" ], "view": "Generic",
+      "heading": "Indexing Options", "icon": "gauge", "accent": "#5D6F86",
+      "description": "Change how Windows indexes files to search faster.",
+      "keywords": [ "index", "search", "locations", "rebuild" ]
+    },
+    {
+      "id": "phone_modem", "icon_sources": [ "clsid:{40419485-C444-4567-851A-2DD7BFA1684D}", "res:modemui.dll,0" ],
+      "name": "Phone and Modem", "categories": [ "hardware_sound" ], "view": "Generic",
+      "heading": "Phone and Modem", "icon": "chip", "accent": "#5D6F86",
+      "description": "Set up dialing rules, modems and telephony providers.",
+      "keywords": [ "dialing", "modem", "area code", "telephony" ]
+    },
+    {
+      "id": "remoteapp", "icon_sources": [ "clsid:{241D7C96-F8BF-4F85-B01F-E2B043341A4B}", "res:tsworkspace.dll,0" ],
+      "name": "RemoteApp and Desktop Connections", "categories": [ "network_internet" ], "view": "Generic",
+      "heading": "RemoteApp and Desktop Connections", "icon": "network", "accent": "#2C8FC9",
+      "description": "Access programs and desktops on your workplace network.",
+      "keywords": [ "remote", "workspace", "connection", "rdp" ]
+    },
+    {
+      "id": "sync_center", "icon_sources": [ "clsid:{9C73F5E5-7AE7-4E32-A8E8-8D23B85255BF}", "res:SyncCenter.dll,-1000" ],
+      "name": "Sync Center", "categories": [ "network_internet" ], "view": "Generic",
+      "heading": "Keep your information in sync", "icon": "restore", "accent": "#2F8B4A",
+      "description": "View sync partnerships, conflicts and offline files.",
+      "keywords": [ "sync", "offline files", "partnership", "conflicts" ]
+    },
+    {
+      "id": "cardspace", "icon_sources": [ "clsid:{78CB147A-98EA-4AA6-B0DF-C8681F69341C}", "res:icardres.dll,-4096" ],
+      "name": "Windows CardSpace", "categories": [ "user_accounts" ], "view": "Generic",
+      "heading": "Windows CardSpace", "icon": "key", "accent": "#3A8D5A",
+      "description": "Manage the information cards you use to sign in to websites.",
+      "keywords": [ "cards", "identity", "sign in" ]
     }
   ],
 

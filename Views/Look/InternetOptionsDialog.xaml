@@ -1,0 +1,193 @@
+<l:LookDialog x:Class="ClassicControlPanel.Views.Look.InternetOptionsDialog"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:l="clr-namespace:ClassicControlPanel.Views.Look"
+              Title="Internet Properties">
+    <!-- Generated from Tools/VmTest/out/ref/Internet_Options*.txt (Windows 7 SP1): every control at its measured position.
+         Bound to catalog settings: io.clearonexit, io.homepage. Everything else is look-only. -->
+    <Canvas Width="407" Height="503">
+        <TabControl Style="{StaticResource L.DlgTabs}" Canvas.Left="6" Canvas.Top="7" Width="395" Height="460" SelectedIndex="{Binding SelectedTab}">
+            <TabItem Header="General">
+                <Canvas Width="387" Height="434">
+                    <!-- icon 32x32 at 21,29 -->
+                    <TextBlock Text="To create home page tabs, type each address on its own line." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="31" Width="319" />
+                    <TextBox Canvas.Left="66" Canvas.Top="50" Width="299" Height="49" AutomationProperties.Name="Home page" Text="{Binding Settings[io.homepage].Value, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Content="Use current" Canvas.Left="98" Canvas.Top="109" Width="87" Height="23" IsEnabled="False" />
+                    <Button Content="Use default" Canvas.Left="191" Canvas.Top="109" Width="87" Height="23" />
+                    <Button Content="Use blank" Canvas.Left="282" Canvas.Top="109" Width="87" Height="23" />
+                    <!-- icon 32x32 at 21,158 -->
+                    <TextBlock Text="Delete temporary files, history, cookies, saved passwords, and web form information." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="159" Width="317" />
+                    <CheckBox Content="Delete browsing history on exit" Canvas.Left="66" Canvas.Top="195" IsChecked="{Binding Settings[io.clearonexit].IsChecked}" />
+                    <Button Content="Delete..." Canvas.Left="192" Canvas.Top="218" Width="87" Height="23" />
+                    <Button Content="Settings" Canvas.Left="282" Canvas.Top="218" Width="87" Height="23" />
+                    <!-- icon 32x32 at 21,263 -->
+                    <TextBlock Text="Change search defaults." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="265" Width="211" />
+                    <Button Content="Settings" Canvas.Left="281" Canvas.Top="262" Width="89" Height="23" />
+                    <!-- icon 32x32 at 21,322 -->
+                    <TextBlock Text="Change how webpages are displayed in tabs." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="323" Width="211" />
+                    <Button Content="Settings" Canvas.Left="281" Canvas.Top="319" Width="89" Height="23" />
+                    <Button Content="Colors" Canvas.Left="15" Canvas.Top="385" Width="86" Height="23" />
+                    <Button Content="Languages" Canvas.Left="107" Canvas.Top="385" Width="86" Height="23" />
+                    <Button Content="Fonts" Canvas.Left="198" Canvas.Top="385" Width="80" Height="23" />
+                    <Button Content="Accessibility" Canvas.Left="284" Canvas.Top="385" Width="87" Height="23" />
+                    <TextBlock Text="Home page" Canvas.Left="12" Canvas.Top="11" />
+                    <Border Canvas.Left="71" Canvas.Top="18" Width="300" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <TextBlock Text="Browsing history" Canvas.Left="14" Canvas.Top="138" />
+                    <Border Canvas.Left="98" Canvas.Top="146" Width="276" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <TextBlock Text="Search" Canvas.Left="14" Canvas.Top="244" />
+                    <Border Canvas.Left="53" Canvas.Top="250" Width="318" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <TextBlock Text="Tabs" Canvas.Left="14" Canvas.Top="302" />
+                    <Border Canvas.Left="42" Canvas.Top="310" Width="328" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <TextBlock Text="Appearance" Canvas.Left="14" Canvas.Top="364" />
+                    <Border Canvas.Left="78" Canvas.Top="371" Width="292" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Security">
+                <Canvas Width="387" Height="434">
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Security level for this zone" Canvas.Left="12" Canvas.Top="193" Width="365" Height="174" />
+                    <TextBlock Text="Select a zone to view or change security settings." Canvas.Left="12" Canvas.Top="26" />
+                    <Border Style="{StaticResource L.DlgList}" Canvas.Left="12" Canvas.Top="41" Width="357" Height="72" AutomationProperties.Name="Select a web content zone to specify its security settings" /><!-- ListView -->
+                    <!-- icon 32x32 at 14,127 -->
+                    <TextBlock Text="Internet" Canvas.Left="57" Canvas.Top="114" />
+                    <TextBlock Text="This zone is for Internet websites, except those listed in trusted and restricted zones." TextWrapping="Wrap" Canvas.Left="57" Canvas.Top="132" Width="204" />
+                    <Button Content="Sites" Canvas.Left="270" Canvas.Top="119" Width="99" Height="23" IsEnabled="False" />
+                    <Slider Canvas.Left="23" Canvas.Top="228" Width="45" Height="86" AutomationProperties.Name="Allowed levels for this zone: Medium to High" Maximum="10" Value="5" TickPlacement="BottomRight" />
+                    <TextBlock Text="Allowed levels for this zone: Medium to High" Canvas.Left="30" Canvas.Top="213" />
+                    <TextBlock Text="Medium-high" Canvas.Left="75" Canvas.Top="232" />
+                    <TextBlock Text="- Appropriate for most websites - Prompts before downloading potentially unsafe content - Unsigned ActiveX controls will not be downloaded" TextWrapping="Wrap" Canvas.Left="87" Canvas.Top="247" Width="286" />
+                    <CheckBox Content="Enable Protected Mode (requires restarting Internet Explorer)" Canvas.Left="36" Canvas.Top="319" IsChecked="True" />
+                    <Button Content="Custom level..." Canvas.Left="162" Canvas.Top="338" Width="99" Height="23" />
+                    <Button Content="Default level" Canvas.Left="266" Canvas.Top="338" Width="99" Height="23" IsEnabled="False" />
+                    <Button Content="Reset all zones to default level" Canvas.Left="176" Canvas.Top="371" Width="195" Height="24" IsEnabled="False" />
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Privacy">
+                <Canvas Width="387" Height="434">
+                    <!-- icon 32x32 at 21,29 -->
+                    <TextBlock Text="Select a setting for the Internet zone." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="33" Width="295" />
+                    <Slider Canvas.Left="18" Canvas.Top="70" Width="45" Height="124" AutomationProperties.Name="Select a setting for the Internet zone." Maximum="10" Value="5" TickPlacement="BottomRight" />
+                    <TextBlock Text="Medium" Canvas.Left="71" Canvas.Top="68" />
+                    <TextBlock Text="- Blocks third-party cookies that do not have a compact privacy policy - Blocks third-party cookies that save information that can be used to contact you without your explicit consent - Restricts first-party cookies that save information that can be used to contact you without your implicit consent" TextWrapping="Wrap" Canvas.Left="80" Canvas.Top="93" Width="305" />
+                    <Button Content="Sites" Canvas.Left="15" Canvas.Top="203" Width="83" Height="23" />
+                    <Button Content="Import" Canvas.Left="105" Canvas.Top="203" Width="83" Height="23" />
+                    <Button Content="Advanced" Canvas.Left="195" Canvas.Top="203" Width="84" Height="23" />
+                    <Button Content="Default" Canvas.Left="285" Canvas.Top="203" Width="84" Height="23" IsEnabled="False" />
+                    <!-- icon 32x32 at 21,260 -->
+                    <TextBlock Text="Prevent most pop-up windows from appearing." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="263" Width="216" />
+                    <CheckBox Content="Turn on Pop-up Blocker" Canvas.Left="66" Canvas.Top="297" IsChecked="True" />
+                    <Button Content="Settings" Canvas.Left="287" Canvas.Top="258" Width="84" Height="23" />
+                    <TextBlock Text="Settings" Canvas.Left="12" Canvas.Top="11" />
+                    <TextBlock Text="Pop-up Blocker" Canvas.Left="12" Canvas.Top="242" />
+                    <Border Canvas.Left="57" Canvas.Top="18" Width="313" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <Border Canvas.Left="89" Canvas.Top="249" Width="282" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <TextBlock Text="InPrivate" Canvas.Left="12" Canvas.Top="325" />
+                    <Border Canvas.Left="63" Canvas.Top="333" Width="312" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <!-- icon 32x32 at 21,346 -->
+                    <CheckBox Content="Do not collect data for use by InPrivate Filtering" Canvas.Left="66" Canvas.Top="349" IsChecked="False" />
+                    <CheckBox Canvas.Left="66" Canvas.Top="369" Width="313" IsChecked="True" AutomationProperties.Name="Disable toolbars and extensions when InPrivate Browsing starts"><TextBlock Text="Disable toolbars and extensions when InPrivate Browsing starts" TextWrapping="Wrap" /></CheckBox>
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Content">
+                <Canvas Width="387" Height="434">
+                    <TextBlock Text="Parental Controls" Canvas.Left="12" Canvas.Top="11" />
+                    <Border Canvas.Left="99" Canvas.Top="18" Width="271" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <!-- icon 32x32 at 21,29 -->
+                    <TextBlock Text="Control the Internet content that can be viewed." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="33" Width="188" />
+                    <Button Content="Parental Controls" Canvas.Left="258" Canvas.Top="28" Width="111" Height="23" />
+                    <TextBlock Text="Content Advisor" Canvas.Left="12" Canvas.Top="78" />
+                    <Border Canvas.Left="96" Canvas.Top="83" Width="274" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <!-- icon 32x32 at 21,94 -->
+                    <TextBlock Text="Ratings help you control the Internet content that can be viewed on this computer." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="96" Width="319" />
+                    <Button Content="Enable..." Canvas.Left="144" Canvas.Top="130" Width="111" Height="23" />
+                    <Button Content="Settings" Canvas.Left="258" Canvas.Top="130" Width="111" Height="23" IsEnabled="False" />
+                    <TextBlock Text="Certificates" Canvas.Left="12" Canvas.Top="163" />
+                    <Border Canvas.Left="74" Canvas.Top="169" Width="297" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <!-- icon 32x32 at 21,180 -->
+                    <TextBlock Text="Use certificates for encrypted connections and identification." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="182" Width="319" />
+                    <Button Content="Clear SSL state" Canvas.Left="30" Canvas.Top="218" Width="111" Height="23" />
+                    <Button Content="Certificates" Canvas.Left="144" Canvas.Top="218" Width="111" Height="23" />
+                    <Button Content="Publishers" Canvas.Left="258" Canvas.Top="218" Width="111" Height="23" />
+                    <TextBlock Text="AutoComplete" Canvas.Left="11" Canvas.Top="255" />
+                    <Border Canvas.Left="86" Canvas.Top="262" Width="285" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <!-- icon 32x32 at 21,273 -->
+                    <TextBlock Text="AutoComplete stores previous entries on webpages and suggests matches for you." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="275" Width="188" />
+                    <Button Content="Settings" Canvas.Left="258" Canvas.Top="271" Width="111" Height="23" />
+                    <TextBlock Text="Feeds and Web Slices" Canvas.Left="11" Canvas.Top="320" />
+                    <Border Canvas.Left="123" Canvas.Top="328" Width="247" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <!-- icon 32x32 at 21,340 -->
+                    <TextBlock Text="Feeds and Web Slices provide updated content from websites that can be read in Internet Explorer and other programs." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="341" Width="188" />
+                    <Button Content="Settings" Canvas.Left="258" Canvas.Top="338" Width="111" Height="23" />
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Connections">
+                <Canvas Width="387" Height="434">
+                    <!-- icon 32x32 at 14,16 -->
+                    <TextBlock Text="To set up an Internet connection, click Setup." TextWrapping="Wrap" Canvas.Left="57" Canvas.Top="21" Width="211" />
+                    <Button Content="Setup" Canvas.Left="272" Canvas.Top="16" Width="99" Height="23" />
+                    <Border Style="{StaticResource L.DlgList}" Canvas.Left="17" Canvas.Top="88" Width="246" Height="89" AutomationProperties.Name="Dial-up connections" /><!-- TreeView -->
+                    <Button Content="Add..." Canvas.Left="273" Canvas.Top="88" Width="99" Height="23" />
+                    <Button Content="Add VPN..." Canvas.Left="273" Canvas.Top="120" Width="99" Height="23" />
+                    <Button Content="Remove..." Canvas.Left="273" Canvas.Top="153" Width="99" Height="23" IsEnabled="False" />
+                    <Button Content="Settings" Canvas.Left="273" Canvas.Top="185" Width="99" Height="23" IsEnabled="False" />
+                    <RadioButton Content="Never dial a connection" Canvas.Left="21" Canvas.Top="224" GroupName="Connections/" IsChecked="True" IsEnabled="False" />
+                    <RadioButton Content="Dial whenever a network connection is not present" Canvas.Left="21" Canvas.Top="244" GroupName="Connections/" IsChecked="False" IsEnabled="False" />
+                    <RadioButton Content="Always dial my default connection" Canvas.Left="21" Canvas.Top="263" GroupName="Connections/" IsChecked="False" IsEnabled="False" />
+                    <TextBlock Text="Current default:" Canvas.Left="30" Canvas.Top="286" Foreground="#8A8A8A" />
+                    <TextBlock Text="None" Canvas.Left="111" Canvas.Top="286" Foreground="#8A8A8A" />
+                    <Button Content="Set default" Canvas.Left="272" Canvas.Top="280" Width="99" Height="23" IsEnabled="False" />
+                    <Button Content="LAN settings" l:LookSub.Section="LAN settings" l:LookSub.Title="Local Area Network (LAN) Settings" Canvas.Left="272" Canvas.Top="333" Width="99" Height="23" />
+                    <TextBlock Text="LAN Settings do not apply to dial-up connections. Choose Settings above for dial-up settings." TextWrapping="Wrap" Canvas.Left="21" Canvas.Top="338" Width="247" />
+                    <TextBlock Text="Choose Settings if you need to configure a proxy server for a connection." TextWrapping="Wrap" Canvas.Left="18" Canvas.Top="189" Width="251" />
+                    <TextBlock Text="Dial-up and Virtual Private Network settings" Canvas.Left="14" Canvas.Top="63" />
+                    <TextBlock Text="Local Area Network (LAN) settings" Canvas.Left="15" Canvas.Top="317" />
+                    <Border Canvas.Left="228" Canvas.Top="70" Width="141" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <Border Canvas.Left="185" Canvas.Top="323" Width="186" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Programs">
+                <Canvas Width="387" Height="434">
+                    <TextBlock Text="Default web browser" Canvas.Left="17" Canvas.Top="10" />
+                    <Border Canvas.Left="123" Canvas.Top="18" Width="247" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <!-- icon 32x32 at 21,29 -->
+                    <TextBlock Text="Internet Explorer is the default web browser." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="33" Width="195" />
+                    <Button Content="Make default" Canvas.Left="263" Canvas.Top="28" Width="108" Height="23" IsEnabled="False" />
+                    <CheckBox Canvas.Left="66" Canvas.Top="70" Width="316" IsChecked="True" AutomationProperties.Name="Tell me if Internet Explorer is not the default web browser."><TextBlock Text="Tell me if Internet Explorer is not the default web browser." TextWrapping="Wrap" /></CheckBox>
+                    <TextBlock Text="Internet Explorer (64-bit) cannot be the default browser." Canvas.Left="66" Canvas.Top="96" />
+                    <TextBlock Text="Manage add-ons" Canvas.Left="15" Canvas.Top="117" />
+                    <!-- icon 32x32 at 21,138 -->
+                    <Border Canvas.Left="104" Canvas.Top="125" Width="267" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <TextBlock Text="Enable or disable browser add-ons installed in your system." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="140" Width="195" />
+                    <Button Content="Manage add-ons" Canvas.Left="263" Canvas.Top="135" Width="108" Height="23" />
+                    <TextBlock Text="HTML editing" Canvas.Left="12" Canvas.Top="182" />
+                    <Border Canvas.Left="83" Canvas.Top="189" Width="288" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <!-- icon 32x32 at 21,200 -->
+                    <TextBlock Text="Choose the program that you want Internet Explorer to use for editing HTML files." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="202" Width="319" />
+                    <TextBlock Text="HTML editor:" TextWrapping="Wrap" Canvas.Left="63" Canvas.Top="237" Width="84" />
+                    <ComboBox Canvas.Left="158" Canvas.Top="236" Width="209" Height="21" AutomationProperties.Name="HTML editor" SelectedIndex="0"><ComboBoxItem Content="" /></ComboBox>
+                    <TextBlock Text="Internet programs" Canvas.Left="12" Canvas.Top="268" />
+                    <!-- icon 32x32 at 21,286 -->
+                    <Border Canvas.Left="108" Canvas.Top="275" Width="262" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <TextBlock Text="Choose the programs you want to use for other Internet services, such as e-mail." TextWrapping="Wrap" Canvas.Left="66" Canvas.Top="291" Width="195" />
+                    <Button Content="Set programs" Canvas.Left="263" Canvas.Top="286" Width="108" Height="23" />
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Advanced">
+                <Canvas Width="387" Height="434">
+                    <Border Style="{StaticResource L.DlgList}" Canvas.Left="24" Canvas.Top="31" Width="341" Height="242" AutomationProperties.Name="Settings" /><!-- TreeView -->
+                    <Button Content="Restore advanced settings" Canvas.Left="216" Canvas.Top="293" Width="153" Height="23" />
+                    <TextBlock Text="*Takes effect after you restart Internet Explorer" Canvas.Left="27" Canvas.Top="275" />
+                    <TextBlock Text="Settings" Canvas.Left="12" Canvas.Top="10" />
+                    <Border Canvas.Left="56" Canvas.Top="16" Width="315" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <TextBlock Text="Reset Internet Explorer settings" TextWrapping="Wrap" Canvas.Left="12" Canvas.Top="322" Width="365" />
+                    <Border Canvas.Left="173" Canvas.Top="327" Width="198" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <Button Content="Reset..." Canvas.Left="279" Canvas.Top="341" Width="90" Height="23" />
+                    <TextBlock Text="Resets Internet Explorer's settings to their default condition." TextWrapping="Wrap" Canvas.Left="24" Canvas.Top="341" Width="251" />
+                    <TextBlock Text="You should only use this if your browser is in an unusable state." Canvas.Left="24" Canvas.Top="375" />
+                </Canvas>
+            </TabItem>
+        </TabControl>
+        <Button Content="OK" Canvas.Left="164" Canvas.Top="473" Width="75" Height="23" IsDefault="True" Command="{Binding OkCommand}" />
+        <Button Content="Cancel" Canvas.Left="245" Canvas.Top="473" Width="75" Height="23" IsCancel="True" Command="{Binding CancelCommand}" />
+        <Button Content="_Apply" Canvas.Left="326" Canvas.Top="473" Width="75" Height="23" Command="{Binding ApplyCommand}" />
+    </Canvas>
+</l:LookDialog>

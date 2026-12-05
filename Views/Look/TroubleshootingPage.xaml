@@ -1,0 +1,120 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.TroubleshootingPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Troubleshooting (reference: Tools/VmTest/out/ref/Troubleshooting.png): online-content prompt, then categories as on a
+         Control Panel category page (32px icon, green title, links between #CFCFCF bars). Links that match a catalog section
+         (network, system and security) open it; the others are look-only. -->
+    <UserControl.Resources>
+        <Style x:Key="Cat" TargetType="DockPanel">
+            <Setter Property="Margin" Value="5,0,0,13" />
+        </Style>
+        <Style x:Key="CatIcon" TargetType="Image">
+            <Setter Property="l:LookIcon.Size" Value="32" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,2,7,0" />
+        </Style>
+        <Style x:Key="Links" TargetType="WrapPanel">
+            <Setter Property="Margin" Value="1,1,0,0" />
+            <Setter Property="Width" Value="420" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style x:Key="ShieldTask" TargetType="Button" BasedOn="{StaticResource L.ShieldLink}" />
+    </UserControl.Resources>
+    <l:Win7Page Fluid="True">
+        <l:Win7Page.Pane>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="View all" Command="{Binding OpenCommand}" CommandParameter="troubleshooting/System and Security" />
+                <Button Style="{StaticResource L.PaneLink}" Content="View history" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Change settings" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Get help from a friend" />
+            </StackPanel>
+        </l:Win7Page.Pane>
+        <l:Win7Page.SeeAlso>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Action Center" Command="{Binding OpenCommand}" CommandParameter="action_center" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Help and Support" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Recovery" Command="{Binding OpenCommand}" CommandParameter="recovery" />
+            </StackPanel>
+        </l:Win7Page.SeeAlso>
+
+        <StackPanel>
+            <TextBlock Style="{StaticResource L.Title}" Text="Troubleshoot computer problems" />
+            <TextBlock Style="{StaticResource L.Text}" Margin="0,7,0,0"
+                       Text="Click on a task to automatically troubleshoot and fix common computer problems. To view more troubleshooters, click on a category or use the Search box." />
+            <Border BorderBrush="#B4B4B4" BorderThickness="1" Margin="0,25,0,0" SnapsToDevicePixels="True">
+                <DockPanel>
+                    <Rectangle Width="20" Fill="#F2B100" DockPanel.Dock="Left" />
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,8,8">
+                        <Button Style="{StaticResource L.DialogButton}" Width="76" Content="Yes" AutomationProperties.Name="Accept online content" />
+                        <Button Style="{StaticResource L.DialogButton}" Width="76" Content="No" AutomationProperties.Name="Decline online content" />
+                    </StackPanel>
+                    <StackPanel Margin="12,8,10,0">
+                        <DockPanel>
+                            <Image l:LookIcon.Source="res:imageres.dll,-84" l:LookIcon.Size="16" Margin="0,0,8,0" VerticalAlignment="Top" />
+                            <TextBlock Text="Do you want the most up to date content available for troubleshooting?" FontSize="15" TextWrapping="Wrap" />
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource L.Text}" Margin="0,4,0,0"
+                                   Text="By choosing yes, you will have access to the latest online troubleshooters and receive notifications for solutions to known problems." />
+                        <Button Style="{StaticResource LinkButton}" Content="Read the privacy statement online" HorizontalAlignment="Left" Margin="0,17,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <StackPanel Margin="0,20,0,0">
+                <DockPanel Style="{StaticResource Cat}">
+                    <Image Style="{StaticResource CatIcon}" l:LookIcon.Source="res:DiagCpl.dll,-500" />
+                    <StackPanel>
+                        <Button Style="{StaticResource L.GreenTitle}" Content="Programs" />
+                        <WrapPanel Style="{StaticResource Links}">
+                            <Button Style="{StaticResource LinkButton}" Content="Run programs made for previous versions of Windows" />
+                        </WrapPanel>
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Cat}">
+                    <Image Style="{StaticResource CatIcon}" l:LookIcon.Source="res:DiagCpl.dll,-501" />
+                    <StackPanel>
+                        <Button Style="{StaticResource L.GreenTitle}" Content="Hardware and Sound" />
+                        <WrapPanel Style="{StaticResource Links}">
+                            <StackPanel Orientation="Horizontal"><Button Style="{StaticResource ShieldTask}" Content="Configure a device" /><Rectangle Style="{StaticResource L.Bar}" /></StackPanel>
+                            <StackPanel Orientation="Horizontal"><Button Style="{StaticResource LinkButton}" Content="Use a printer" /><Rectangle Style="{StaticResource L.Bar}" /></StackPanel>
+                            <StackPanel Orientation="Horizontal"><Button Style="{StaticResource ShieldTask}" Content="Troubleshoot audio recording" /><Rectangle Style="{StaticResource L.Bar}" /></StackPanel>
+                            <Button Style="{StaticResource ShieldTask}" Content="Troubleshoot audio playback" />
+                        </WrapPanel>
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Cat}">
+                    <Image Style="{StaticResource CatIcon}" l:LookIcon.Source="res:DiagCpl.dll,-503" />
+                    <StackPanel>
+                        <Button Style="{StaticResource L.GreenTitle}" Content="Network and Internet" Command="{Binding OpenCommand}" CommandParameter="troubleshooting/Network and Internet" />
+                        <WrapPanel Style="{StaticResource Links}">
+                            <StackPanel Orientation="Horizontal"><Button Style="{StaticResource LinkButton}" Content="Connect to the Internet" Command="{Binding OpenCommand}" CommandParameter="troubleshooting/Network and Internet" /><Rectangle Style="{StaticResource L.Bar}" /></StackPanel>
+                            <Button Style="{StaticResource LinkButton}" Content="Access shared files and folders on other computers" />
+                        </WrapPanel>
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Cat}">
+                    <Image Style="{StaticResource CatIcon}" l:LookIcon.Source="res:DiagCpl.dll,-508" />
+                    <StackPanel>
+                        <Button Style="{StaticResource L.GreenTitle}" Content="Appearance and Personalization" />
+                        <WrapPanel Style="{StaticResource Links}">
+                            <Button Style="{StaticResource ShieldTask}" Content="Display Aero desktop effects" />
+                        </WrapPanel>
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Cat}">
+                    <Image Style="{StaticResource CatIcon}" l:LookIcon.Source="res:DiagCpl.dll,-509" />
+                    <StackPanel>
+                        <Button Style="{StaticResource L.GreenTitle}" Content="System and Security" Command="{Binding OpenCommand}" CommandParameter="troubleshooting/System and Security" />
+                        <WrapPanel Style="{StaticResource Links}">
+                            <StackPanel Orientation="Horizontal"><Button Style="{StaticResource LinkButton}" Content="Fix problems with Windows Update" /><Rectangle Style="{StaticResource L.Bar}" /></StackPanel>
+                            <StackPanel Orientation="Horizontal"><Button Style="{StaticResource LinkButton}" Content="Run maintenance tasks" Command="{Binding OpenCommand}" CommandParameter="troubleshooting/System and Security" /><Rectangle Style="{StaticResource L.Bar}" /></StackPanel>
+                            <StackPanel Orientation="Horizontal"><Button Style="{StaticResource ShieldTask}" Content="Improve power usage" /><Rectangle Style="{StaticResource L.Bar}" /></StackPanel>
+                            <Button Style="{StaticResource LinkButton}" Content="Check for performance issues" Command="{Binding OpenCommand}" CommandParameter="performance" />
+                        </WrapPanel>
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>

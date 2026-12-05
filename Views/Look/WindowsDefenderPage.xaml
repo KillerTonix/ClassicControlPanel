@@ -1,0 +1,155 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.WindowsDefenderPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Windows Defender (reference: Tools/VmTest/out/ref/Windows_Defender.png): blue window with the Back/Forward,
+         Home, Scan, History, Tools, Help bar, the subtitle, and a white panel with the green "Last scan" box and the
+         Status table. The status rows are the catalog's wd.status (MSFT_MpComputerStatus); everything else is look-only. -->
+    <UserControl.Resources>
+        <Style x:Key="Nav" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Height" Value="35" />
+            <Setter Property="Padding" Value="4,0,6,0" />
+            <Setter Property="Margin" Value="0,0,3,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="2" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#80FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Orb" TargetType="Ellipse">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Stroke" Value="#9FB6D2" />
+            <Setter Property="Fill">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#A9C2E2" Offset="0" />
+                        <GradientStop Color="#5F86BA" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <l:Win7Page ShowPane="False" Scrolls="False">
+        <Grid>
+            <Grid.Background>
+                <!-- Measured: #456E95 at the left, #3A70B0 at 40%, #618EC6 at the right. -->
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#456E95" Offset="0" />
+                    <GradientStop Color="#3A70B0" Offset="0.4" />
+                    <GradientStop Color="#618EC6" Offset="1" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Margin="14,5,0,0" Height="35">
+                <Grid Width="52" Margin="0,0,10,0" VerticalAlignment="Center" AutomationProperties.Name="Back and Forward">
+                    <Ellipse Style="{StaticResource Orb}" HorizontalAlignment="Left" />
+                    <Ellipse Style="{StaticResource Orb}" HorizontalAlignment="Right" />
+                    <Path Data="M 0,4 L 5,0 L 5,2.5 L 10,2.5 L 10,5.5 L 5,5.5 L 5,8 Z" Fill="#DCE6F2" Margin="7,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                    <Path Data="M 10,4 L 5,0 L 5,2.5 L 0,2.5 L 0,5.5 L 5,5.5 L 5,8 Z" Fill="#DCE6F2" Margin="0,8,7,0" HorizontalAlignment="Right" VerticalAlignment="Top" />
+                </Grid>
+                <Button Style="{StaticResource Nav}" AutomationProperties.Name="Home">
+                    <StackPanel Orientation="Horizontal">
+                        <Image l:LookIcon.Source="res:pnidui.dll,-2400|res:imageres.dll,-1013" l:LookIcon.Size="24" Margin="0,0,5,0" />
+                        <TextBlock Text="Home" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource Nav}" AutomationProperties.Name="Scan">
+                    <StackPanel Orientation="Horizontal">
+                        <Image l:LookIcon.Source="res:accessibilitycpl.dll,-327" l:LookIcon.Size="24" Margin="0,0,5,0" />
+                        <TextBlock Text="Scan" VerticalAlignment="Center" />
+                        <Rectangle Width="1" Height="14" Fill="#B0C4DE" Margin="6,0,4,0" />
+                        <Path Data="M 0,0 L 7,0 L 3.5,4 Z" Fill="White" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource Nav}" AutomationProperties.Name="History">
+                    <StackPanel Orientation="Horizontal">
+                        <Image l:LookIcon.Applet="date_time" l:LookIcon.Size="24" Margin="0,0,5,0" />
+                        <TextBlock Text="History" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource Nav}" AutomationProperties.Name="Tools">
+                    <StackPanel Orientation="Horizontal">
+                        <Image l:LookIcon.Source="res:imageres.dll,-114" l:LookIcon.Size="24" Margin="0,0,5,0" />
+                        <TextBlock Text="Tools" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource Nav}" AutomationProperties.Name="Help">
+                    <StackPanel Orientation="Horizontal">
+                        <Image l:LookIcon.Source="res:imageres.dll,-99" l:LookIcon.Size="24" />
+                        <Rectangle Width="1" Height="14" Fill="#B0C4DE" Margin="6,0,4,0" />
+                        <Path Data="M 0,0 L 7,0 L 3.5,4 Z" Fill="White" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <TextBlock Grid.Row="1" Text="Protection against spyware and potentially unwanted software" Foreground="White" Margin="15,22,0,4" />
+
+            <Border Grid.Row="2" Background="White" CornerRadius="4" Margin="18,0,10,10">
+                <DockPanel Margin="13,0,22,12" DataContext="{Binding Settings[wd.status]}">
+                    <!-- Status: the provider's rows (or its message when Defender's WMI status is not available). -->
+                    <StackPanel DockPanel.Dock="Bottom">
+                        <TextBlock Text="Status" FontWeight="Bold" Margin="0,0,0,2" />
+                        <Border BorderBrush="#858F9D" BorderThickness="1" CornerRadius="3" Padding="24,6,8,6" MinHeight="60">
+                            <Grid>
+                                <ItemsControl ItemsSource="{Binding Table.Rows}" Focusable="False" AutomationProperties.Name="Status">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,0,0,2">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="160" />
+                                                    <ColumnDefinition />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding Cells[0], StringFormat={}{0}:}" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Cells[1]}" TextWrapping="Wrap" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="{Binding TableMessage}" TextWrapping="Wrap" Foreground="{StaticResource Win7.GrayTextBrush}"
+                                           Visibility="{Binding HasTableMessage, Converter={StaticResource BoolToVis}}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- The green "Last scan" box with its shield. -->
+                    <Grid DockPanel.Dock="Top" Margin="7,22,0,0" VerticalAlignment="Top">
+                        <Border Margin="0,0,0,0" BorderBrush="#167614" BorderThickness="1" CornerRadius="3">
+                            <StackPanel>
+                                <Border Height="22" CornerRadius="2,2,0,0">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#188F15" Offset="0" />
+                                            <GradientStop Color="#2D962A" Offset="0.5" />
+                                            <GradientStop Color="#41B13D" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="Last scan:" Foreground="White" FontWeight="Bold" Margin="23,0,0,0" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="{Binding Table.Rows[6].Cells[1], FallbackValue='Not available', TargetNullValue='Not available'}" Margin="23,6,0,7" />
+                            </StackPanel>
+                        </Border>
+                        <Image l:LookIcon.Source="res:imageres.dll,-106" l:LookIcon.Size="32" Margin="-6,-6,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </l:Win7Page>
+</UserControl>

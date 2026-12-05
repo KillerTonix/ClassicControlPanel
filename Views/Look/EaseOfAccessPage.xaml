@@ -1,0 +1,150 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.EaseOfAccessPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Ease of Access Center (reference: Tools/VmTest/out/ref/Ease_of_Access_Center.png).
+         The Start buttons run the catalog's ea.tool.* actions; three settings links open the catalog sections. -->
+    <UserControl.Resources>
+        <!-- Big tool button: 32px icon and 15px text, flat until hovered. -->
+        <Style x:Key="Tool" TargetType="Button" BasedOn="{StaticResource LinkButton}">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="Height" Value="31" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" Padding="2,0,6,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Image l:LookIcon.Source="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" l:LookIcon.Size="24"
+                                       Margin="0,0,12,0" />
+                                <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F2F9FD" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#A8D8EB" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Explore" TargetType="DockPanel">
+            <Setter Property="Height" Value="49" />
+            <Setter Property="Margin" Value="8,0,0,0" />
+        </Style>
+        <Style x:Key="ExploreIcon" TargetType="Image">
+            <Setter Property="l:LookIcon.Size" Value="32" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+        </Style>
+    </UserControl.Resources>
+    <l:Win7Page>
+        <l:Win7Page.Pane>
+            <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="Change administrative settings" /></DockPanel>
+        </l:Win7Page.Pane>
+
+        <StackPanel Width="580" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource L.Title}" Text="Make your computer easier to use" />
+            <Border BorderBrush="#CCCCCC" BorderThickness="1" Margin="0,8,0,0" SnapsToDevicePixels="True">
+                <StackPanel>
+                    <Border Background="#F0F0F0" BorderBrush="#CCCCCC" BorderThickness="0,0,0,1" Padding="20,6,10,8">
+                        <StackPanel>
+                            <TextBlock Text="Quick access to common tools" FontSize="15" />
+                            <TextBlock Text="You can use the tools in this section to help you get started." Margin="0,5,0,0" />
+                            <TextBlock Text="Windows can read and scan this list automatically.  Press the SPACEBAR to select the highlighted tool." Margin="0,7,0,0" />
+                            <Grid Margin="0,5,0,0">
+                                <CheckBox Content="Always read this section aloud" IsChecked="True" HorizontalAlignment="Left" />
+                                <CheckBox Content="Always scan this section" IsChecked="True" HorizontalAlignment="Left" Margin="242,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <Grid Margin="20,20,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="284" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Button Style="{StaticResource Tool}" Content="Start Magnifier" Tag="res:accessibilitycpl.dll,-327"
+                                Command="{Binding Settings[ea.tool.magnifier].ActionCommand}" />
+                        <Button Style="{StaticResource Tool}" Grid.Column="1" Content="Start Narrator" Tag="res:accessibilitycpl.dll,-328"
+                                Command="{Binding Settings[ea.tool.narrator].ActionCommand}" />
+                        <Button Style="{StaticResource Tool}" Grid.Row="1" Content="Start On-Screen Keyboard" Tag="res:accessibilitycpl.dll,-329"
+                                Command="{Binding Settings[ea.tool.osk].ActionCommand}" />
+                        <Button Style="{StaticResource Tool}" Grid.Row="1" Grid.Column="1" Content="Set up High Contrast" Tag="res:accessibilitycpl.dll,-338"
+                                Command="{Binding OpenCommand}" CommandParameter="ease_of_access/Make the computer easier to see" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Border Background="#FFFFE1" Margin="0,8,0,0" Padding="8,5,8,5">
+                <StackPanel Orientation="Horizontal">
+                    <Image l:LookIcon.Source="res:accessibilitycpl.dll,-340" l:LookIcon.Size="16" Margin="0,0,9,0" />
+                    <TextBlock Text="Not sure where to start? " />
+                    <Button Style="{StaticResource LinkButton}" Content="Get recommendations to make your computer easier to use" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Explore all settings" FontSize="15" Foreground="{StaticResource Win7.HeaderBrush}" Margin="0,17,0,0" />
+            <TextBlock Text="When you select these settings, they will automatically start each time you log on." />
+            <StackPanel Margin="0,12,0,0">
+                <DockPanel Style="{StaticResource Explore}">
+                    <Image Style="{StaticResource ExploreIcon}" l:LookIcon.Source="res:accessibilitycpl.dll,-320" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Use the computer without a display" HorizontalAlignment="Left" />
+                        <TextBlock Text="Optimize for blindness" Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Explore}">
+                    <Image Style="{StaticResource ExploreIcon}" l:LookIcon.Source="res:accessibilitycpl.dll,-321" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Make the computer easier to see" HorizontalAlignment="Left"
+                                Command="{Binding OpenCommand}" CommandParameter="ease_of_access/Make the computer easier to see" />
+                        <TextBlock Text="Optimize visual display" Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Explore}">
+                    <Image Style="{StaticResource ExploreIcon}" l:LookIcon.Source="res:accessibilitycpl.dll,-322" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Use the computer without a mouse or keyboard" HorizontalAlignment="Left" />
+                        <TextBlock Text="Set up alternative input devices" Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Explore}">
+                    <Image Style="{StaticResource ExploreIcon}" l:LookIcon.Source="res:accessibilitycpl.dll,-323" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Make the mouse easier to use" HorizontalAlignment="Left"
+                                Command="{Binding OpenCommand}" CommandParameter="ease_of_access/Make the mouse easier to use" />
+                        <TextBlock Text="Adjust settings for the mouse or other pointing devices" Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Explore}">
+                    <Image Style="{StaticResource ExploreIcon}" l:LookIcon.Source="res:accessibilitycpl.dll,-324" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Make the keyboard easier to use" HorizontalAlignment="Left"
+                                Command="{Binding OpenCommand}" CommandParameter="ease_of_access/Make the keyboard easier to use" />
+                        <TextBlock Text="Adjust settings for the keyboard" Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Explore}">
+                    <Image Style="{StaticResource ExploreIcon}" l:LookIcon.Source="res:accessibilitycpl.dll,-325" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Use text or visual alternatives for sounds" HorizontalAlignment="Left" />
+                        <TextBlock Text="Set up alternatives for sounds" Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Explore}">
+                    <Image Style="{StaticResource ExploreIcon}" l:LookIcon.Source="res:accessibilitycpl.dll,-326" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Make it easier to focus on tasks" HorizontalAlignment="Left" />
+                        <TextBlock Text="Adjust settings for reading and typing" Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>

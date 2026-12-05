@@ -46,14 +46,14 @@ namespace ClassicControlPanel.Services
         public static List<ThemeFile> LoadThemes()
         {
             var result = new List<ThemeFile>();
-            string current = CurrentThemePath();
 
-            // My Themes: saved themes; the unsaved "Custom.theme" only while it is the current one.
+            // My Themes: saved themes, and the last unsaved changes ("Custom.theme") as "Unsaved Theme", first.
             if (Directory.Exists(UserThemesFolder))
-                foreach (var file in Directory.GetFiles(UserThemesFolder, "*.theme"))
+                foreach (var file in Directory.GetFiles(UserThemesFolder, "*.theme")
+                             .OrderBy(f => string.Equals(System.IO.Path.GetFileName(f), "Custom.theme", StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+                             .ThenBy(f => f, StringComparer.OrdinalIgnoreCase))
                 {
                     bool custom = string.Equals(System.IO.Path.GetFileName(file), "Custom.theme", StringComparison.OrdinalIgnoreCase);
-                    if (custom && !SamePath(file, current)) continue;
                     var t = Read(file, ThemeGroup.My);
                     if (t == null) continue;
                     if (custom) t.DisplayName = "Unsaved Theme";

@@ -207,6 +207,15 @@ namespace UiFit
 
             UiServices.ShowMessage = (t, c, b, i) => { AddRaw("WARN", "MESSAGE-BOX", "", c + ": " + t); return MessageBoxResult.No; };
             UiServices.ShowDialog = _ => null;
+            // Any modal dialog would wait for a person to close it: report it with its call stack and close it.
+            EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler((s, e) =>
+            {
+                var win = s as Window;
+                if (win == null || win is MainWindow || win.Left < -5000) return;
+                AddRaw("ERROR", "MODAL", win.Title, "a window opened on screen (the harness only shows windows off-screen); closed it");
+                Console.WriteLine("UNEXPECTED WINDOW '" + win.Title + "'" + Environment.NewLine + Environment.StackTrace);
+                win.Dispatcher.BeginInvoke(new Action(() => { try { win.Close(); } catch (InvalidOperationException) { } }));
+            }));
             UiServices.ConfirmDisplaySettings = () => false;
 
             CatalogDocument catalog;
@@ -230,6 +239,12 @@ namespace UiFit
             HwndSource.FromHwnd(helper.Handle).AddHook(_maxTrackHook);
             w.Show();
             Pump(1200);
+            // App startup wires the real services (modal dialogs, message boxes); the harness keeps its stubs, and the
+            // look screens resolve as in the app.
+            UiServices.ShowDialog = _ => null;
+            UiServices.ShowMessage = (t, c, b, i) => { AddRaw("WARN", "MESSAGE-BOX", "", c + ": " + t); return MessageBoxResult.No; };
+            UiServices.ConfirmDisplaySettings = () => false;
+            UiServices.LookKind = ClassicControlPanel.Views.Look.LookViews.KindOf;
 
             // Prove binding tracing works (otherwise "0 binding errors" would mean nothing).
             _bindings.Context = "canary";
@@ -350,7 +365,8 @@ namespace UiFit
             if (ordered.Count > 0) extremes.Add(ordered.First());
             if (ordered.Count > 1) extremes.Add(ordered.Last());
             var allSizes = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "display", "system", "programs_features", "folder_options" };
-            foreach (var a in catalog.Applets.Where(x => !x.IsModalDialog))
+            // Applets shown as a Windows 7 property sheet are tested as dialogs (RunDialogs), not as pages.
+            foreach (var a in catalog.Applets.Where(x => !x.IsModalDialog && ClassicControlPanel.Views.Look.LookViews.KindOf(x.Id) != "dialog"))
             {
                 string id = a.Id;
                 views.Add(new ViewSpec
@@ -396,6 +412,20 @@ namespace UiFit
                 dlg.DataContext = d;
                 TestDialog(baseName, dlg, 2000);
                 d.Detach();
+            }
+
+            // Windows 7 look-alike property sheets (Views/Look/<Name>Dialog.xaml) of applets that are pages elsewhere.
+            foreach (var a in catalog.Applets.Where(x => !x.IsModalDialog && ClassicControlPanel.Views.Look.LookViews.KindOf(x.Id) == "dialog"))
+            {
+                string baseName = "dialog:" + a.Id;
+                if (!_o.Wants(baseName)) continue;
+                SetContext(baseName, "open");
+                var look = new LookViewModel(vm, a, true);
+                look.Reload();
+                Window dlg = ClassicControlPanel.Views.Look.LookViews.CreateDialog(a.Id);
+                dlg.DataContext = look;
+                TestDialog(baseName, dlg, 2000);
+                look.Detach();
             }
 
             if (_o.Wants("dialog:keep-display"))

@@ -1,0 +1,164 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.ActionCenterPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Action Center (Windows 7 SP1 reference: Tools/VmTest/out/ref/Action_Center.png). Messages are look-only. -->
+    <UserControl.Resources>
+        <!-- 600px message box: #CCCCCC frame, 20px status bar, bold title, text, link; a button at the right. -->
+        <Style x:Key="Msg" TargetType="Border">
+            <Setter Property="BorderBrush" Value="#CCCCCC" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Margin" Value="0,0,0,7" />
+        </Style>
+        <Style x:Key="MsgBar" TargetType="Rectangle">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Foreground" Value="#0066DD" />
+            <Setter Property="Margin" Value="12,0,0,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <!-- Round chevron of a collapsible group. -->
+        <Style x:Key="Chevron" TargetType="Button">
+            <Setter Property="Width" Value="19" />
+            <Setter Property="Height" Value="19" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Ellipse Stroke="#979797" StrokeThickness="1">
+                                <Ellipse.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#FFFFFF" Offset="0" />
+                                        <GradientStop Color="#E4E4E4" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <Path Data="M5,8 L9.5,12 L14,8" Stroke="#333333" StrokeThickness="1.5" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="MsgTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </UserControl.Resources>
+
+    <l:Win7Page>
+        <l:Win7Page.Pane>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Change Action Center settings" />
+                <DockPanel>
+                    <Image Style="{StaticResource L.PaneShield}" />
+                    <Button Style="{StaticResource L.PaneLink}" Content="Change User Account Control settings" MaxWidth="160"
+                            Command="{Binding OpenCommand}" CommandParameter="action_center/User Account Control" />
+                </DockPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="View archived messages" />
+                <Button Style="{StaticResource L.PaneLink}" Content="View performance information"
+                        Command="{Binding OpenCommand}" CommandParameter="performance" />
+            </StackPanel>
+        </l:Win7Page.Pane>
+        <l:Win7Page.SeeAlso>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Backup and Restore" Command="{Binding OpenCommand}" CommandParameter="backup_restore" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Windows Update" Command="{Binding OpenCommand}" CommandParameter="windows_update" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Windows Program Compatibility Troubleshooter" MaxWidth="165"
+                        Command="{Binding OpenCommand}" CommandParameter="troubleshooting" />
+            </StackPanel>
+        </l:Win7Page.SeeAlso>
+
+        <StackPanel Width="600" HorizontalAlignment="Left" Margin="3,0,0,0">
+            <TextBlock Style="{StaticResource L.Title}" Margin="0,18,0,0" Text="Review recent messages and resolve problems" />
+            <TextBlock Style="{StaticResource L.Text}" Margin="0,4,0,0" Text="Action Center has detected one or more issues for you to review." />
+
+            <!-- Security -->
+            <Border BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Margin="0,21,0,0" Height="36">
+                <Grid>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="Security" />
+                    <Button Style="{StaticResource Chevron}" AutomationProperties.Name="Toggle Security Group" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Msg}">
+                <Grid MinHeight="80">
+                    <Rectangle Style="{StaticResource MsgBar}" Fill="#B30100" />
+                    <StackPanel Margin="32,12,0,6" HorizontalAlignment="Left">
+                        <TextBlock><Run Text="Virus protection" FontWeight="Bold" /><Run Text="  (Important)" FontWeight="Bold" /></TextBlock>
+                        <TextBlock Margin="0,5,0,0" Text="Windows did not find antivirus software on this computer." />
+                        <Button Style="{StaticResource L.Link}" Margin="0,4,0,0" Content="Turn off messages about virus protection" />
+                    </StackPanel>
+                    <Button Style="{StaticResource L.Button}" Content="Find a program online" HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Margin="0,21,15,0" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Msg}">
+                <Grid MinHeight="80">
+                    <Rectangle Style="{StaticResource MsgBar}" Fill="#B30100" />
+                    <StackPanel Margin="32,12,0,6" HorizontalAlignment="Left">
+                        <TextBlock><Run Text="Windows Update" FontWeight="Bold" /><Run Text="  (Important)" FontWeight="Bold" /></TextBlock>
+                        <TextBlock Margin="0,5,0,0" Text="Windows Update is not set up for this computer." />
+                        <Button Style="{StaticResource L.Link}" Margin="0,4,0,0" Content="Turn off messages about Windows Update" />
+                    </StackPanel>
+                    <Button Style="{StaticResource L.Button}" Content="Change settings..." HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Margin="0,21,15,0" Command="{Binding OpenCommand}" CommandParameter="windows_update" />
+                </Grid>
+            </Border>
+
+            <!-- Maintenance -->
+            <Grid Height="36" Margin="0,0,0,0">
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Maintenance" />
+                <Button Style="{StaticResource Chevron}" AutomationProperties.Name="Toggle Maintenance Group" />
+            </Grid>
+            <Border Style="{StaticResource Msg}">
+                <Grid MinHeight="80">
+                    <Rectangle Style="{StaticResource MsgBar}" Fill="#F2B100" />
+                    <StackPanel Margin="32,12,0,6" HorizontalAlignment="Left">
+                        <TextBlock Style="{StaticResource MsgTitle}" Text="Set up backup" />
+                        <TextBlock Margin="0,5,0,0" Text="Your files are not being backed up." />
+                        <Button Style="{StaticResource L.Link}" Margin="0,4,0,0" Content="Turn off messages about Windows Backup" />
+                    </StackPanel>
+                    <Button Style="{StaticResource L.Button}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,21,15,0"
+                            AutomationProperties.Name="Set up backup" Command="{Binding OpenCommand}" CommandParameter="backup_restore">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Style="{StaticResource L.Shield}" />
+                            <TextBlock Text="Set up backup" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <TextBlock Style="{StaticResource L.Text}" Margin="0,20,0,0" Text="If you don't see your problem listed, try one of these:" />
+            <Grid Margin="12,19,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <DockPanel>
+                    <Image l:LookIcon.Applet="troubleshooting" VerticalAlignment="Top" Margin="0,0,12,0" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Troubleshooting" Margin="0,7,0,0"
+                                Command="{Binding OpenCommand}" CommandParameter="troubleshooting" />
+                        <TextBlock Text="Find and fix problems" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Grid.Column="1">
+                    <Image l:LookIcon.Applet="recovery" VerticalAlignment="Top" Margin="0,0,12,0" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Recovery" Margin="0,7,0,0"
+                                Command="{Binding OpenCommand}" CommandParameter="recovery" />
+                        <TextBlock Text="Restore your computer to an earlier time" Margin="0,2,0,0" TextWrapping="Wrap" MaxWidth="190"
+                                   HorizontalAlignment="Left" />
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>

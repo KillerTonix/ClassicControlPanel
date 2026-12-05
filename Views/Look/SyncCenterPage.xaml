@@ -1,0 +1,29 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.SyncCenterPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Sync Center (reference: Tools/VmTest/out/ref/Sync_Center.png): an Explorer folder view with an 88px title band. Look-only. -->
+    <l:Win7Page Scrolls="False">
+        <l:Win7Page.Pane>
+            <StackPanel>
+                <ContentControl Style="{StaticResource L.PaneCurrent}" Content="View sync partnerships" />
+                <Button Style="{StaticResource L.PaneLink}" Content="View sync conflicts" />
+                <Button Style="{StaticResource L.PaneLink}" Content="View sync results" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Set up new sync partnerships" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Manage offline files" />
+            </StackPanel>
+        </l:Win7Page.Pane>
+
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Height="88" Background="White">
+                <TextBlock Style="{StaticResource L.Title}" Margin="33,19,0,0" Text="Keep your information in sync" />
+                <TextBlock Text="View recent sync activity, sync now, or change your sync settings." Margin="33,15,0,0" />
+            </StackPanel>
+            <Border DockPanel.Dock="Top" Style="{StaticResource L.ExplorerBar}" />
+            <Grid Background="#FCFCFC">
+                <TextBlock Text="You have no sync partnerships set up on this computer. Click Set up new sync partnerships to get started."
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,4,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+            </Grid>
+        </DockPanel>
+    </l:Win7Page>
+</UserControl>

@@ -1,0 +1,146 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.NetworkSharingPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Network and Sharing Center (reference: Tools/VmTest/out/ref/Network_and_Sharing_Center.png). Look-only;
+         "Change adapter settings" and "Troubleshoot problems" open the catalog's working sections. -->
+    <UserControl.Resources>
+        <Style x:Key="MapLine" TargetType="Border">
+            <Setter Property="Width" Value="87" />
+            <Setter Property="Height" Value="3" />
+            <Setter Property="BorderBrush" Value="#99B4D1" />
+            <Setter Property="BorderThickness" Value="0,1" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style x:Key="Task" TargetType="DockPanel">
+            <Setter Property="Height" Value="55" />
+            <Setter Property="Margin" Value="20,0,0,0" />
+        </Style>
+        <Style x:Key="TaskIcon" TargetType="Image">
+            <Setter Property="l:LookIcon.Size" Value="24" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,0,10,0" />
+        </Style>
+    </UserControl.Resources>
+    <l:Win7Page>
+        <l:Win7Page.Pane>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Change adapter settings" Command="{Binding OpenCommand}" CommandParameter="network_sharing/Change adapter settings" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Change advanced sharing settings" MaxWidth="150" />
+            </StackPanel>
+        </l:Win7Page.Pane>
+        <l:Win7Page.SeeAlso>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="HomeGroup" Command="{Binding OpenCommand}" CommandParameter="homegroup" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Internet Options" Command="{Binding OpenCommand}" CommandParameter="internet_options" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Windows Firewall" Command="{Binding OpenCommand}" CommandParameter="windows_firewall" />
+            </StackPanel>
+        </l:Win7Page.SeeAlso>
+
+        <StackPanel Width="580" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource L.Title}" Text="View your basic network information and set up connections" />
+            <!-- Map: this computer, the network and the Internet, 174px apart. -->
+            <Grid Margin="0,8,0,0" Height="71">
+                <Button Style="{StaticResource LinkButton}" Content="See full map" HorizontalAlignment="Right" VerticalAlignment="Top" />
+                <Border Style="{StaticResource MapLine}" Margin="127,15,0,0" />
+                <Border Style="{StaticResource MapLine}" Margin="301,15,0,0" />
+                <StackPanel Width="174" HorizontalAlignment="Left" Margin="-4,0,0,0">
+                    <Image l:LookIcon.Source="res:networkmap.dll,-209|res:netcenter.dll,-6|res:imageres.dll,-109" l:LookIcon.Size="32" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0">
+                        <Image l:LookIcon.Source="res:imageres.dll,-1013" l:LookIcon.Size="16" />
+                        <TextBlock Text="{x:Static sys:Environment.MachineName}" />
+                    </StackPanel>
+                    <TextBlock Text="(This computer)" HorizontalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Width="174" HorizontalAlignment="Left" Margin="170,0,0,0">
+                    <Image l:LookIcon.Source="res:pnidui.dll,-2400|res:netcenter.dll,-1" l:LookIcon.Size="32" />
+                    <TextBlock Text="Network" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                </StackPanel>
+                <StackPanel Width="174" HorizontalAlignment="Left" Margin="344,0,0,0">
+                    <Image l:LookIcon.Source="res:networkmap.dll,-213|res:netcenter.dll,-7|res:imageres.dll,-25" l:LookIcon.Size="32" />
+                    <TextBlock Text="Internet" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                </StackPanel>
+            </Grid>
+
+            <Grid Margin="0,7,0,0">
+                <HeaderedContentControl Style="{StaticResource L.Header}" Header="View your active networks" Margin="0" />
+                <Border Background="White" HorizontalAlignment="Right" Padding="4,0,0,0">
+                    <Button Style="{StaticResource LinkButton}" Content="Connect or disconnect" />
+                </Border>
+            </Grid>
+            <Grid Margin="20,7,0,0" Height="66">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="280" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="0,8,0,0">
+                    <Image l:LookIcon.Source="res:pnidui.dll,-2400|res:netcenter.dll,-1" l:LookIcon.Size="48" Margin="0,0,10,0" />
+                    <StackPanel Margin="0,6,0,0">
+                        <TextBlock Text="Network" FontWeight="Bold" />
+                        <Button Style="{StaticResource LinkButton}" Content="Home network" HorizontalAlignment="Left" Margin="0,3,0,0" />
+                    </StackPanel>
+                </StackPanel>
+                <Rectangle Grid.Column="1" Width="1" Fill="#CCCCCC" HorizontalAlignment="Left" SnapsToDevicePixels="True" />
+                <Grid Grid.Column="1" Margin="11,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="95" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="19" />
+                        <RowDefinition Height="19" />
+                        <RowDefinition Height="19" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Access type:" HorizontalAlignment="Left" />
+                    <TextBlock Grid.Column="1" Text="Internet" HorizontalAlignment="Left" />
+                    <TextBlock Grid.Row="1" Text="HomeGroup:" HorizontalAlignment="Left" />
+                    <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource LinkButton}" Content="Joined" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            Command="{Binding OpenCommand}" CommandParameter="homegroup" />
+                    <TextBlock Grid.Row="2" Text="Connections:" HorizontalAlignment="Left" />
+                    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                        <Image l:LookIcon.Source="res:netcenter.dll,-28" l:LookIcon.Size="16" Margin="-17,0,1,0" />
+                        <Button Style="{StaticResource LinkButton}" Content="Local Area Connection" Command="{Binding OpenCommand}"
+                                CommandParameter="network_sharing/Change adapter settings" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <HeaderedContentControl Style="{StaticResource L.Header}" Header="Change your networking settings" Margin="0,17,0,0" />
+            <StackPanel Margin="0,11,0,0">
+                <DockPanel Style="{StaticResource Task}">
+                    <Image Style="{StaticResource TaskIcon}" l:LookIcon.Source="res:netcenter.dll,-22" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Set up a new connection or network" HorizontalAlignment="Left" />
+                        <TextBlock Style="{StaticResource L.Text}" Margin="0" Text="Set up a wireless, broadband, dial-up, ad hoc, or VPN connection; or set up a router or access point." />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Task}">
+                    <Image Style="{StaticResource TaskIcon}" l:LookIcon.Source="res:netcenter.dll,-23|res:netcenter.dll,-8" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Connect to a network" HorizontalAlignment="Left" />
+                        <TextBlock Style="{StaticResource L.Text}" Margin="0" Text="Connect or reconnect to a wireless, wired, dial-up, or VPN network connection." />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Task}">
+                    <Image Style="{StaticResource TaskIcon}" l:LookIcon.Source="res:imageres.dll,-1013" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Choose homegroup and sharing options" HorizontalAlignment="Left"
+                                Command="{Binding OpenCommand}" CommandParameter="homegroup" />
+                        <TextBlock Style="{StaticResource L.Text}" Margin="0" Text="Access files and printers located on other network computers, or change sharing settings." />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Task}">
+                    <Image Style="{StaticResource TaskIcon}" l:LookIcon.Source="res:netcenter.dll,-27" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Troubleshoot problems" HorizontalAlignment="Left"
+                                Command="{Binding OpenCommand}" CommandParameter="network_sharing/Troubleshoot" />
+                        <TextBlock Style="{StaticResource L.Text}" Margin="0" Text="Diagnose and repair network problems, or get troubleshooting information." />
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>

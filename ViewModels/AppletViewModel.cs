@@ -72,6 +72,9 @@ namespace ClassicControlPanel.ViewModels
         public bool HasSeeAlso => SeeAlso.Count > 0;
 
         public IEnumerable<SettingViewModel> AllSettings => Sections.SelectMany(s => s.Settings);
+
+        /// <summary>A setting by catalog id (XAML: <c>{Binding Settings[fo.hidden].IsChecked}</c>), or null.</summary>
+        public SettingViewModel this[string id] => AllSettings.FirstOrDefault(s => string.Equals(s.Def.Id, id, StringComparison.OrdinalIgnoreCase));
         public bool HasNoSettings => !AllSettings.Any();
         public bool HasWritableSettings => AllSettings.Any(s => s.Def.IsWritable);
         public bool ShowButtons => !IsEmbedded && HasWritableSettings;

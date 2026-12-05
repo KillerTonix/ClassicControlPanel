@@ -148,7 +148,7 @@ namespace ClassicControlPanel.ViewModels
         /// <summary>Stops timers when the page/dialog goes away.</summary>
         public virtual void Detach() { }
 
-        private void Close(bool? result)
+        protected void Close(bool? result)
         {
             if (IsModal) CloseRequested?.Invoke(result);
             else Main.GoBack();

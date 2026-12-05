@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:v="clr-namespace:ClassicControlPanel.Views"
         xmlns:cd="clr-namespace:ClassicControlPanel.Views.CustomDialogs"
+        xmlns:look="clr-namespace:ClassicControlPanel.Views.Look"
         xmlns:vm="clr-namespace:ClassicControlPanel.ViewModels"
         Title="{Binding WindowTitle}"
         Width="1040" Height="720" MinWidth="680" MinHeight="440"
@@ -19,6 +20,7 @@
         <DataTemplate DataType="{x:Type vm:AppletViewModel}"><v:GenericSettingsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:DisplayViewModel}"><cd:DisplayView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:PersonalizationViewModel}"><cd:PersonalizationView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LookViewModel}"><look:LookHost /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:SystemViewModel}"><cd:SystemView /></DataTemplate>
     </Window.Resources>
 

@@ -1,0 +1,42 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.HomegroupPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- HomeGroup (reference: Tools/VmTest/out/ref/HomeGroup.png): no task pane, a centered 580px column. Look-only. -->
+    <UserControl.Resources>
+        <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource LinkButton}">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Margin" Value="10,7,0,0" />
+        </Style>
+    </UserControl.Resources>
+    <l:Win7Page ShowPane="False">
+        <StackPanel Width="580" HorizontalAlignment="Center" Margin="0,0,0,20">
+            <TextBlock Style="{StaticResource L.Title}" Text="Change homegroup settings" />
+            <StackPanel Orientation="Horizontal" Margin="0,25,0,0">
+                <Image l:LookIcon.Source="res:imageres.dll,-1013" l:LookIcon.Size="32" Margin="0,0,8,0" />
+                <TextBlock Text="This computer belongs to a homegroup." VerticalAlignment="Center" />
+            </StackPanel>
+            <Border BorderBrush="#CCCCCC" BorderThickness="1" Margin="0,22,0,0" SnapsToDevicePixels="True">
+                <DockPanel>
+                    <Rectangle Width="20" Fill="#F2B100" DockPanel.Dock="Left" />
+                    <Image l:LookIcon.Source="res:imageres.dll,-84" l:LookIcon.Size="16" VerticalAlignment="Top" Margin="10,11,12,0" DockPanel.Dock="Left" />
+                    <StackPanel Margin="0,10,30,10">
+                        <TextBlock TextWrapping="Wrap"
+                                   Text="You haven't shared any libraries with your homegroup. Select the libraries that you want to share and then click Save changes. Don't shut down or restart your computer until sharing is finished." />
+                        <Button Style="{StaticResource LinkButton}" Content="Choose what you want to share, and view the homegroup password"
+                                HorizontalAlignment="Left" Margin="0,10,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <HeaderedContentControl Style="{StaticResource L.Header}" Header="Other homegroup actions" Margin="0,8,0,0" />
+            <!-- Links at two indents (x+10 and x+32 in the original), 22px apart. -->
+            <Button Style="{StaticResource Action}" Content="View or print the homegroup password" IsEnabled="False" Margin="10,5,0,0" />
+            <Button Style="{StaticResource Action}" Content="Change the password..." Margin="32,7,0,0" />
+            <Button Style="{StaticResource Action}" Content="Leave the homegroup..." Margin="10,7,0,0" />
+            <Button Style="{StaticResource Action}" Content="Change advanced sharing settings..." Margin="33,7,0,0"
+                    Command="{Binding OpenCommand}" CommandParameter="network_sharing" />
+            <Button Style="{StaticResource Action}" Content="Start the HomeGroup troubleshooter" Margin="33,7,0,0"
+                    Command="{Binding OpenCommand}" CommandParameter="troubleshooting" />
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>

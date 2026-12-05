@@ -1,0 +1,52 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.DefaultProgramsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Default Programs (reference: Tools/VmTest/out/ref/Default_Programs.png). Look-only, except "Change AutoPlay settings". -->
+    <UserControl.Resources>
+        <Style x:Key="Entry" TargetType="DockPanel">
+            <Setter Property="Height" Value="49" />
+        </Style>
+        <Style x:Key="EntryIcon" TargetType="Image">
+            <Setter Property="l:LookIcon.Size" Value="24" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,0,10,0" />
+        </Style>
+    </UserControl.Resources>
+    <l:Win7Page>
+        <StackPanel HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource L.Title}" Text="Choose the programs that Windows uses by default" />
+            <StackPanel Margin="0,14,0,0">
+                <DockPanel Style="{StaticResource Entry}">
+                    <Image Style="{StaticResource EntryIcon}" l:LookIcon.Source="res:sud.dll,-1" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Set your default programs" HorizontalAlignment="Left" />
+                        <TextBlock Text="Make a program the default for all file types and protocols it can open." Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Entry}">
+                    <Image Style="{StaticResource EntryIcon}" l:LookIcon.Source="res:sud.dll,-2" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Associate a file type or protocol with a program" HorizontalAlignment="Left" />
+                        <TextBlock Text="Make a file type or protocol (such as .mp3 or http://) always open in a specific program." Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Entry}">
+                    <Image Style="{StaticResource EntryIcon}" l:LookIcon.Source="res:sud.dll,-5" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Change AutoPlay settings" HorizontalAlignment="Left"
+                                Command="{Binding OpenCommand}" CommandParameter="autoplay" />
+                        <TextBlock Text="Play CDs or other media automatically" Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Style="{StaticResource Entry}">
+                    <Image Style="{StaticResource EntryIcon}" l:LookIcon.Source="res:sud.dll,-6" />
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkButton}" Content="Set program access and computer defaults" HorizontalAlignment="Left" />
+                        <TextBlock Text="Control access to certain programs and set defaults for this computer." Margin="0,5,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>

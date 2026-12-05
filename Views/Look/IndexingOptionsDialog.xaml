@@ -1,0 +1,20 @@
+<l:LookDialog x:Class="ClassicControlPanel.Views.Look.IndexingOptionsDialog"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:l="clr-namespace:ClassicControlPanel.Views.Look"
+              Title="Indexing Options" DialogFont="9">
+    <!-- Generated from Tools/VmTest/out/ref/Indexing_Options*.txt (Windows 7 SP1): every control at its measured position.
+         Bound to catalog settings: none. Everything else is look-only. -->
+    <Canvas Width="489" Height="509">
+        <TextBlock Text="402 items indexed" TextWrapping="Wrap" Canvas.Left="93" Canvas.Top="11" Width="394" />
+        <TextBlock Text="Indexing complete." TextWrapping="Wrap" Canvas.Left="93" Canvas.Top="41" Width="394" />
+        <TextBlock Text="Index these locations:" TextWrapping="Wrap" Canvas.Left="11" Canvas.Top="101" Width="476" />
+        <ListView Canvas.Left="11" Canvas.Top="130" Width="467" Height="271" AutomationProperties.Name="Index these locations"><ListView.View><GridView><GridViewColumn Header="Included Locations" Width="232" /><GridViewColumn Header="Exclude" Width="228" /></GridView></ListView.View></ListView>
+        <Button Content="Modify" Canvas.Left="11" Canvas.Top="408" Width="113" Height="23" />
+        <Button Content="Advanced" Canvas.Left="129" Canvas.Top="408" Width="113" Height="23" />
+        <Button Content="Pause" Canvas.Left="248" Canvas.Top="408" Width="113" Height="23" IsEnabled="False" />
+        <TextBlock Canvas.Left="11" Canvas.Top="437"><Hyperlink Style="{StaticResource L.Hyperlink}">How does indexing affect searches?</Hyperlink></TextBlock>
+        <TextBlock Canvas.Left="11" Canvas.Top="458"><Hyperlink Style="{StaticResource L.Hyperlink}">Troubleshoot search and indexing</Hyperlink></TextBlock>
+        <Button Content="Close" Canvas.Left="366" Canvas.Top="475" Width="113" Height="23" IsCancel="True" IsDefault="True" Command="{Binding OkCommand}" />
+    </Canvas>
+</l:LookDialog>

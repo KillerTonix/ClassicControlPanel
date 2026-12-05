@@ -1,0 +1,64 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.GettingStartedPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Getting Started (reference: Tools/VmTest/out/ref/Getting_Started.png): a 196px blue banner over the whole width,
+         then 250x52 task tiles (48px icon, label wrapping at 191px). Tiles open the matching applets. -->
+    <UserControl.Resources>
+        <Style x:Key="Task" TargetType="Button" BasedOn="{StaticResource IconItemButton}">
+            <Setter Property="Width" Value="254" />
+            <Setter Property="Height" Value="56" />
+            <Setter Property="Command" Value="{Binding OpenCommand}" />
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <DockPanel>
+                            <Image l:LookIcon.Source="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" l:LookIcon.Size="48" Margin="0,0,5,0" />
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" Width="191" VerticalAlignment="Center" />
+                        </DockPanel>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Height="196">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#D8E5FF" Offset="0" />
+                    <GradientStop Color="#E9F3FF" Offset="0.5" />
+                    <GradientStop Color="#D0E2FE" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <DockPanel>
+                <Image l:LookIcon.Applet="getting_started" l:LookIcon.Size="128" DockPanel.Dock="Left" Margin="14,0,18,0" VerticalAlignment="Center" />
+                <Button Style="{StaticResource LinkButton}" DockPanel.Dock="Right" Content="Go online to learn more" Margin="0,46,24,0" VerticalAlignment="Top" />
+                <StackPanel Margin="0,14,0,0">
+                    <TextBlock Text="Go online to find out what's new in Windows 7" FontSize="20" />
+                    <BulletDecorator Margin="0,2,0,0">
+                        <BulletDecorator.Bullet><TextBlock Text="•" Width="9" /></BulletDecorator.Bullet>
+                        <TextBlock Text="Discover new features that can help you be productive, stay safer, and have fun" />
+                    </BulletDecorator>
+                    <BulletDecorator>
+                        <BulletDecorator.Bullet><TextBlock Text="•" Width="9" /></BulletDecorator.Bullet>
+                        <TextBlock Text="Find out everything you need to know about setting up your computer" />
+                    </BulletDecorator>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Background="#FCFCFC" Focusable="False">
+            <WrapPanel Margin="12,4,0,12">
+                <Button Style="{StaticResource Task}" Content="Go online to find out what's new in Windows 7" Tag="applet:getting_started" />
+                <Button Style="{StaticResource Task}" Content="Personalize Windows" Tag="applet:personalization" CommandParameter="personalization" />
+                <Button Style="{StaticResource Task}" Content="Transfer files and settings from another computer" Tag="res:imageres.dll,-171" />
+                <Button Style="{StaticResource Task}" Content="Use a homegroup to share with other computers in your home" Tag="res:imageres.dll,-1013" CommandParameter="homegroup" />
+                <Button Style="{StaticResource Task}" Content="Choose when to be notified about changes to your computer" Tag="applet:action_center"
+                        CommandParameter="action_center/User Account Control" />
+                <Button Style="{StaticResource Task}" Content="Go online to get Windows Live Essentials" Tag="res:imageres.dll,-25" />
+                <Button Style="{StaticResource Task}" Content="Back up your files" Tag="applet:backup_restore" CommandParameter="backup_restore" />
+                <Button Style="{StaticResource Task}" Content="Add new users to your computer" Tag="applet:user_accounts" CommandParameter="user_accounts" />
+                <Button Style="{StaticResource Task}" Content="Change the size of the text on your screen" Tag="applet:display" CommandParameter="display" />
+            </WrapPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

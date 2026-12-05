@@ -39,6 +39,7 @@ namespace ClassicControlPanel
             }
 
             var viewModel = new MainViewModel(catalog);
+            Views.Look.LookViews.Catalog = catalog;
             var window = new MainWindow
             {
                 DataContext = viewModel,
@@ -79,6 +80,7 @@ namespace ClassicControlPanel
             UiServices.ShowMessage = (text, caption, buttons, image) =>
                 MessageBox.Show(ActiveOwner(main), text, caption, buttons, image);
 
+            UiServices.LookKind = Views.Look.LookViews.KindOf;
             UiServices.ShowDialog = vm =>
             {
                 Window dialog;
@@ -87,6 +89,10 @@ namespace ClassicControlPanel
                     case MouseViewModel _: dialog = new MouseDialog(); break;
                     case SoundViewModel _: dialog = new SoundDialog(); break;
                     case DateTimeViewModel _: dialog = new DateTimeDialog(); break;
+                    case LookViewModel look:
+                        dialog = Views.Look.LookViews.CreateDialog(look.Definition.Id);
+                        if (dialog == null) return null;
+                        break;
                     default: return null;
                 }
                 dialog.DataContext = vm;

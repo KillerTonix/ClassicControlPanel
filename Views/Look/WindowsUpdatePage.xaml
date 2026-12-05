@@ -1,0 +1,115 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.WindowsUpdatePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Windows Update (reference: Tools/VmTest/out/ref/Windows_Update.png). The red "Turn on automatic updating" box shows while
+         the catalog's wu.au is not "Install updates automatically"; "Change settings" opens the working Important updates section. -->
+    <UserControl.Resources>
+        <Style x:Key="StatusBox" TargetType="Border">
+            <Setter Property="BorderBrush" Value="#B4B4B4" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="Margin" Value="0,26,0,0" />
+        </Style>
+        <Style x:Key="ManualBox" TargetType="Border" BasedOn="{StaticResource StatusBox}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Settings[wu.au].Value}" Value="4">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="AutoBox" TargetType="Border" BasedOn="{StaticResource StatusBox}">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Settings[wu.au].Value}" Value="4">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <l:Win7Page>
+        <l:Win7Page.Pane>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Check for updates" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Change settings" Command="{Binding OpenCommand}" CommandParameter="windows_update/Important updates" />
+                <Button Style="{StaticResource L.PaneLink}" Content="View update history" Command="{Binding OpenCommand}" CommandParameter="programs_features/View installed updates" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Restore hidden updates" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Updates: frequently asked questions" MaxWidth="150" />
+            </StackPanel>
+        </l:Win7Page.Pane>
+        <l:Win7Page.SeeAlso>
+            <Button Style="{StaticResource L.PaneLink}" Content="Installed Updates" Command="{Binding OpenCommand}" CommandParameter="programs_features/View installed updates" />
+        </l:Win7Page.SeeAlso>
+
+        <StackPanel Width="548" HorizontalAlignment="Left" Margin="29,0,0,0">
+            <TextBlock Style="{StaticResource L.Title}" Margin="0,20,0,0" Text="Windows Update" />
+
+            <!-- Automatic updating off: red bar, red shield. -->
+            <Border Style="{StaticResource ManualBox}">
+                <DockPanel>
+                    <Rectangle Width="20" DockPanel.Dock="Left">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#A40000" Offset="0" />
+                                <GradientStop Color="#DA0000" Offset="1" />
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                    <Image l:LookIcon.Source="res:imageres.dll,-105" l:LookIcon.Size="48" VerticalAlignment="Top" Margin="14,10,16,0" DockPanel.Dock="Left" />
+                    <StackPanel Margin="0,14,20,10">
+                        <TextBlock Text="Turn on automatic updating" FontSize="15" Foreground="{StaticResource Win7.HeaderBrush}" />
+                        <TextBlock Text="Updates are not being installed automatically" FontWeight="Bold" Margin="2,1,0,0" />
+                        <TextBlock Style="{StaticResource L.Text}" Margin="0,18,0,0"
+                                   Text="Turn on automatic updating to help improve the security and performance of your computer and allow standard users to install updates on this computer." />
+                        <StackPanel HorizontalAlignment="Right" Margin="0,8,0,0">
+                            <Button Height="21" Padding="4,0,8,0" Command="{Binding OpenCommand}" CommandParameter="windows_update/Important updates"
+                                    AutomationProperties.Name="Turn on automatic updates">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="{DynamicResource UacShield}" Width="16" Height="16" Margin="0,0,3,0" />
+                                    <TextBlock Text="Turn on automatic updates" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource LinkButton}" Content="Let me choose my settings" HorizontalAlignment="Center" Margin="0,5,0,0"
+                                    Command="{Binding OpenCommand}" CommandParameter="windows_update/Important updates" />
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <!-- Automatic updating on: green bar, green shield. -->
+            <Border Style="{StaticResource AutoBox}">
+                <DockPanel>
+                    <Rectangle Width="20" Fill="#2A9F2A" DockPanel.Dock="Left" />
+                    <Image l:LookIcon.Source="res:imageres.dll,-106" l:LookIcon.Size="48" VerticalAlignment="Top" Margin="14,10,16,10" DockPanel.Dock="Left" />
+                    <StackPanel Margin="0,14,20,10">
+                        <TextBlock Text="Windows is set to install updates automatically" FontSize="15" Foreground="{StaticResource Win7.HeaderBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="No important updates are waiting to be installed." Margin="2,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Grid Margin="0,34,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="173" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="18" />
+                    <RowDefinition Height="18" />
+                    <RowDefinition Height="18" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Most recent check for updates:" HorizontalAlignment="Left" />
+                <TextBlock Grid.Column="1" Text="Never" HorizontalAlignment="Left" />
+                <TextBlock Grid.Row="1" Text="Updates were installed:" HorizontalAlignment="Left" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="Never" HorizontalAlignment="Left" />
+                <TextBlock Grid.Row="2" Text="You receive updates:" HorizontalAlignment="Left" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="For Windows only." HorizontalAlignment="Left" />
+            </Grid>
+            <Border BorderBrush="#A7C1E0" BorderThickness="1" CornerRadius="3" Margin="0,23,0,0" Padding="11,9" SnapsToDevicePixels="True">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Get updates for other Microsoft products. " />
+                    <Button Style="{StaticResource LinkButton}" Content="Find out more" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>

@@ -272,6 +272,12 @@ namespace ClassicControlPanel.ViewModels
                 {
                     var def = Catalog.FindApplet(entry.Key);
                     if (def == null) return new HomePageViewModel(this);
+                    if (entry.Section == null && UiServices.LookKind(def.Id) == "page")
+                    {
+                        var look = new LookViewModel(this, def, modal: false);
+                        look.Reload();
+                        return look;
+                    }
                     if (def.IsCustom)
                     {
                         DialogViewModelBase page = null;
@@ -298,6 +304,15 @@ namespace ClassicControlPanel.ViewModels
             var def = Catalog.FindApplet(id);
             if (def == null) return;
 
+            if (!def.IsModalDialog && UiServices.LookKind(def.Id) == "dialog")
+            {
+                var look = new LookViewModel(this, def, modal: true);
+                look.SelectSection(section);
+                look.Reload();
+                UiServices.ShowDialog(look);
+                look.Detach();
+                return;
+            }
             if (def.IsModalDialog)
             {
                 DialogViewModelBase dialog;

@@ -1,0 +1,36 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.BitlockerPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- BitLocker Drive Encryption (reference: Tools/VmTest/out/ref/BitLocker_Drive_Encryption.png). Look-only. -->
+    <l:Win7Page>
+        <l:Win7Page.SeeAlso>
+            <StackPanel>
+                <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="TPM Administration" /></DockPanel>
+                <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="Disk Management" /></DockPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Read our privacy statement online" MaxWidth="160" />
+            </StackPanel>
+        </l:Win7Page.SeeAlso>
+
+        <StackPanel Width="566" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource L.Title}" Text="Help protect your files and folders by encrypting your drives" />
+            <TextBlock Style="{StaticResource L.Text}" Margin="0,7,0,0"
+                       Text="BitLocker Drive Encryption helps prevent unauthorized access to any files stored on the drives shown below. You are able to use the computer normally, but unauthorized users cannot read or use your files." />
+            <Button Style="{StaticResource L.Link}" Margin="0,6,0,0" Content="What should I know about BitLocker Drive Encryption before I turn it on?" />
+
+            <HeaderedContentControl Style="{StaticResource L.Header}" Header="BitLocker Drive Encryption - Hard Disk Drives" Margin="0,33,0,0" />
+            <Grid Margin="0,7,0,0" Height="51">
+                <Image l:LookIcon.Source="res:imageres.dll,-36" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                <StackPanel Margin="52,0,0,0" HorizontalAlignment="Left">
+                    <TextBlock Text="C:" Height="23" />
+                    <TextBlock Text="Off" />
+                </StackPanel>
+                <Button Style="{StaticResource L.ShieldLink}" Content="Turn On BitLocker" HorizontalAlignment="Left" VerticalAlignment="Top"
+                        Margin="256,3,0,0" />
+            </Grid>
+            <Rectangle Style="{StaticResource L.Rule}" Margin="0,8,0,0" />
+            <HeaderedContentControl Style="{StaticResource L.Header}" Header="BitLocker Drive Encryption - BitLocker To Go" Margin="0,37,0,0" />
+            <TextBlock Text="Insert a removable drive to use BitLocker To Go." Margin="0,8,0,0" />
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>

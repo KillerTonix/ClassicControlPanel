@@ -1,0 +1,350 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!--
+        Building blocks of the Windows 7 look-alike screens in Views/Look (pages in the main window and classic
+        property-sheet dialogs). Values follow the measured Display and Personalization pages: title 16px #003399 19px
+        below the bar, content 23px right of the 200px task pane, 23px pane rows.
+    -->
+
+    <!-- ===== Pages ===== -->
+    <Style TargetType="l:Win7Page">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="l:Win7Page">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <ContentPresenter Grid.Row="1" Grid.ColumnSpan="2" Content="{TemplateBinding Footer}" />
+                        <Border Style="{StaticResource LeftPane}"
+                                Visibility="{TemplateBinding ShowPane, Converter={StaticResource BoolToVis}}">
+                            <DockPanel>
+                                <StackPanel x:Name="SeeAlsoBlock" DockPanel.Dock="Bottom" Margin="0,0,0,5">
+                                    <TextBlock Text="See also" Foreground="{StaticResource Win7.GrayTextBrush}" Height="18" />
+                                    <ContentPresenter x:Name="CustomSeeAlso" Content="{TemplateBinding SeeAlso}" />
+                                    <ItemsControl x:Name="CatalogSeeAlso" ItemsSource="{Binding SeeAlso}" Visibility="Collapsed"
+                                                  ItemTemplate="{StaticResource PaneTaskRowTemplate}" Focusable="False" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <Button Style="{StaticResource LeftPaneLink}" Content="Control Panel Home" Command="{Binding HomeCommand}"
+                                            Margin="0,5,0,15" HorizontalAlignment="Left"
+                                            Visibility="{TemplateBinding ShowHome, Converter={StaticResource BoolToVis}}" />
+                                    <ContentPresenter Content="{TemplateBinding Pane}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <ScrollViewer x:Name="Scroller" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Focusable="False">
+                            <ContentPresenter x:Name="Body" Margin="23,0,20,20" />
+                        </ScrollViewer>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Fluid" Value="True">
+                            <Setter TargetName="Scroller" Property="HorizontalScrollBarVisibility" Value="Disabled" />
+                        </Trigger>
+                        <Trigger Property="Scrolls" Value="False">
+                            <Setter TargetName="Scroller" Property="VerticalScrollBarVisibility" Value="Disabled" />
+                            <Setter TargetName="Scroller" Property="HorizontalScrollBarVisibility" Value="Disabled" />
+                            <Setter TargetName="Body" Property="Margin" Value="0" />
+                        </Trigger>
+                        <!-- No See also given: the applet's catalog "see_also" links, if any. -->
+                        <Trigger Property="SeeAlso" Value="{x:Null}">
+                            <Setter TargetName="CustomSeeAlso" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="CatalogSeeAlso" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding SeeAlso, RelativeSource={RelativeSource Self}}" Value="{x:Null}" />
+                                <Condition Binding="{Binding SeeAlso.Count}" Value="0" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="SeeAlsoBlock" Property="Visibility" Value="Collapsed" />
+                        </MultiDataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Save / Cancel bar at the bottom of a page (AutoPlay, Notification Area Icons): #F0F0F0 under a #DFDFDF line. -->
+    <Style x:Key="L.CommandBar" TargetType="Border">
+        <Setter Property="Background" Value="#F0F0F0" />
+        <Setter Property="BorderBrush" Value="#DFDFDF" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Padding" Value="0,10,32,10" />
+    </Style>
+    <Style x:Key="L.BarButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Width" Value="74" />
+        <Setter Property="Height" Value="22" />
+        <Setter Property="Margin" Value="9,0,0,0" />
+    </Style>
+
+    <!-- Explorer command bar (Organize ▾ ...): 31px, two-part blue gradient between #CDDAEA lines (measured on Fonts). -->
+    <Style x:Key="L.ExplorerBar" TargetType="Border">
+        <Setter Property="Height" Value="31" />
+        <Setter Property="BorderBrush" Value="#CDDAEA" />
+        <Setter Property="BorderThickness" Value="0,1,0,1" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#FDFEFF" Offset="0" />
+                    <GradientStop Color="#E6F0FA" Offset="0.48" />
+                    <GradientStop Color="#DCE6F4" Offset="0.5" />
+                    <GradientStop Color="#E4EFFB" Offset="1" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="L.ExplorerBarButton" TargetType="Button">
+        <Setter Property="Foreground" Value="#1E395B" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Margin" Value="3,0,0,0" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="2" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#7DA2CE" />
+                            <Setter TargetName="Bd" Property="Background" Value="#80FFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- Explorer details list (Programs and Features, Administrative Tools): black rows, left-aligned headers. -->
+    <Style x:Key="L.DetailsRow" TargetType="ListViewItem">
+        <Setter Property="Foreground" Value="Black" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding Cells[0]}" />
+    </Style>
+    <Style x:Key="L.DetailsHeader" TargetType="GridViewColumnHeader">
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Padding" Value="6,0,0,0" />
+        <Setter Property="Foreground" Value="#4C607A" />
+    </Style>
+    <!-- Explorer details pane at the bottom of a folder view ("134 items"). -->
+    <Style x:Key="L.DetailsPane" TargetType="Border">
+        <Setter Property="Height" Value="53" />
+        <Setter Property="BorderBrush" Value="#CCD9EA" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#D9E3F0" Offset="0" />
+                    <GradientStop Color="#F1F5FB" Offset="0.12" />
+                    <GradientStop Color="#F4F7FC" Offset="1" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="L.Title" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Foreground" Value="{StaticResource Win7.HeaderBrush}" />
+        <Setter Property="Margin" Value="0,19,0,0" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="L.Text" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,10,0,0" />
+    </Style>
+    <Style x:Key="L.Gray" TargetType="TextBlock" BasedOn="{StaticResource L.Text}">
+        <Setter Property="Foreground" Value="#6D6D6D" />
+    </Style>
+    <!-- Group headings inside a page ("Preferred plans", "Security"). -->
+    <Style x:Key="L.Group" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource Win7.SectionBrush}" />
+        <Setter Property="Margin" Value="0,18,0,6" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="L.Bold" TargetType="TextBlock" BasedOn="{StaticResource L.Text}">
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <!-- Group header with a line after the text: <HeaderedContentControl Style=... Header="Backup" />. -->
+    <Style x:Key="L.Header" TargetType="HeaderedContentControl">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Margin" Value="0,14,0,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HeaderedContentControl">
+                    <DockPanel>
+                        <ContentPresenter ContentSource="Header" DockPanel.Dock="Left" />
+                        <Rectangle Height="1" Fill="#CCCCCC" Margin="4,8,0,0" VerticalAlignment="Top" SnapsToDevicePixels="True" />
+                    </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- Wrapping link text: <TextBlock TextWrapping="Wrap"><Hyperlink Style="{StaticResource L.Hyperlink}">...</Hyperlink></TextBlock>. -->
+    <Style x:Key="L.Hyperlink" TargetType="Hyperlink">
+        <Setter Property="Foreground" Value="{StaticResource Win7.LinkBrush}" />
+        <Setter Property="TextDecorations" Value="{x:Null}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource Win7.LinkHoverBrush}" />
+                <Setter Property="TextDecorations" Value="Underline" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <!-- Green 12pt title link (category-style lists, e.g. Troubleshooting). -->
+    <Style x:Key="L.GreenTitle" TargetType="Button" BasedOn="{StaticResource LinkButton}">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Foreground" Value="{StaticResource Win7.GreenBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <!-- 1x14 #CFCFCF bar between task links on one line. -->
+    <Style x:Key="L.Bar" TargetType="Rectangle">
+        <Setter Property="Width" Value="1" />
+        <Setter Property="Height" Value="14" />
+        <Setter Property="Fill" Value="{StaticResource Win7.TaskSeparatorBrush}" />
+        <Setter Property="Margin" Value="11,1,10,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+    <!-- The pane entry for the page being shown: bold, with a 5px bullet in the margin. -->
+    <Style x:Key="L.PaneCurrent" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Margin" Value="0,3,0,3" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <DockPanel>
+                        <Ellipse Width="5" Height="5" Fill="{StaticResource Win7.TaskPaneTextBrush}" Margin="-17,1,12,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{TemplateBinding Content}" FontWeight="Bold" Foreground="{StaticResource Win7.TaskPaneTextBrush}" TextWrapping="Wrap" />
+                    </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- Link with a UAC shield before it. -->
+    <Style x:Key="L.ShieldLink" TargetType="Button" BasedOn="{StaticResource LinkButton}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <Image Source="{DynamicResource UacShield}" Width="16" Height="16" Margin="0,0,1,0" VerticalAlignment="Center" />
+                        <TextBlock x:Name="Text" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Text" Property="TextDecorations" Value="Underline" />
+                            <Setter TargetName="Text" Property="Foreground" Value="{StaticResource Win7.LinkHoverBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="L.Link" TargetType="Button" BasedOn="{StaticResource LinkButton}">
+        <Setter Property="Margin" Value="0,6,0,0" />
+    </Style>
+    <Style x:Key="L.PaneLink" TargetType="Button" BasedOn="{StaticResource LeftPaneLink}">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <!-- 23px rows, 38px when the label wraps (measured on Action Center). -->
+        <Setter Property="Margin" Value="0,3,0,3" />
+    </Style>
+    <!-- A UAC shield hanging in the pane's margin before a pane link: <DockPanel><Image Style=.../><Button .../></DockPanel> -->
+    <Style x:Key="L.PaneShield" TargetType="Image">
+        <Setter Property="Source" Value="{DynamicResource UacShield}" />
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Margin" Value="-22,3,6,-4" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="DockPanel.Dock" Value="Left" />
+    </Style>
+    <Style x:Key="L.Shield" TargetType="Image">
+        <Setter Property="Source" Value="{DynamicResource UacShield}" />
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="L.Rule" TargetType="Rectangle">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Fill" Value="#CCCCCC" />
+        <Setter Property="Margin" Value="0,10,0,0" />
+    </Style>
+    <Style x:Key="L.Button" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="MinWidth" Value="75" />
+        <Setter Property="Height" Value="23" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <!-- Bordered white box (lists, galleries). -->
+    <Style x:Key="L.Box" TargetType="Border">
+        <Setter Property="BorderBrush" Value="#828790" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="White" />
+    </Style>
+    <!-- Expander-like section bar of Action Center / Network and Sharing Center pages. -->
+    <Style x:Key="L.SectionBar" TargetType="Border">
+        <Setter Property="BorderBrush" Value="#D5DFE5" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="Padding" Value="0,0,0,3" />
+        <Setter Property="Margin" Value="0,14,0,6" />
+    </Style>
+
+    <!-- ===== Dialogs ===== -->
+    <Style x:Key="L.DialogButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Width" Value="75" />
+        <Setter Property="Height" Value="23" />
+        <Setter Property="Margin" Value="6,0,0,0" />
+    </Style>
+    <Style x:Key="L.Tabs" TargetType="TabControl" BasedOn="{StaticResource {x:Type TabControl}}">
+        <Setter Property="Padding" Value="0" />
+    </Style>
+    <!-- Generated (measured) dialogs: pages are Canvases placed at the Windows 7 page origin, 4px in from the tab frame. -->
+    <Style x:Key="L.DlgTabs" TargetType="TabControl" BasedOn="{StaticResource {x:Type TabControl}}">
+        <Setter Property="Padding" Value="3,1,0,0" />
+    </Style>
+    <Style x:Key="L.DlgGroup" TargetType="GroupBox" BasedOn="{StaticResource {x:Type GroupBox}}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+    <!-- Read-only value shown in a borderless edit (Hardware tabs: "Manufacturer: ..."). -->
+    <Style x:Key="L.DlgValue" TargetType="TextBox">
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="-2,0,0,0" />
+    </Style>
+    <Style x:Key="L.DlgList" TargetType="Border">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="#828790" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+    <Style x:Key="L.TabBody" TargetType="StackPanel">
+        <Setter Property="Margin" Value="11,10,11,10" />
+    </Style>
+    <Style x:Key="L.GroupBox" TargetType="GroupBox" BasedOn="{StaticResource {x:Type GroupBox}}">
+        <Setter Property="Margin" Value="0,0,0,8" />
+        <Setter Property="Padding" Value="8,6,8,8" />
+    </Style>
+    <Style x:Key="L.Check" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="Margin" Value="0,3,0,3" />
+    </Style>
+    <Style x:Key="L.Radio" TargetType="RadioButton" BasedOn="{StaticResource {x:Type RadioButton}}">
+        <Setter Property="Margin" Value="0,3,0,3" />
+    </Style>
+    <Style x:Key="L.Combo" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Setter Property="Height" Value="21" />
+        <Setter Property="MinWidth" Value="120" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+</ResourceDictionary>

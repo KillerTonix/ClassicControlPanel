@@ -1,0 +1,170 @@
+<UserControl x:Class="ClassicControlPanel.Views.Look.WindowsFirewallPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- Windows Firewall (reference: Tools/VmTest/out/ref/Windows_Firewall.png). Each network location is a collapsible box whose
+         state lines read the catalog's fw.* settings; "Turn Windows Firewall on or off" / "Restore defaults" open the working sections. -->
+    <UserControl.Resources>
+        <!-- Location box: green bar, shield, 15px title, status and a round chevron; the details fold out below a rule. -->
+        <Style x:Key="Location" TargetType="Expander">
+            <Setter Property="Margin" Value="0,7,0,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Expander">
+                        <Border BorderBrush="#B4B4B4" BorderThickness="1" SnapsToDevicePixels="True">
+                            <DockPanel>
+                                <ToggleButton DockPanel.Dock="Top" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Focusable="True" AutomationProperties.Name="{TemplateBinding Header}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <DockPanel Height="30" Background="Transparent">
+                                                <Rectangle Width="20" Fill="#2A9F2A" DockPanel.Dock="Left" />
+                                                <Grid DockPanel.Dock="Right" Width="19" Height="19" Margin="6,0,4,0">
+                                                    <Ellipse Stroke="#8A8A8A" Fill="White" />
+                                                    <Path x:Name="Chevron" Data="M 0,4 L 4,0 L 8,4" Stroke="#333333" StrokeThickness="1.5"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Grid>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                           FontSize="15" Foreground="{StaticResource Win7.HeaderBrush}" VerticalAlignment="Center" />
+                                                <Image l:LookIcon.Source="res:imageres.dll,-106" l:LookIcon.Size="24" Margin="6,0,6,0" />
+                                                <TextBlock Text="{Binding Header, RelativeSource={RelativeSource AncestorType=Expander}}" FontSize="15"
+                                                           Foreground="{StaticResource Win7.HeaderBrush}" VerticalAlignment="Center" />
+                                            </DockPanel>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsChecked" Value="False">
+                                                    <Setter TargetName="Chevron" Property="Data" Value="M 0,0 L 4,4 L 8,0" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <ContentPresenter x:Name="Body" Visibility="Collapsed" />
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="True">
+                                <Setter TargetName="Body" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Rule" TargetType="Rectangle" BasedOn="{StaticResource L.Rule}">
+            <Setter Property="Fill" Value="#B4B4B4" />
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Margin" Value="5,0,0,9" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="Grid.Column" Value="1" />
+            <Setter Property="Margin" Value="0,0,8,9" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <!-- "On" / "Off" from a firewall check box setting (Tag = the setting). -->
+        <Style x:Key="State" TargetType="TextBlock" BasedOn="{StaticResource Value}">
+            <Setter Property="Text" Value="Off" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag.IsChecked, RelativeSource={RelativeSource Self}}" Value="True">
+                    <Setter Property="Text" Value="On" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Notify" TargetType="TextBlock" BasedOn="{StaticResource Value}">
+            <Setter Property="Text" Value="Do not notify me when Windows Firewall blocks a new program" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag.IsChecked, RelativeSource={RelativeSource Self}}" Value="True">
+                    <Setter Property="Text" Value="Notify me when Windows Firewall blocks a new program" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <l:Win7Page>
+        <l:Win7Page.Pane>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Allow a program or feature through Windows Firewall" MaxWidth="150" />
+                <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="Change notification settings"
+                        Command="{Binding OpenCommand}" CommandParameter="windows_firewall/Home or work (private) network location settings" /></DockPanel>
+                <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="Turn Windows Firewall on or off" MaxWidth="160"
+                        Command="{Binding OpenCommand}" CommandParameter="windows_firewall/Home or work (private) network location settings" /></DockPanel>
+                <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="Restore defaults"
+                        Command="{Binding OpenCommand}" CommandParameter="windows_firewall/Restore defaults" /></DockPanel>
+                <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="Advanced settings" /></DockPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Troubleshoot my network" Command="{Binding OpenCommand}" CommandParameter="troubleshooting" />
+            </StackPanel>
+        </l:Win7Page.Pane>
+        <l:Win7Page.SeeAlso>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Action Center" Command="{Binding OpenCommand}" CommandParameter="action_center" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Network and Sharing Center" Command="{Binding OpenCommand}" CommandParameter="network_sharing" />
+            </StackPanel>
+        </l:Win7Page.SeeAlso>
+
+        <StackPanel Width="580" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource L.Title}" Text="Help protect your computer with Windows Firewall" />
+            <TextBlock Style="{StaticResource L.Text}" Margin="0,9,0,0"
+                       Text="Windows Firewall can help prevent hackers or malicious software from gaining access to your computer through the Internet or a network." />
+            <Button Style="{StaticResource LinkButton}" Content="How does a firewall help protect my computer?" Margin="0,7,0,0" />
+            <Button Style="{StaticResource LinkButton}" Content="What are network locations?" Margin="0,7,0,0" />
+
+            <Expander Style="{StaticResource Location}" Header="Home or work (private) networks" Tag="Connected" IsExpanded="True">
+                <StackPanel>
+                    <Rectangle Style="{StaticResource Rule}" />
+                    <TextBlock Text="Networks at home or work where you know and trust the people and devices on the network" Margin="5,9,0,9" />
+                    <Rectangle Style="{StaticResource Rule}" />
+                    <Grid Margin="0,11,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="282" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Style="{StaticResource Label}" Text="Windows Firewall state:" />
+                        <TextBlock Style="{StaticResource State}" Tag="{Binding Settings[fw.private]}" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Incoming connections:" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource Value}" Text="Block all connections to programs that are not on the list of allowed programs" />
+                        <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="Active home or work (private) networks:" Margin="5,4,0,13" />
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,9">
+                            <Image l:LookIcon.Source="res:pnidui.dll,-2400|res:netcenter.dll,-1" l:LookIcon.Size="16" Margin="0,0,12,0" />
+                            <TextBlock Text="Network" VerticalAlignment="Bottom" />
+                        </StackPanel>
+                        <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="Notification state:" />
+                        <TextBlock Grid.Row="3" Style="{StaticResource Notify}" Tag="{Binding Settings[fw.private.notify]}" />
+                    </Grid>
+                </StackPanel>
+            </Expander>
+            <Expander Style="{StaticResource Location}" Header="Public networks" Tag="Not Connected" Margin="0,8,0,0">
+                <StackPanel>
+                    <Rectangle Style="{StaticResource Rule}" />
+                    <TextBlock Text="Networks in public places such as airports or coffee shops" Margin="5,9,0,9" />
+                    <Rectangle Style="{StaticResource Rule}" />
+                    <Grid Margin="0,11,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="282" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Style="{StaticResource Label}" Text="Windows Firewall state:" />
+                        <TextBlock Style="{StaticResource State}" Tag="{Binding Settings[fw.public]}" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Incoming connections:" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource Value}" Text="Block all connections to programs that are not on the list of allowed programs" />
+                        <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="Active public networks:" />
+                        <TextBlock Grid.Row="2" Style="{StaticResource Value}" Text="None" />
+                        <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="Notification state:" />
+                        <TextBlock Grid.Row="3" Style="{StaticResource Notify}" Tag="{Binding Settings[fw.public.notify]}" />
+                    </Grid>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </l:Win7Page>
+</UserControl>
