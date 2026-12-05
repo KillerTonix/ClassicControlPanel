@@ -126,6 +126,9 @@ namespace ClassicControlPanel.Models
         [DataMember(Name = "applet")] public string Applet { get; set; }
         [DataMember(Name = "section")] public string Section { get; set; }
         [DataMember(Name = "admin")] public bool Admin { get; set; }
+        /// <summary>Capability expression (see CapabilityProbe.Check); the link is shown only when it holds.
+        /// Empty = always. E.g. "MobilePC" for links Windows 7 shows only on laptops.</summary>
+        [DataMember(Name = "when")] public string When { get; set; }
     }
 
     [DataContract]

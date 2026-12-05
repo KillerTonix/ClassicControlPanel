@@ -2,7 +2,7 @@
   "version": "1.0",
   "categories": [
     {
-      "id": "system_security", "icon_sources": [ "res:imageres.dll,-1028", "res:imageres.dll,-78" ],
+      "id": "system_security", "icon_sources": [ "res:imageres.dll,-195", "res:imageres.dll,-78" ],
       "title": "System and Security", "icon": "shield", "accent": "#2E6FC0",
       "links": [
         { "text": "Review your computer's status", "applet": "action_center" },
@@ -19,12 +19,12 @@
       ]
     },
     {
-      "id": "hardware_sound", "icon_sources": [ "clsid:{A8A91A66-3A7D-4424-8D24-04E180695C7A}", "res:imageres.dll,-26" ], 
+      "id": "hardware_sound", "icon_sources": [ "res:imageres.dll,-196", "res:imageres.dll,-26" ], 
       "title": "Hardware and Sound", "icon": "printer", "accent": "#5D6F86",
       "links": [
         { "text": "View devices and printers", "applet": "devices_printers" },
         { "text": "Add a device", "applet": "devices_printers" },
-        { "text": "Connect to a projector", "applet": "display" }
+        { "text": "Connect to a projector", "applet": "display", "when": "MobilePC" }
       ]
     },
     {
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "id": "user_accounts", "icon_sources": [ "clsid:{60632754-c523-4b62-b45c-4172da012619}", "res:imageres.dll,-1029" ], 
+      "id": "user_accounts", "icon_sources": [ "res:imageres.dll,-88", "clsid:{60632754-c523-4b62-b45c-4172da012619}" ], 
       "title": "User Accounts and Family Safety", "icon": "users", "accent": "#3A8D5A",
       "links": [
         { "text": "Add or remove user accounts", "applet": "user_accounts", "admin": true },
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "appearance", "icon_sources": [ "clsid:{ED834ED6-4B5A-4bfe-8F11-A626DCB6A921}", "res:imageres.dll,-197" ], 
+      "id": "appearance", "icon_sources": [ "res:imageres.dll,-197", "clsid:{ED834ED6-4B5A-4bfe-8F11-A626DCB6A921}" ], 
       "title": "Appearance and Personalization", "icon": "palette", "accent": "#7A4FB5",
       "links": [
         { "text": "Change the theme", "applet": "personalization" },
@@ -55,11 +55,12 @@
       "id": "clock_region", "icon_sources": [ "res:imageres.dll,-144" ], 
       "title": "Clock, Language, and Region", "icon": "clock", "accent": "#2D7FB8",
       "links": [
-        { "text": "Change keyboards or other input methods", "applet": "region", "section": "Keyboards and Languages" }
+        { "text": "Change keyboards or other input methods", "applet": "region", "section": "Keyboards and Languages" },
+        { "text": "Change display language", "applet": "region", "section": "Keyboards and Languages", "when": "MultiLanguage" }
       ]
     },
     {
-      "id": "ease_of_access", "icon_sources": [ "clsid:{D555645E-D4F8-4c29-A827-D93C859C4F2A}", "res:imageres.dll,-86" ], 
+      "id": "ease_of_access", "icon_sources": [ "res:imageres.dll,-86", "clsid:{D555645E-D4F8-4c29-A827-D93C859C4F2A}" ], 
       "title": "Ease of Access", "icon": "access", "accent": "#1F7FC4",
       "links": [
         { "text": "Let Windows suggest settings", "applet": "ease_of_access" },
@@ -227,7 +228,7 @@
       "see_also": [ "personalization", "fonts" ]
     },
     {
-      "id": "ease_of_access", "icon_sources": [ "clsid:{D555645E-D4F8-4c29-A827-D93C859C4F2A}", "res:imageres.dll,-86" ], 
+      "id": "ease_of_access", "icon_sources": [ "res:imageres.dll,-86", "clsid:{D555645E-D4F8-4c29-A827-D93C859C4F2A}" ], 
       "name": "Ease of Access Center", "categories": [ "ease_of_access" ], "view": "Generic",
       "heading": "Make your computer easier to use", "icon": "access", "accent": "#1F7FC4",
       "description": "Quick access to common tools and settings that make the computer easier to see, hear and use.",
@@ -477,7 +478,7 @@
       "see_also": [ "recovery", "action_center" ]
     },
     {
-      "id": "user_accounts", "icon_sources": [ "clsid:{60632754-c523-4b62-b45c-4172da012619}", "res:imageres.dll,-1029" ], 
+      "id": "user_accounts", "icon_sources": [ "res:imageres.dll,-88", "clsid:{60632754-c523-4b62-b45c-4172da012619}" ], 
       "name": "User Accounts", "categories": [ "user_accounts" ], "view": "Generic",
       "heading": "Make changes to your user account", "icon": "user", "accent": "#3A8D5A",
       "description": "Your account and the other accounts on this computer.",

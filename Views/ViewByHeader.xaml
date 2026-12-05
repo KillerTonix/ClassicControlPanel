@@ -4,12 +4,13 @@
              DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
     <!--
         Windows 7 header row: "Adjust your computer's settings" (#003399, 12pt) on the left and
-        "View by: Category ▾" on the right. Placed inside each page so it lines up with the page's
-        centered content block. DataContext: MainViewModel (from the window).
+        "View by: Category ▾" on the right. The page sets the margins: the Category view aligns it to
+        its centered block, the icon views to the window edges. DataContext: MainViewModel (from the window).
     -->
-    <DockPanel Margin="0,22,0,26">
-        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
-            <TextBlock Text="View by:" Foreground="{StaticResource Win7.GrayTextBrush}" Margin="0,0,10,0" />
+    <DockPanel>
+        <!-- Bottom + 1px: the 9pt "View by" shares the 12pt title's baseline, as on Windows 7. -->
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="16,0,0,1">
+            <TextBlock Text="View by:" Foreground="{StaticResource Win7.ViewByLabelBrush}" Margin="0,0,10,0" />
             <Button x:Name="ViewByButton" Style="{StaticResource LinkButton}" Content="{Binding ViewModeLabel}" Click="ViewBy_Click" />
             <Path Data="M0,0 L7,0 L3.5,4 Z" Fill="{StaticResource Win7.LinkBrush}" Margin="6,2,0,0" VerticalAlignment="Center"
                   Cursor="Hand" MouseLeftButtonUp="Arrow_Click" />

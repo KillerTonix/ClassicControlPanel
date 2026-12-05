@@ -38,7 +38,8 @@ fonts, icons) are what you test against.
    view. The checks are:
    - **CLIPPED / HIDDEN:** a control or text is cut off and can't be reached by scrolling.
    - **OVERLAP:** two controls draw over each other.
-   - **NOT-CENTERED:** a content block is off-center (the Windows 7 layout centers it).
+   - **NOT-CENTERED:** a block meant to be centered (HorizontalAlignment Center, or Stretch with a MaxWidth) is
+     off-center. The icon views are deliberately left-aligned (HorizontalAlignment Left), as on Windows 7.
    - **TRIMMED** (warning): text is shortened with an ellipsis.
    - **H-SCROLLBAR** (warning): a page needs horizontal scrolling.
    - **BINDING / EXCEPTION / MESSAGE-BOX:** WPF binding errors, unhandled exceptions, or a message box
@@ -58,7 +59,8 @@ fonts, icons) are what you test against.
    `applet_*` page, `applet_display`, `applet_system`, and the `dialog_*` sheets), and compare them with the
    original Windows 7 Control Panel. Use web references when unsure, such as Microsoft Learn and Windows 7
    screenshots. Check:
-   - **Layout:** the content block is centered with the header row aligned to it; the left task pane stays
+   - **Layout:** the Category home block is centered with the header row aligned to it; the icon views are
+     left-aligned and fill rows left to right (max 5 columns); the left task pane stays
      docked and doesn't grow; the OK / Cancel / Apply bar stays at the bottom.
    - **Space use:** no large empty bands at big sizes; nothing cramped or cut at the minimum size.
    - **Text:** Category titles and links wrap inside their column, as in Windows 7.

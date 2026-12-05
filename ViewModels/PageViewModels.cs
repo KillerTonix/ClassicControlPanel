@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Input;
 using ClassicControlPanel.Models;
+using ClassicControlPanel.Services;
 
 namespace ClassicControlPanel.ViewModels
 {
@@ -42,7 +43,8 @@ namespace ClassicControlPanel.ViewModels
         {
             Definition = def;
             OpenCommand = main.OpenCategoryCommand;
-            Links = def.Links.Select(l => new TaskLinkViewModel(l.Text, main.OpenTaskCommand, l, l.Admin)).ToList();
+            Links = def.Links.Where(l => CapabilityProbe.Check(l.When))
+                .Select(l => new TaskLinkViewModel(l.Text, main.OpenTaskCommand, l, l.Admin)).ToList();
         }
         public CategoryDefinition Definition { get; }
         public string Id => Definition.Id;
@@ -161,7 +163,7 @@ namespace ClassicControlPanel.ViewModels
             }).ToList();
 
         private static List<TaskLinkViewModel> Tasks(MainViewModel main, AppletDefinition applet) =>
-            applet.Tasks.Select(t => new TaskLinkViewModel(t.Text, main.OpenTaskCommand,
+            applet.Tasks.Where(t => CapabilityProbe.Check(t.When)).Select(t => new TaskLinkViewModel(t.Text, main.OpenTaskCommand,
                 new TaskLink { Text = t.Text, Applet = t.Applet ?? applet.Id, Section = t.Section, Admin = t.Admin }, t.Admin)).ToList();
 
         public string Title { get; }

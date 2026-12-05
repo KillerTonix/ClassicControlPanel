@@ -550,7 +550,11 @@ namespace UiFit
 
                 var content = sv.Content as FrameworkElement;
                 if (content == null || !content.IsVisible) continue;
-                bool meantToCenter = content.HorizontalAlignment == HorizontalAlignment.Center || !double.IsPositiveInfinity(content.MaxWidth);
+                // Center, or Stretch capped by MaxWidth (WPF centers that). Left/Right + MaxWidth is a deliberate
+                // left-aligned block, e.g. the Windows 7 icon views capped at 5 columns.
+                var ha = content.HorizontalAlignment;
+                bool meantToCenter = ha == HorizontalAlignment.Center ||
+                                     (ha == HorizontalAlignment.Stretch && !double.IsPositiveInfinity(content.MaxWidth));
                 if (!meantToCenter) continue;
                 var scp = all.OfType<ScrollContentPresenter>().FirstOrDefault(p => p.TemplatedParent == sv);
                 if (scp == null) continue;
@@ -913,7 +917,7 @@ namespace UiFit
             sb.AppendLine();
             sb.AppendLine("- CLIPPED / HIDDEN: controls and text must be fully visible or reachable by scrolling (inside list/grid cells: warning).");
             sb.AppendLine("- OVERLAP: controls and text blocks must not draw over each other (overlap > 2px both ways).");
-            sb.AppendLine("- NOT-CENTERED: page content blocks with MaxWidth or HorizontalAlignment=Center must be centered (tolerance 2.5px).");
+            sb.AppendLine("- NOT-CENTERED: page content blocks with HorizontalAlignment=Center, or Stretch with a MaxWidth, must be centered (tolerance 2.5px).");
             sb.AppendLine("- TRIMMED (warning): text cut with an ellipsis. H-SCROLLBAR (warning): page needs horizontal scrolling.");
             sb.AppendLine("- BINDING / EXCEPTION / MESSAGE-BOX: WPF binding errors, unhandled exceptions, message boxes while opening pages.");
             return sb.ToString();

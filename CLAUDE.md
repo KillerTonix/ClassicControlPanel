@@ -35,7 +35,7 @@ ClassicControlPanel/
 └── Views/
     ├── MainWindow.xaml              # Circular Back/Forward, Breadcrumb bar, Refresh, Search box
     ├── CategoryHomeView.xaml        # 8 Windows 7 categories + blue sub-task links
-    ├── IconGridView.xaml            # Column-major alphabetical Large (48px) & Small (16px) views
+    ├── IconGridView.xaml            # Row-major alphabetical Large (32px) & Small (16px) views
     ├── GenericSettingsView.xaml     # Auto-renders Registry checkboxes, radios, dropdowns, sliders
     └── CustomDialogs/               # Specialized UIs (Display, Mouse, Sound, Date/Time, System)
 ```
@@ -77,8 +77,12 @@ When running tasks in parallel or sequential agent pipelines, strictly enforce t
   * Replicate authentic Windows 7 Control Panel visual fidelity:
     * Top Aero navigation bar: circular blue Back/Forward buttons + dropdown, segmented Breadcrumb bar (`Control Panel ▸ All Control Panel Items`), adjacent Refresh button, and right-aligned `Search Control Panel` input.
     * Sub-header strip: `#003399` `"Adjust your computer's settings"` on the left; clickable `#0066CC` `"View by: Category / Large icons / Small icons ▾"` on the right.
-    * **Centered content block:** like the original, page content is a fixed-width block centered in the window (Category home ≈ 520px two-column grid; icon views size to their columns), with the header row aligned to that block rather than to the window edge. Pages with a left task pane keep the pane docked left and center the content column in the remaining space.
-    * **Column-major** vertical alphabetical flow in Small/Large Icons views with `#006600` dark-green applet labels and `#A8D8EB` border / `#F2F9FD`→`#DFF1FA` ice-blue hover highlight.
+    * **Category home = centered block:** a 700px block of two 350px columns centered in the window, with the header row aligned to that block. Pages with a left task pane keep the pane docked left and center the content column in the remaining space.
+    * **Icon views = left-aligned, row-major** (measured on Windows 7 SP1): the header row spans the window (title 17px from the left) with a `#D6E5F5` line under it, and only the items scroll. Items run alphabetically left→right, then down, wrapping to the window width, at most 5 columns. Large icons: 250×50 cells, 32px icon, 12pt label wrapping at ~188px. Small icons: 240×25 cells, 16px icon, 9pt label. Labels and category titles are `#006E12` green; `#A8D8EB` border / `#F2F9FD`→`#DFF1FA` ice-blue hover highlight.
+    * **Navigation bar is part of the frame** (like Windows 7 Explorer): the title bar draws no caption text or icon (`Win32Interop.HideCaptionTextAndIcon`); on Windows 7 Aero the glass is extended behind the bar, on Windows 7 Basic it is painted `GradientActiveCaption`/`GradientInactiveCaption`; Windows 8+ keeps the styled bar. 22px fields (address ~73% white, search white), 24px orbs; leftmost breadcrumbs collapse behind a « when they don't fit.
+    * **Category tiles** (measured, pixel-matched on Windows 7 SP1): links at a fixed 17px line height (18px with the 16px UAC shield); a tile shorter than its icon splits the spare height half above the title and half between title and links (`CategoryTextPanel`). Category icons are `imageres.dll` -195/-120/-196/-87/-88/-197/-144/-86 (identified by matching the real Windows 7 screen; same meaning on Windows 10).
+    * **Conditional links:** a task link may carry `"when"` (a `CapabilityProbe` expression), e.g. `MobilePC` ("Connect to a projector" only on laptops/tablets) or `MultiLanguage` ("Change display language" only on editions that can change it).
+    * **Header band:** below the navigation bar the Home and icon views have a pale `#F7FAFD`→white gradient (~54px); "View by:" is `#5A6779` and shares the title's baseline.
   * Build `GenericSettingsView.xaml` so any pure-Registry applet renders automatically from `catalog.json` without creating redundant XAML files.
   * Build dedicated dialogs in `Views/CustomDialogs/` only for applets requiring custom visuals (**Display**, **Mouse**, **Sound**, **Date & Time**, **System Overview**).
 * **Design fidelity mandate — keep the original Windows 7 UI style:**

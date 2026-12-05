@@ -3,45 +3,51 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:v="clr-namespace:ClassicControlPanel.Views">
     <!--
-        Windows 7 Category view: a fixed-width two-column block (≈ 2 × 260 px) centered in the window,
-        with the header row aligned to the same block. Titles and links wrap inside their column.
+        Windows 7 Category view (measured on Windows 7 SP1): a 700px block of two 350px columns centered
+        in the window, the header row aligned to the same block, on the pale band below the navigation bar.
+        Text starts 61px right of each 48px icon; titles are 12pt, links 9pt at a 17px pitch.
     -->
     <UserControl.Resources>
         <DataTemplate x:Key="CategoryTileTemplate">
-            <Grid Margin="0,0,12,14">
+            <Grid Margin="0,0,12,9">
                 <Grid.ColumnDefinitions>
                     <!-- Auto: IconItemButton adds 2px margin + 1px border around the 48px icon. -->
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <!-- -3px offsets that chrome so the icon sits at the column edge, top-aligned with the title. -->
-                <Button Style="{StaticResource IconItemButton}" Padding="0" VerticalAlignment="Top" Margin="-3,-1,0,0"
+                <!-- -3px offsets that chrome so the icon sits at the column edge, 4px below the tile top. It takes
+                     ~46px of layout height, which sets the height of short tiles (title + one link), as on Windows 7. -->
+                <Button Style="{StaticResource IconItemButton}" Padding="0" VerticalAlignment="Top" Margin="-3,1,0,-9"
                         Command="{Binding OpenCommand}" CommandParameter="{Binding Id}" ToolTip="{Binding Title}">
                     <v:AppletIcon IconSize="48" IconId="{Binding IconId}" IconSources="{Binding IconSources}"
                                   IconKey="{Binding IconKey}" Accent="{Binding Accent}" />
                 </Button>
-                <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                    <Button Style="{StaticResource CategoryTitleLink}" Content="{Binding Title}"
+                <!-- Spare height (short tiles) goes half above the title, half between title and links. -->
+                <v:CategoryTextPanel Grid.Column="1" Margin="10,0,0,0">
+                    <!-- -1px: the first link starts 23px below the title's cap top, as measured on Windows 7. -->
+                    <Button Style="{StaticResource CategoryTitleLink}" Content="{Binding Title}" Margin="0,0,0,-1"
                             Command="{Binding OpenCommand}" CommandParameter="{Binding Id}" />
                     <ItemsControl ItemsSource="{Binding Links}" ItemTemplate="{StaticResource CategoryLinkTemplate}"
-                                  Margin="0,1,0,0" Focusable="False" />
-                </StackPanel>
+                                  Focusable="False" />
+                </v:CategoryTextPanel>
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
-        <!-- Stretch + MaxWidth: WPF centers the block when the window is wider than MaxWidth. -->
-        <StackPanel MaxWidth="520" Margin="20,0,20,16">
-            <v:ViewByHeader />
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <ItemsControl ItemsSource="{Binding LeftColumn}" ItemTemplate="{StaticResource CategoryTileTemplate}" Focusable="False" />
-                <ItemsControl Grid.Column="1" ItemsSource="{Binding RightColumn}" ItemTemplate="{StaticResource CategoryTileTemplate}" Focusable="False" />
-            </Grid>
-        </StackPanel>
-    </ScrollViewer>
+    <Grid Background="{StaticResource Win7.PageBandBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <!-- Stretch + MaxWidth: WPF centers the block when the window is wider than MaxWidth. -->
+            <StackPanel MaxWidth="700" Margin="20,0,20,16">
+                <v:ViewByHeader Margin="0,19,12,30" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ItemsControl ItemsSource="{Binding LeftColumn}" ItemTemplate="{StaticResource CategoryTileTemplate}" Focusable="False" />
+                    <ItemsControl Grid.Column="1" ItemsSource="{Binding RightColumn}" ItemTemplate="{StaticResource CategoryTileTemplate}" Focusable="False" />
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

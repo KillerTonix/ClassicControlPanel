@@ -186,46 +186,37 @@ namespace ClassicControlPanel.Views
     }
 
     /// <summary>
-    /// Lays items out top-to-bottom, then left-to-right (column-major), like the Windows 7
-    /// "All Control Panel Items" view: rows = ceil(count / columns).
+    /// Vertical stack for a Windows 7 category tile (title, then links). When the tile is taller than the text
+    /// (the 48px icon sets its height), the spare space goes half above the title and half between the title
+    /// and the links, as measured on Windows 7 SP1 (e.g. "Programs" with its single link).
     /// </summary>
-    public class ColumnMajorPanel : Panel
+    public class CategoryTextPanel : Panel
     {
-        public static readonly DependencyProperty ItemWidthProperty = DependencyProperty.Register(
-            nameof(ItemWidth), typeof(double), typeof(ColumnMajorPanel),
-            new FrameworkPropertyMetadata(240.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
-
-        public static readonly DependencyProperty ItemHeightProperty = DependencyProperty.Register(
-            nameof(ItemHeight), typeof(double), typeof(ColumnMajorPanel),
-            new FrameworkPropertyMetadata(56.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
-
-        public double ItemWidth { get => (double)GetValue(ItemWidthProperty); set => SetValue(ItemWidthProperty, value); }
-        public double ItemHeight { get => (double)GetValue(ItemHeightProperty); set => SetValue(ItemHeightProperty, value); }
-
-        // Small epsilon so a width of exactly n * ItemWidth (our own desired size) yields n columns.
-        private int Columns(double width) =>
-            Math.Max(1, (int)Math.Floor(((double.IsInfinity(width) ? ItemWidth * 3 : width) + 0.5) / ItemWidth));
-
         protected override Size MeasureOverride(Size available)
         {
-            var itemSize = new Size(ItemWidth, ItemHeight);
-            foreach (UIElement child in InternalChildren) child.Measure(itemSize);
-            int count = InternalChildren.Count;
-            int cols = Math.Min(Columns(available.Width), Math.Max(1, count));
-            int rows = (int)Math.Ceiling(count / (double)cols);
-            // Report only the width the columns use, so the parent can center the grid.
-            return new Size(cols * ItemWidth, rows * ItemHeight);
+            double width = 0, height = 0;
+            foreach (UIElement child in InternalChildren)
+            {
+                child.Measure(new Size(available.Width, double.PositiveInfinity));
+                width = Math.Max(width, child.DesiredSize.Width);
+                height += child.DesiredSize.Height;
+            }
+            return new Size(width, height);
         }
 
         protected override Size ArrangeOverride(Size finalSize)
         {
-            int count = InternalChildren.Count;
-            int cols = Columns(finalSize.Width);
-            int rows = Math.Max(1, (int)Math.Ceiling(count / (double)cols));
-            for (int i = 0; i < count; i++)
+            double total = 0;
+            foreach (UIElement child in InternalChildren) total += child.DesiredSize.Height;
+            double extra = InternalChildren.Count > 1 ? Math.Max(0, finalSize.Height - total) : 0;
+            double half = Math.Floor(extra / 2); // odd leftovers go below, as on Windows 7
+            double y = half;
+            for (int i = 0; i < InternalChildren.Count; i++)
             {
-                int col = i / rows, row = i % rows;
-                InternalChildren[i].Arrange(new Rect(col * ItemWidth, row * ItemHeight, ItemWidth, ItemHeight));
+                var child = InternalChildren[i];
+                child.Arrange(new Rect(0, y, finalSize.Width, child.DesiredSize.Height));
+                y += child.DesiredSize.Height;
+                if (i == 0) y += half;
             }
             return finalSize;
         }

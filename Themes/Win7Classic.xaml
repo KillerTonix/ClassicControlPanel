@@ -14,7 +14,8 @@
     <SolidColorBrush x:Key="Win7.HeaderBrush" Color="#003399" />
     <SolidColorBrush x:Key="Win7.LinkBrush" Color="#0066CC" />
     <SolidColorBrush x:Key="Win7.LinkHoverBrush" Color="#3399FF" />
-    <SolidColorBrush x:Key="Win7.GreenBrush" Color="#006600" />
+    <!-- Measured on Windows 7 SP1 (category titles and icon-view labels). -->
+    <SolidColorBrush x:Key="Win7.GreenBrush" Color="#006E12" />
     <SolidColorBrush x:Key="Win7.GreenHoverBrush" Color="#1E8E1E" />
     <SolidColorBrush x:Key="Win7.TextBrush" Color="#1E1E1E" />
     <SolidColorBrush x:Key="Win7.GrayTextBrush" Color="#5A5A5A" />
@@ -22,6 +23,16 @@
     <SolidColorBrush x:Key="Win7.ErrorBrush" Color="#B03000" />
     <SolidColorBrush x:Key="Win7.ItemHoverBorderBrush" Color="#A8D8EB" />
     <SolidColorBrush x:Key="Win7.SeparatorBrush" Color="#D5DFE5" />
+    <!-- "View by:" label and the line under the header in the icon views (measured on Windows 7 SP1). -->
+    <SolidColorBrush x:Key="Win7.ViewByLabelBrush" Color="#5A6779" />
+    <SolidColorBrush x:Key="Win7.HeaderLineBrush" Color="#D6E5F5" />
+
+    <!-- Pale band below the navigation bar on the Control Panel home and icon views:
+         #F7FAFD fading to white over ~54px, as on Windows 7 (absolute, so it doesn't stretch with the page). -->
+    <LinearGradientBrush x:Key="Win7.PageBandBrush" StartPoint="0,0" EndPoint="0,54" MappingMode="Absolute">
+        <GradientStop Color="#F7FAFD" Offset="0" />
+        <GradientStop Color="#FFFFFF" Offset="1" />
+    </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="Win7.ItemHoverBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#F2F9FD" Offset="0" />
@@ -44,9 +55,12 @@
         <GradientStop Color="#FAFCFE" Offset="1" />
     </LinearGradientBrush>
 
+    <!-- Address bar and search box border, measured on Windows 7 SP1: dark top, #6E747B sides, light bottom. -->
     <LinearGradientBrush x:Key="Win7.BarBorderBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#8E9DB3" Offset="0" />
-        <GradientStop Color="#B9C7DA" Offset="1" />
+        <GradientStop Color="#53595E" Offset="0" />
+        <GradientStop Color="#6E747B" Offset="0.1" />
+        <GradientStop Color="#6E747B" Offset="0.9" />
+        <GradientStop Color="#A9B4BF" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="Win7.GlossBrush" StartPoint="0,0" EndPoint="0,1">
@@ -160,6 +174,7 @@
     <!-- Windows 7 category title: Segoe UI 12pt (16px), green, wraps inside its column. -->
     <Style x:Key="CategoryTitleLink" TargetType="Button" BasedOn="{StaticResource GreenLinkButton}">
         <Setter Property="FontSize" Value="16" />
+        <Setter Property="Padding" Value="0" />
     </Style>
 
     <Style x:Key="AppletTitleLink" TargetType="Button" BasedOn="{StaticResource GreenLinkButton}">
@@ -182,10 +197,12 @@
 
     <!-- Category-view task link: wraps inside its column; wrapped lines align with the text, not the shield. -->
     <DataTemplate x:Key="CategoryLinkTemplate">
-        <DockPanel Margin="0,0,0,1">
-            <Image DockPanel.Dock="Left" Source="{StaticResource UacShield}" Width="14" Height="14" Margin="0,1,3,0" VerticalAlignment="Top"
+        <!-- Measured on Windows 7 SP1: links sit at a fixed 17px pitch (18px with the 16px UAC shield).
+             A fixed LineHeight keeps that pitch whatever the installed Segoe UI version's line spacing is. -->
+        <DockPanel TextBlock.LineHeight="17" TextBlock.LineStackingStrategy="BlockLineHeight">
+            <Image DockPanel.Dock="Left" Source="{StaticResource UacShield}" Width="16" Height="16" Margin="0,4,1,-2" VerticalAlignment="Top"
                    Visibility="{Binding ShowShield, Converter={StaticResource BoolToVis}}" />
-            <Button Style="{StaticResource LinkButton}" Content="{Binding Text}"
+            <Button Style="{StaticResource LinkButton}" Content="{Binding Text}" Padding="0" VerticalAlignment="Top"
                     Command="{Binding Command}" CommandParameter="{Binding Parameter}" />
         </DockPanel>
     </DataTemplate>

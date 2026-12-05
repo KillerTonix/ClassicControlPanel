@@ -17,7 +17,7 @@ namespace ClassicControlPanel.Services
         {
             public int Major, Minor, Build;
             public string CsdVersion, ProductName, EditionId, DisplayVersion;
-            public bool S3, S4, S0ix, Lid, Battery, Ucpd, IsServer, Elevated;
+            public bool S3, S4, S0ix, Lid, Battery, Mobile, Ucpd, IsServer, Elevated;
         }
 
         public static int Major => _snapshot.Value.Major;
@@ -36,6 +36,20 @@ namespace ClassicControlPanel.Services
         public static bool SupportsModernStandby => _snapshot.Value.S0ix;
         public static bool HasLid => _snapshot.Value.Lid;
         public static bool HasBattery => _snapshot.Value.Battery;
+        /// <summary>Laptop or tablet: power platform role Mobile/Slate (a desktop on a UPS also has a "battery").</summary>
+        public static bool IsMobilePC => _snapshot.Value.Mobile;
+
+        /// <summary>
+        /// The edition can switch the display language. Windows 7: Ultimate and Enterprise only (Windows 7
+        /// shows "Change display language" only there). Windows 8 and later: every edition except
+        /// "Single Language" and "Country Specific".
+        /// </summary>
+        public static bool SupportsMultipleDisplayLanguages =>
+            IsWindows7
+                ? EditionId.StartsWith("Ultimate", StringComparison.OrdinalIgnoreCase) ||
+                  EditionId.StartsWith("Enterprise", StringComparison.OrdinalIgnoreCase)
+                : EditionId.IndexOf("SingleLanguage", StringComparison.OrdinalIgnoreCase) < 0 &&
+                  EditionId.IndexOf("CountrySpecific", StringComparison.OrdinalIgnoreCase) < 0;
         /// <summary>User Choice Protection Driver present and enabled (Windows 10/11, 2024+).</summary>
         public static bool IsUcpdActive => _snapshot.Value.Ucpd;
         public static bool IsServer => _snapshot.Value.IsServer;
@@ -108,6 +122,8 @@ namespace ClassicControlPanel.Services
                 case "Win10": d = "Windows 10 or later"; break;
                 case "Win11": d = "Windows 11"; break;
                 case "Battery": d = "a battery"; break;
+                case "MobilePC": d = "a laptop or tablet"; break;
+                case "MultiLanguage": d = "an edition that can change the display language"; break;
                 case "Lid": d = "a lid switch"; break;
                 case "S3": d = "S3 sleep"; break;
                 case "S4": d = "hibernation"; break;
@@ -131,6 +147,8 @@ namespace ClassicControlPanel.Services
                 case "Win10": return IsWindows10OrLater;
                 case "Win11": return IsWindows11;
                 case "Battery": return HasBattery;
+                case "MobilePC": return IsMobilePC;
+                case "MultiLanguage": return SupportsMultipleDisplayLanguages;
                 case "Lid": return HasLid;
                 case "S3": return SupportsS3;
                 case "S4": return SupportsHibernate;
@@ -211,6 +229,7 @@ namespace ClassicControlPanel.Services
             catch { }
 
             try { s.Battery = Win32Interop.HasBattery(); } catch { }
+            try { s.Mobile = Win32Interop.IsMobilePlatform(); } catch { }
             s.Ucpd = ProbeUcpd();
 
             try

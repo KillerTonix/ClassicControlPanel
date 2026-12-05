@@ -58,6 +58,25 @@ namespace ClassicControlPanel.Services
         [DllImport("user32.dll", SetLastError = true)]
         public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint flags);
 
+        // ---- Explorer-style frame (uxtheme / dwmapi, Vista+) ------------------------------------
+        public const int WTA_NONCLIENT = 1;
+        public const uint WTNCA_NODRAWCAPTION = 0x1, WTNCA_NODRAWICON = 0x2;
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct WTA_OPTIONS { public uint dwFlags; public uint dwMask; }
+
+        [DllImport("uxtheme.dll")]
+        public static extern int SetWindowThemeAttribute(IntPtr hwnd, int eAttribute, ref WTA_OPTIONS pvAttribute, uint cbAttribute);
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct MARGINS { public int cxLeftWidth, cxRightWidth, cyTopHeight, cyBottomHeight; }
+
+        [DllImport("dwmapi.dll")]
+        public static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS margins);
+
+        [DllImport("dwmapi.dll")]
+        public static extern int DwmIsCompositionEnabled(out bool enabled);
+
         [DllImport("user32.dll", EntryPoint = "SendMessageW")]
         public static extern IntPtr SendMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 
@@ -187,6 +206,10 @@ namespace ClassicControlPanel.Services
         [DllImport("powrprof.dll")]
         public static extern uint CallNtPowerInformation(int informationLevel, IntPtr inputBuffer, uint inputBufferLength,
             IntPtr outputBuffer, uint outputBufferLength);
+
+        /// <summary>POWER_PLATFORM_ROLE: 1 Desktop, 2 Mobile, 3 Workstation, ... 8 Slate (Vista+).</summary>
+        [DllImport("powrprof.dll")]
+        public static extern int PowerDeterminePlatformRole();
 
         [DllImport("powrprof.dll")]
         public static extern uint PowerGetActiveScheme(IntPtr userRootPowerKey, out IntPtr activePolicyGuid);
@@ -397,6 +420,48 @@ namespace ClassicControlPanel.Services
             NativeMethods.SendMessage(hwnd, NativeMethods.WM_SETICON, new IntPtr(1), IntPtr.Zero);
             NativeMethods.SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0,
                 NativeMethods.SWP_NOMOVE | NativeMethods.SWP_NOSIZE | NativeMethods.SWP_NOZORDER | NativeMethods.SWP_FRAMECHANGED);
+        }
+
+        public const int WM_DWMCOMPOSITIONCHANGED = 0x031E;
+        public const int WM_THEMECHANGED = 0x031A;
+
+        /// <summary>
+        /// Like Windows 7 Explorer windows: the title bar draws neither caption text nor icon. The title
+        /// still shows in the taskbar and Alt+Tab. No effect without visual styles (Classic theme).
+        /// </summary>
+        public static void HideCaptionTextAndIcon(IntPtr hwnd)
+        {
+            if (hwnd == IntPtr.Zero) return;
+            var options = new NativeMethods.WTA_OPTIONS
+            {
+                dwFlags = NativeMethods.WTNCA_NODRAWCAPTION | NativeMethods.WTNCA_NODRAWICON,
+                dwMask = NativeMethods.WTNCA_NODRAWCAPTION | NativeMethods.WTNCA_NODRAWICON
+            };
+            try
+            {
+                NativeMethods.SetWindowThemeAttribute(hwnd, NativeMethods.WTA_NONCLIENT, ref options,
+                    (uint)Marshal.SizeOf(typeof(NativeMethods.WTA_OPTIONS)));
+            }
+            catch (EntryPointNotFoundException) { }
+            catch (DllNotFoundException) { }
+        }
+
+        /// <summary>True when DWM desktop composition is on (Aero glass on Windows 7; always on Windows 8+).</summary>
+        public static bool IsCompositionEnabled()
+        {
+            try { return NativeMethods.DwmIsCompositionEnabled(out bool on) == 0 && on; }
+            catch (DllNotFoundException) { return false; }
+            catch (EntryPointNotFoundException) { return false; }
+        }
+
+        /// <summary>Extends the glass frame into the top of the client area (device pixels); 0 removes it.</summary>
+        public static bool ExtendFrameIntoClientArea(IntPtr hwnd, int topPixels)
+        {
+            if (hwnd == IntPtr.Zero) return false;
+            var margins = new NativeMethods.MARGINS { cyTopHeight = Math.Max(0, topPixels) };
+            try { return NativeMethods.DwmExtendFrameIntoClientArea(hwnd, ref margins) == 0; }
+            catch (DllNotFoundException) { return false; }
+            catch (EntryPointNotFoundException) { return false; }
         }
 
         /// <summary>Extracts an icon at the given pixel size. index &lt; 0 is a resource id, &gt;= 0 an ordinal.</summary>
@@ -623,6 +688,16 @@ namespace ClassicControlPanel.Services
         {
             if (!NativeMethods.GetSystemPowerStatus(out var status)) return false;
             return status.BatteryFlag != 128 && status.BatteryFlag != 255;
+        }
+
+        /// <summary>
+        /// True on laptops and tablets: the power platform role is Mobile (2) or Slate (8), which is what
+        /// Windows 7 uses to offer its mobility tasks (e.g. "Connect to a projector").
+        /// </summary>
+        public static bool IsMobilePlatform()
+        {
+            int role = NativeMethods.PowerDeterminePlatformRole();
+            return role == 2 || role == 8;
         }
 
         // ---- Power schemes -------------------------------------------------------------------------------
