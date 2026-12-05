@@ -5,7 +5,7 @@
     <!--
         Windows 7 Category view (measured on Windows 7 SP1): a 700px block of two 350px columns centered
         in the window, the header row aligned to the same block, on the pale band below the navigation bar.
-        Text starts 61px right of each 48px icon; titles are 12pt, links 9pt at a 17px pitch.
+        Icons start 2px inside the column, text 61px right of the column edge; titles are 12pt, links 9pt at a 17px pitch.
     -->
     <UserControl.Resources>
         <DataTemplate x:Key="CategoryTileTemplate">
@@ -15,15 +15,15 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <!-- -3px offsets that chrome so the icon sits at the column edge, 4px below the tile top. It takes
+                <!-- -1px: the icon sits 2px inside the column edge (x 452 on Windows 7), 4px below the tile top. It takes
                      ~46px of layout height, which sets the height of short tiles (title + one link), as on Windows 7. -->
-                <Button Style="{StaticResource IconItemButton}" Padding="0" VerticalAlignment="Top" Margin="-3,1,0,-9"
+                <Button Style="{StaticResource IconItemButton}" Padding="0" VerticalAlignment="Top" Margin="-1,1,0,-9"
                         Command="{Binding OpenCommand}" CommandParameter="{Binding Id}" ToolTip="{Binding Title}">
                     <v:AppletIcon IconSize="48" IconId="{Binding IconId}" IconSources="{Binding IconSources}"
                                   IconKey="{Binding IconKey}" Accent="{Binding Accent}" />
                 </Button>
                 <!-- Spare height (short tiles) goes half above the title, half between title and links. -->
-                <v:CategoryTextPanel Grid.Column="1" Margin="10,0,0,0">
+                <v:CategoryTextPanel Grid.Column="1" Margin="8,0,0,0">
                     <!-- -1px: the first link starts 23px below the title's cap top, as measured on Windows 7. -->
                     <Button Style="{StaticResource CategoryTitleLink}" Content="{Binding Title}" Margin="0,0,0,-1"
                             Command="{Binding OpenCommand}" CommandParameter="{Binding Id}" />
@@ -38,7 +38,7 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
             <!-- Stretch + MaxWidth: WPF centers the block when the window is wider than MaxWidth. -->
             <StackPanel MaxWidth="700" Margin="20,0,20,16">
-                <v:ViewByHeader Margin="0,19,12,30" />
+                <v:ViewByHeader Margin="0,19,14,30" />
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />

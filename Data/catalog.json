@@ -96,8 +96,8 @@
           { "text": "Choose a power plan", "section": "Preferred plan" } ] },
         { "applet": "display", "links": [
           { "text": "Make text and other items larger or smaller", "section": "Text size" },
-          { "text": "Adjust screen resolution" },
-          { "text": "Connect to an external display" },
+          { "text": "Adjust screen resolution", "section": "resolution" },
+          { "text": "Connect to an external display", "section": "resolution" },
           { "text": "How to correct monitor flicker (refresh rate)" } ] }
       ]
     },
@@ -149,7 +149,7 @@
       "links": [
         { "text": "Change the theme", "applet": "personalization" },
         { "text": "Change desktop background", "applet": "personalization", "section": "Desktop Background" },
-        { "text": "Adjust screen resolution", "applet": "display" }
+        { "text": "Adjust screen resolution", "applet": "display", "section": "resolution" }
       ],
       "page": [
         { "applet": "personalization", "links": [
@@ -159,8 +159,8 @@
           { "text": "Change screen saver", "section": "Screen Saver" } ] },
         { "applet": "display", "links": [
           { "text": "Make text and other items larger or smaller", "section": "Text size" },
-          { "text": "Adjust screen resolution" },
-          { "text": "Connect to an external display" } ] },
+          { "text": "Adjust screen resolution", "section": "resolution" },
+          { "text": "Connect to an external display", "section": "resolution" } ] },
         { "applet": "desktop_gadgets", "links": [
           { "text": "Add gadgets to the desktop" },
           { "text": "Get more gadgets online" },
@@ -379,10 +379,11 @@
       "keywords": [ "resolution", "screen", "monitor", "dpi", "text size", "cleartype", "refresh rate", "orientation" ],
       "tasks": [
         { "text": "Make text and other items larger or smaller", "applet": "display" },
-        { "text": "Adjust screen resolution", "applet": "display" },
-        { "text": "Connect to an external display", "applet": "display" }
+        { "text": "Adjust screen resolution", "applet": "display", "section": "resolution" },
+        { "text": "Connect to an external display", "applet": "display", "section": "resolution" }
       ],
-      "see_also": [ "personalization", "fonts" ]
+      "subpages": [ { "id": "resolution", "title": "Screen Resolution" } ],
+      "see_also": [ "personalization", "devices_printers" ]
     },
     {
       "id": "ease_of_access", "icon_sources": [ "res:imageres.dll,-86", "clsid:{D555645E-D4F8-4c29-A827-D93C859C4F2A}" ], 

@@ -478,6 +478,8 @@ namespace ClassicControlPanel.Services
         public string AdapterName { get; set; }
         public string MonitorName { get; set; }
         public bool IsPrimary { get; set; }
+        /// <summary>The driver accepts a rotated mode (Windows 7 shows "Orientation" only then).</summary>
+        public bool SupportsRotation { get; set; }
         public DisplayMode Current { get; set; }
         public List<DisplayMode> Modes { get; set; } = new List<DisplayMode>();
     }
@@ -1030,7 +1032,16 @@ namespace ClassicControlPanel.Services
                     if (!NativeMethods.EnumDisplaySettingsEx(dd.DeviceName, m, ref mode, 0)) break;
                     info.Modes.Add(ToMode(mode));
                 }
-                if (info.Current != null) result.Add(info);
+                if (info.Current != null)
+                {
+                    var rotated = new DisplayMode
+                    {
+                        Width = info.Current.Height, Height = info.Current.Width, BitsPerPixel = info.Current.BitsPerPixel,
+                        Frequency = info.Current.Frequency, Orientation = info.Current.Orientation == 0 ? 1 : 0
+                    };
+                    try { info.SupportsRotation = TestDisplayMode(dd.DeviceName, rotated) == 0; } catch { info.SupportsRotation = false; }
+                    result.Add(info);
+                }
             }
             return result;
         }

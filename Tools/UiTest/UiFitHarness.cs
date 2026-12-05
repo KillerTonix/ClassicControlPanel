@@ -360,6 +360,19 @@ namespace UiFit
                     WaitMs = id == "system" || id == "programs_features" ? 4500 : 2500,
                     Sizes = _o.Full || allSizes.Contains(id) ? null : extremes
                 });
+                // Sub-pages (Display ▸ Screen Resolution) are views of their own: "applet:display/resolution".
+                if (a.SubPages != null)
+                    foreach (var sub in a.SubPages)
+                    {
+                        string section = sub.Id;
+                        views.Add(new ViewSpec
+                        {
+                            Name = "applet:" + id + "/" + section,
+                            Open = () => vm.OpenApplet(id, section),
+                            WaitMs = 2500,
+                            Sizes = _o.Full || allSizes.Contains(id) ? null : extremes
+                        });
+                    }
             }
             return views;
         }

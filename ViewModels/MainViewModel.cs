@@ -16,18 +16,37 @@ namespace ClassicControlPanel.ViewModels
 
     public enum NavKind { Home, AllItems, Category, Applet, Search }
 
+    /// <summary>The icon at the left of the address bar: like Explorer, the current location's own icon.</summary>
+    public sealed class LocationIcon
+    {
+        public static readonly LocationIcon ControlPanel = new LocationIcon("controlpanel",
+            new[] { "clsid:{21EC2020-3AEA-1069-A2DD-08002B30309D}", "res:imageres.dll,-27" }, "computer", "#3A72C0");
+
+        public LocationIcon(string iconId, IList<string> iconSources, string iconKey, string accent)
+        {
+            IconId = iconId; IconSources = iconSources; IconKey = iconKey; Accent = accent;
+        }
+        public string IconId { get; }
+        public IList<string> IconSources { get; }
+        public string IconKey { get; }
+        public string Accent { get; }
+    }
+
     public sealed class NavEntry
     {
-        public NavEntry(NavKind kind, string key, string title)
+        public NavEntry(NavKind kind, string key, string title, string section = null)
         {
-            Kind = kind; Key = key; Title = title;
+            Kind = kind; Key = key; Title = title; Section = section;
         }
         public NavKind Kind { get; }
         public string Key { get; }
         public string Title { get; }
+        /// <summary>An applet's sub-page (see AppletDefinition.SubPages), or null for its own page.</summary>
+        public string Section { get; }
 
         public bool SameAs(NavEntry other) =>
-            other != null && other.Kind == Kind && string.Equals(other.Key, Key, StringComparison.OrdinalIgnoreCase);
+            other != null && other.Kind == Kind && string.Equals(other.Key, Key, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(other.Section, Section, StringComparison.OrdinalIgnoreCase);
 
         public override string ToString() => Title;
     }
@@ -232,7 +251,7 @@ namespace ClassicControlPanel.ViewModels
             (CurrentPage as DialogViewModelBase)?.Detach();
             CurrentPage = BuildPage(entry);
             RebuildBreadcrumbs();
-            RaiseAll(nameof(Current), nameof(WindowTitle), nameof(ShowViewByStrip), nameof(RecentPages));
+            RaiseAll(nameof(Current), nameof(WindowTitle), nameof(ShowViewByStrip), nameof(RecentPages), nameof(AddressIcon));
             CommandManager.InvalidateRequerySuggested();
         }
 
@@ -256,7 +275,7 @@ namespace ClassicControlPanel.ViewModels
                     if (def.IsCustom)
                     {
                         DialogViewModelBase page = null;
-                        if (def.CustomView == "Display") page = new DisplayViewModel(this, def);
+                        if (def.CustomView == "Display") page = new DisplayViewModel(this, def, entry.Section);
                         else if (def.CustomView == "System") page = new SystemViewModel(this, def);
                         if (page != null) { page.Reload(); return page; }
                     }
@@ -289,7 +308,8 @@ namespace ClassicControlPanel.ViewModels
                 dialog.Detach();
                 return;
             }
-            Navigate(new NavEntry(NavKind.Applet, def.Id, def.Name));
+            var sub = def.SubPages?.FirstOrDefault(p => string.Equals(p.Id, section, StringComparison.OrdinalIgnoreCase));
+            Navigate(sub != null ? new NavEntry(NavKind.Applet, def.Id, sub.Title, sub.Id) : new NavEntry(NavKind.Applet, def.Id, def.Name));
         }
 
         public void OpenCategory(string id)
@@ -401,9 +421,37 @@ namespace ClassicControlPanel.ViewModels
                         Breadcrumbs.Add(CategorySegment(def.PrimaryCategory));
                     else
                         Breadcrumbs.Add(AllItemsSegment());
+                    if (def != null && _current.Section != null)
+                    {
+                        // Sub-page: the applet's own page comes first (Display ▸ Screen Resolution).
+                        var subs = (def.SubPages ?? new List<SubPageDefinition>())
+                            .Select(p => new NavEntry(NavKind.Applet, def.Id, p.Title, p.Id)).ToList();
+                        Breadcrumbs.Add(new BreadcrumbSegment(def.Name, new NavEntry(NavKind.Applet, def.Id, def.Name), subs));
+                    }
                     Breadcrumbs.Add(new BreadcrumbSegment(_current.Title, _current, null));
                     break;
                 }
+            }
+        }
+
+        /// <summary>Category pages and applets show their own icon; Home, All Items and search show Control Panel's.</summary>
+        public LocationIcon AddressIcon
+        {
+            get
+            {
+                if (_current == null) return LocationIcon.ControlPanel;
+                if (_current.Kind == NavKind.Category)
+                {
+                    var category = Catalog.FindCategory(_current.Key);
+                    if (category != null)
+                        return new LocationIcon("category." + category.Id, category.IconSources, category.Icon, category.Accent);
+                }
+                if (_current.Kind == NavKind.Applet)
+                {
+                    var applet = Catalog.FindApplet(_current.Key);
+                    if (applet != null) return new LocationIcon(applet.Id, applet.IconSources, applet.Icon, applet.Accent);
+                }
+                return LocationIcon.ControlPanel;
             }
         }
 

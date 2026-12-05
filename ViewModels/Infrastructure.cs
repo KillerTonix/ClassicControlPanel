@@ -115,6 +115,10 @@ namespace ClassicControlPanel.ViewModels
         /// <summary>Shows "Keep these display settings?" with a 15-second auto-revert. Returns true to keep.</summary>
         public static Func<bool> ConfirmDisplaySettings = () => true;
 
+        /// <summary>Shows each monitor's number over it for a few seconds (Screen Resolution ▸ Identify).
+        /// Bounds are in device pixels: number, x, y, width, height.</summary>
+        public static Action<IList<int[]>> IdentifyMonitors = _ => { };
+
         /// <summary>(filter, initialPath) → selected path or null.</summary>
         public static Func<string, string, string> BrowseFile = (_, __) => null;
 

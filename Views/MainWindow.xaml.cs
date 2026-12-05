@@ -171,6 +171,28 @@ namespace ClassicControlPanel.Views
             menu.IsOpen = true;
         }
 
+        /// <summary>
+        /// The chevron after the address-bar icon: like Explorer, it lists the crumbs hidden behind the «,
+        /// then the top-level location.
+        /// </summary>
+        private void RootChevron_Click(object sender, RoutedEventArgs e)
+        {
+            var vm = ViewModel;
+            if (vm == null) return;
+            var menu = new ContextMenu { PlacementTarget = RootChevron, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+            var gen = Breadcrumb.ItemContainerGenerator;
+            for (int i = 0; i < Breadcrumb.Items.Count; i++)
+            {
+                if (!(gen.ContainerFromIndex(i) is UIElement c) || c.Visibility == Visibility.Visible) continue;
+                if (Breadcrumb.Items[i] is BreadcrumbSegment hidden)
+                    menu.Items.Add(new MenuItem { Header = hidden.Title, Command = vm.NavigateCommand, CommandParameter = hidden.Target });
+            }
+            if (menu.Items.Count > 0) menu.Items.Add(new Separator());
+            if (Breadcrumb.Items.Count > 0 && Breadcrumb.Items[0] is BreadcrumbSegment root)
+                menu.Items.Add(new MenuItem { Header = root.Title, Command = vm.NavigateCommand, CommandParameter = root.Target });
+            menu.IsOpen = true;
+        }
+
         private void RecentPages_Click(object sender, RoutedEventArgs e)
         {
             var vm = ViewModel;

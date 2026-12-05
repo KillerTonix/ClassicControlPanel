@@ -62,9 +62,107 @@
     <!-- Address bar and search box border, measured on Windows 7 SP1: dark top, #6E747B sides, light bottom. -->
     <LinearGradientBrush x:Key="Win7.BarBorderBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#53595E" Offset="0" />
-        <GradientStop Color="#6E747B" Offset="0.1" />
-        <GradientStop Color="#6E747B" Offset="0.9" />
+        <GradientStop Color="#53595E" Offset="0.04" />
+        <GradientStop Color="#6E747B" Offset="0.041" />
+        <GradientStop Color="#6E747B" Offset="0.959" />
+        <GradientStop Color="#A9B4BF" Offset="0.96" />
         <GradientStop Color="#A9B4BF" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Fields on the navigation bar (measured, Windows 7 Basic): a 1px white glow outside the border, a 1px
+         white highlight inside it, and a ~73% white fill (#ECF2F9 over the frame color). -->
+    <SolidColorBrush x:Key="Win7.BarFieldGlowBrush" Color="#66FFFFFF" />
+    <SolidColorBrush x:Key="Win7.BarFieldHighlightBrush" Color="#E8FFFFFF" />
+    <SolidColorBrush x:Key="Win7.BarFieldBrush" Color="#BAFFFFFF" />
+
+    <!-- Travel band: the capsule behind the Back/Forward orbs (x 1-56, y 27-50 on Windows 7). -->
+    <LinearGradientBrush x:Key="Win7.TravelBandBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#8FA1B5" Offset="0" />
+        <GradientStop Color="#97AABF" Offset="0.04" />
+        <GradientStop Color="#A8BED5" Offset="0.09" />
+        <GradientStop Color="#AEC4DB" Offset="0.45" />
+        <GradientStop Color="#B8CDE4" Offset="0.74" />
+        <GradientStop Color="#BCD2E8" Offset="0.87" />
+        <GradientStop Color="#C6D9ED" Offset="0.91" />
+        <GradientStop Color="#CCDDF0" Offset="0.96" />
+        <GradientStop Color="#BDD4EB" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Back/Forward orb glass, sampled row by row from the 25px Windows 7 orb. -->
+    <LinearGradientBrush x:Key="Win7.OrbBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#C4CFE8" Offset="0.04" />
+        <GradientStop Color="#D2DCEE" Offset="0.08" />
+        <GradientStop Color="#A6B2D9" Offset="0.13" />
+        <GradientStop Color="#6E89C3" Offset="0.21" />
+        <GradientStop Color="#5179BB" Offset="0.29" />
+        <GradientStop Color="#4277BB" Offset="0.42" />
+        <GradientStop Color="#2F62AB" Offset="0.46" />
+        <GradientStop Color="#0B2C8A" Offset="0.5" />
+        <GradientStop Color="#011963" Offset="0.54" />
+        <GradientStop Color="#013680" Offset="0.62" />
+        <GradientStop Color="#0150A0" Offset="0.67" />
+        <GradientStop Color="#0166B8" Offset="0.71" />
+        <GradientStop Color="#0387DE" Offset="0.75" />
+        <GradientStop Color="#1BA2EE" Offset="0.79" />
+        <GradientStop Color="#34BDF7" Offset="0.83" />
+        <GradientStop Color="#5ADDFF" Offset="0.875" />
+        <GradientStop Color="#8CF6FF" Offset="0.92" />
+        <GradientStop Color="#4F8FCB" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Win7.OrbRimBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#4B659E" Offset="0" />
+        <GradientStop Color="#3B5FA8" Offset="0.3" />
+        <GradientStop Color="#0A2470" Offset="0.5" />
+        <GradientStop Color="#12307A" Offset="0.8" />
+        <GradientStop Color="#202D50" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Win7.OrbHoverBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#DCE6F6" Offset="0.06" />
+        <GradientStop Color="#9DB8E6" Offset="0.17" />
+        <GradientStop Color="#6A9BDA" Offset="0.33" />
+        <GradientStop Color="#3F86D6" Offset="0.46" />
+        <GradientStop Color="#0F4FB8" Offset="0.5" />
+        <GradientStop Color="#0A3F98" Offset="0.56" />
+        <GradientStop Color="#0A6CCB" Offset="0.69" />
+        <GradientStop Color="#1BB0F7" Offset="0.8" />
+        <GradientStop Color="#7EF3FF" Offset="0.9" />
+        <GradientStop Color="#B5FFFF" Offset="0.95" />
+        <GradientStop Color="#5AA4DF" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Win7.OrbPressedBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#8FA2CF" Offset="0.06" />
+        <GradientStop Color="#3E5EA6" Offset="0.3" />
+        <GradientStop Color="#082677" Offset="0.5" />
+        <GradientStop Color="#01154F" Offset="0.56" />
+        <GradientStop Color="#0156A8" Offset="0.75" />
+        <GradientStop Color="#2CB4EE" Offset="0.92" />
+        <GradientStop Color="#2F6FAE" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Win7.OrbDisabledBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#DEE6E9" Offset="0.04" />
+        <GradientStop Color="#F4F7FA" Offset="0.08" />
+        <GradientStop Color="#EBF0F5" Offset="0.125" />
+        <GradientStop Color="#E3EAF2" Offset="0.17" />
+        <GradientStop Color="#DAE4EE" Offset="0.25" />
+        <GradientStop Color="#CFDFEB" Offset="0.33" />
+        <GradientStop Color="#C7DCE9" Offset="0.42" />
+        <GradientStop Color="#C2D7E9" Offset="0.46" />
+        <GradientStop Color="#ADC2D8" Offset="0.5" />
+        <GradientStop Color="#AFC4DB" Offset="0.58" />
+        <GradientStop Color="#B1C7DD" Offset="0.67" />
+        <GradientStop Color="#B6CBE1" Offset="0.75" />
+        <GradientStop Color="#B9CFE5" Offset="0.83" />
+        <GradientStop Color="#BBD1E7" Offset="0.875" />
+        <GradientStop Color="#D0DEEF" Offset="0.92" />
+        <GradientStop Color="#C9D7E6" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Win7.OrbDisabledRimBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#8C9EB1" Offset="0" />
+        <GradientStop Color="#8A9DAE" Offset="0.25" />
+        <GradientStop Color="#6B7E98" Offset="0.5" />
+        <GradientStop Color="#4B5569" Offset="0.75" />
+        <GradientStop Color="#323947" Offset="0.92" />
+        <GradientStop Color="#383E4D" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="Win7.GlossBrush" StartPoint="0,0" EndPoint="0,1">
@@ -196,7 +294,7 @@
     <!-- Task link with optional UAC shield (DataContext = TaskLinkViewModel). -->
     <DataTemplate x:Key="TaskLinkTemplate">
         <StackPanel Orientation="Horizontal" Margin="0,1,14,1">
-            <Image Source="{StaticResource UacShield}" Width="14" Height="14" Margin="0,0,3,0" VerticalAlignment="Center"
+            <Image Source="{DynamicResource UacShield}" Width="14" Height="14" Margin="0,0,3,0" VerticalAlignment="Center"
                    Visibility="{Binding ShowShield, Converter={StaticResource BoolToVis}}" />
             <Button Style="{StaticResource LinkButton}" Content="{Binding Text}"
                     Command="{Binding Command}" CommandParameter="{Binding Parameter}" />
@@ -208,7 +306,7 @@
         <!-- Measured on Windows 7 SP1: links sit at a fixed 17px pitch (18px with the 16px UAC shield).
              A fixed LineHeight keeps that pitch whatever the installed Segoe UI version's line spacing is. -->
         <DockPanel TextBlock.LineHeight="17" TextBlock.LineStackingStrategy="BlockLineHeight">
-            <Image DockPanel.Dock="Left" Source="{StaticResource UacShield}" Width="16" Height="16" Margin="0,4,1,-2" VerticalAlignment="Top"
+            <Image DockPanel.Dock="Left" Source="{DynamicResource UacShield}" Width="16" Height="16" Margin="-2,2,2,0" VerticalAlignment="Top"
                    Visibility="{Binding ShowShield, Converter={StaticResource BoolToVis}}" />
             <Button Style="{StaticResource LinkButton}" Content="{Binding Text}" Padding="0" VerticalAlignment="Top"
                     Command="{Binding Command}" CommandParameter="{Binding Parameter}" />
@@ -218,7 +316,7 @@
     <!-- Left pane task: the UAC shield hangs in the pane's left margin so every label starts at the same x. -->
     <DataTemplate x:Key="LeftPaneTaskTemplate">
         <DockPanel>
-            <Image DockPanel.Dock="Left" Source="{StaticResource UacShield}" Width="16" Height="16" Margin="-22,3,6,-4" VerticalAlignment="Top"
+            <Image DockPanel.Dock="Left" Source="{DynamicResource UacShield}" Width="16" Height="16" Margin="-22,3,6,-4" VerticalAlignment="Top"
                    Visibility="{Binding ShowShield, Converter={StaticResource BoolToVis}}" />
             <Button Style="{StaticResource LeftPaneLink}" Content="{Binding Text}"
                     Command="{Binding Command}" CommandParameter="{Binding Parameter}" />
@@ -226,14 +324,27 @@
     </DataTemplate>
 
     <!-- Category-page task link: links flow along the line with a thin bar after each one but the last, and wrap
-         (measured on Windows 7 SP1: ~10px either side of a 1x14px #CFCFCF bar, 17px lines, 18px with the shield). -->
+         (measured on Windows 7 SP1: 11px before and 10px after a 1x14px #CFCFCF bar, 17px lines, 18px with the shield;
+         the shield hangs 2px left of the link's slot). -->
     <DataTemplate x:Key="CategoryPageLinkTemplate">
         <!-- DockPanel, not a horizontal StackPanel: a link longer than the line still wraps in a narrow window. -->
         <DockPanel TextBlock.LineHeight="17" TextBlock.LineStackingStrategy="BlockLineHeight">
-            <Image DockPanel.Dock="Left" Source="{StaticResource UacShield}" Width="16" Height="16" Margin="0,1,1,1" VerticalAlignment="Top"
+            <Image DockPanel.Dock="Left" Source="{DynamicResource UacShield}" Width="16" Height="16" Margin="-2,2,2,0" VerticalAlignment="Top"
                    Visibility="{Binding ShowShield, Converter={StaticResource BoolToVis}}" />
-            <Rectangle DockPanel.Dock="Right" Width="1" Height="14" Margin="10,1,10,0" VerticalAlignment="Top" Fill="{StaticResource Win7.TaskSeparatorBrush}"
-                       Visibility="{Binding HasSeparator, Converter={StaticResource BoolToVis}}" />
+            <!-- After a shielded (18px) link the bar sits 1px lower, centered on the taller item. -->
+            <Rectangle DockPanel.Dock="Right" Width="1" Height="14" VerticalAlignment="Top" Fill="{StaticResource Win7.TaskSeparatorBrush}"
+                       Visibility="{Binding HasSeparator, Converter={StaticResource BoolToVis}}">
+                <Rectangle.Style>
+                    <Style TargetType="Rectangle">
+                        <Setter Property="Margin" Value="11,2,10,0" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ShowShield}" Value="True">
+                                <Setter Property="Margin" Value="11,3,10,0" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Rectangle.Style>
+            </Rectangle>
             <Button Style="{StaticResource LinkButton}" Content="{Binding Text}" Padding="0" VerticalAlignment="Top"
                     Command="{Binding Command}" CommandParameter="{Binding Parameter}" />
         </DockPanel>
@@ -242,55 +353,74 @@
     <!-- ================================================================================
          Navigation bar
          ================================================================================ -->
-    <Style x:Key="NavCircleButton" TargetType="Button">
-        <Setter Property="Width" Value="27" />
-        <Setter Property="Height" Value="27" />
+    <!-- Back / Forward orb, 25px, drawn after the Windows 7 Explorer travel buttons. Tag="Forward" mirrors the arrow. -->
+    <Style x:Key="NavOrbButton" TargetType="Button">
+        <Setter Property="Width" Value="25" />
+        <Setter Property="Height" Value="25" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="SnapsToDevicePixels" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Grid>
-                        <Ellipse x:Name="Halo" Fill="#40FFFFFF" Margin="-1" />
-                        <Ellipse x:Name="Orb" Stroke="#FF1C4A8C" StrokeThickness="1">
+                    <Grid Background="Transparent">
+                        <Ellipse x:Name="Body" Fill="{StaticResource Win7.OrbBrush}" Stroke="{StaticResource Win7.OrbRimBrush}" StrokeThickness="1" />
+                        <!-- Rim shading: the glass darkens toward its edge. -->
+                        <Ellipse x:Name="Shade" Margin="1" IsHitTestVisible="False">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush>
+                                    <GradientStop Color="#00001040" Offset="0.72" />
+                                    <GradientStop Color="#28001040" Offset="1" />
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <!-- Top gloss: the pale band across the upper rows of the glass. -->
+                        <Ellipse x:Name="Gloss" Margin="4,1.5,4,12.5" IsHitTestVisible="False">
                             <Ellipse.Fill>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                    <GradientStop x:Name="Top" Color="#FF8CB8EE" Offset="0" />
-                                    <GradientStop Color="#FF3B78CF" Offset="0.5" />
-                                    <GradientStop Color="#FF1D52A8" Offset="0.51" />
-                                    <GradientStop Color="#FF2F6FC9" Offset="1" />
+                                    <GradientStop Color="#A0FFFFFF" Offset="0" />
+                                    <GradientStop Color="#30FFFFFF" Offset="0.6" />
+                                    <GradientStop Color="#00FFFFFF" Offset="1" />
                                 </LinearGradientBrush>
                             </Ellipse.Fill>
                         </Ellipse>
-                        <Ellipse Margin="3,1.5,3,12" Fill="{StaticResource Win7.GlossBrush}" IsHitTestVisible="False" />
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Canvas x:Name="Glyph" Width="25" Height="25" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
+                            <Path x:Name="Arrow" Data="M5.4,12.5 L13,5.1 L13,11 L19.2,11 L19.2,14 L13,14 L13,19.9 Z">
+                                <Path.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#FFFFFF" Offset="0" />
+                                        <GradientStop Color="#FFFFFF" Offset="0.58" />
+                                        <GradientStop Color="#EDEDED" Offset="0.64" />
+                                        <GradientStop Color="#C2C2C2" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Path.Fill>
+                            </Path>
+                        </Canvas>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Orb" Property="Fill">
-                                <Setter.Value>
-                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                        <GradientStop Color="#FFA9D0FF" Offset="0" />
-                                        <GradientStop Color="#FF4D92EC" Offset="0.5" />
-                                        <GradientStop Color="#FF2569CE" Offset="0.51" />
-                                        <GradientStop Color="#FF4C93F0" Offset="1" />
-                                    </LinearGradientBrush>
-                                </Setter.Value>
+                        <Trigger Property="Tag" Value="Forward">
+                            <Setter TargetName="Glyph" Property="RenderTransform">
+                                <Setter.Value><ScaleTransform ScaleX="-1" /></Setter.Value>
                             </Setter>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Body" Property="Fill" Value="{StaticResource Win7.OrbHoverBrush}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Orb" Property="Fill" Value="#FF1A4A96" />
+                            <Setter TargetName="Body" Property="Fill" Value="{StaticResource Win7.OrbPressedBrush}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Orb" Property="Fill">
+                            <Setter TargetName="Body" Property="Fill" Value="{StaticResource Win7.OrbDisabledBrush}" />
+                            <Setter TargetName="Body" Property="Stroke" Value="{StaticResource Win7.OrbDisabledRimBrush}" />
+                            <Setter TargetName="Shade" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Gloss" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Arrow" Property="Fill">
                                 <Setter.Value>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                        <GradientStop Color="#FFF0F3F7" Offset="0" />
-                                        <GradientStop Color="#FFD3DBE5" Offset="1" />
+                                        <GradientStop Color="#70FFFFFF" Offset="0" />
+                                        <GradientStop Color="#42FFFFFF" Offset="1" />
                                     </LinearGradientBrush>
                                 </Setter.Value>
                             </Setter>
-                            <Setter TargetName="Orb" Property="Stroke" Value="#FFA3AFBD" />
-                            <Setter Property="Opacity" Value="0.85" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -301,13 +431,16 @@
     <Style x:Key="FlatBarButton" TargetType="Button">
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Padding" Value="4,0" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Foreground" Value="{StaticResource Win7.TextBrush}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="2"
+                    <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2"
                             Padding="{TemplateBinding Padding}">
-                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -331,12 +464,15 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TextBox">
-                    <Border x:Name="Bd" Background="White" BorderBrush="{StaticResource Win7.BarBorderBrush}" BorderThickness="1" CornerRadius="1">
-                        <Grid>
-                            <TextBlock x:Name="Placeholder" Text="{TemplateBinding Tag}" FontStyle="Italic" Foreground="#8A8A8A"
-                                       Margin="6,0,26,0" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed" />
-                            <ScrollViewer x:Name="PART_ContentHost" Margin="3,0,24,0" VerticalAlignment="Center" />
-                        </Grid>
+                    <Border x:Name="Bd" BorderBrush="{StaticResource Win7.BarBorderBrush}" BorderThickness="1">
+                        <Border x:Name="Field" Background="{StaticResource Win7.BarFieldBrush}"
+                                BorderBrush="{StaticResource Win7.BarFieldHighlightBrush}" BorderThickness="1">
+                            <Grid>
+                                <TextBlock x:Name="Placeholder" Text="{TemplateBinding Tag}" FontStyle="Italic" Foreground="#6D6D6D"
+                                           Margin="8,0,24,0" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed" />
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="5,0,22,0" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
                     </Border>
                     <ControlTemplate.Triggers>
                         <MultiTrigger>
@@ -347,10 +483,10 @@
                             <Setter TargetName="Placeholder" Property="Visibility" Value="Visible" />
                         </MultiTrigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#3D7BAD" />
+                            <Setter TargetName="Field" Property="Background" Value="White" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#3D7BAD" />
+                            <Setter TargetName="Field" Property="Background" Value="White" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -506,7 +642,7 @@
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
-                        <Image Source="{StaticResource UacShield}" Width="13" Height="13" Margin="0,0,2,0"
+                        <Image Source="{DynamicResource UacShield}" Width="13" Height="13" Margin="0,0,2,0"
                                Visibility="{Binding RequiresAdmin, Converter={StaticResource BoolToVis}}" />
                         <Button Style="{StaticResource LinkButton}" Content="{Binding Label}" CommandParameter="{Binding}"
                                 Command="{Binding DataContext.RowActionCommand, RelativeSource={RelativeSource AncestorType=ListView}}" />

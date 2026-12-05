@@ -164,7 +164,8 @@ namespace ClassicControlPanel.ViewModels
         private bool _isSelected;
         public DisplayDeviceInfo Info { get; set; }
         public int Number { get; set; }
-        public string Label => Number + ". " + Info.MonitorName + (Info.IsPrimary ? " (main display)" : string.Empty);
+        /// <summary>Windows 7: "1. Generic Non-PnP Monitor".</summary>
+        public string Label => Number + ". " + Info.MonitorName;
         public double Left { get; set; }
         public double Top { get; set; }
         public double Width { get; set; }
@@ -191,37 +192,99 @@ namespace ClassicControlPanel.ViewModels
         public override string ToString() => Label;
     }
 
+    /// <summary>A text-size radio on the Display page: the catalog option plus its label's font size.</summary>
+    public sealed class TextSizeChoice
+    {
+        public TextSizeChoice(OptionViewModel option, double fontSize)
+        {
+            Option = option; FontSize = fontSize;
+        }
+        public OptionViewModel Option { get; }
+        /// <summary>The label with its access key, as on Windows 7 ("_Smaller - 100% (default)").</summary>
+        public string AccessLabel => "_" + Option.Label;
+        /// <summary>Windows 7 draws each label at its own scale: 9pt, 11.25pt, 13.5pt…</summary>
+        public double FontSize { get; }
+        /// <summary>The circle's top below the label's top: Windows 7 puts it lower against larger labels.</summary>
+        public double BulletOffset => Math.Round(3 + (FontSize - 12) * 1.17);   // measured: 3, 7, 10px
+        /// <summary>The dotted focus rectangle hugs the label's ink (left, top, right, bottom inset).</summary>
+        public System.Windows.Thickness FocusMargin => new System.Windows.Thickness(15, Math.Round(FontSize * 0.1), -1, Math.Round(FontSize * 0.05));
+        public override string ToString() => Option.Label;
+    }
+
+    /// <summary>
+    /// The Display applet, as on Windows 7: its own page is "Make it easier to read what's on your screen" (text size,
+    /// applied with Apply); the "resolution" sub-page is Screen Resolution (OK / Cancel / Apply with the 15-second
+    /// safety revert).
+    /// </summary>
     public sealed class DisplayViewModel : DialogViewModelBase
     {
+        public const string ResolutionSection = "resolution";
+        private const double MonitorAreaWidth = 468;
+        private const string TextSizeSettingId = "ds.textsize";
+
         private MonitorViewModel _selectedMonitor;
         private ResolutionOption _selectedResolution;
         private NamedValue _selectedOrientation;
         private NamedValue _selectedRefreshRate;
         private bool _modeDirty;
 
-        public DisplayViewModel(MainViewModel main, AppletDefinition def) : base(main, def, modal: false)
+        public DisplayViewModel(MainViewModel main, AppletDefinition def, string section = null) : base(main, def, modal: false)
         {
+            IsResolutionPage = string.Equals(section, ResolutionSection, StringComparison.OrdinalIgnoreCase);
             Orientations = new List<NamedValue>
             {
                 new NamedValue("Landscape", 0), new NamedValue("Portrait", 1),
                 new NamedValue("Landscape (flipped)", 2), new NamedValue("Portrait (flipped)", 3)
             };
             DetectCommand = new RelayCommand(Reload);
-            SeeAlso = new List<TaskLinkViewModel>
+            IdentifyCommand = new RelayCommand(Identify);
+            AdvancedSettingsCommand = new RelayCommand(ShowAdvancedSettings, () => _selectedMonitor != null);
+            ShowResolutionCommand = new RelayCommand(() => Main.OpenApplet(Definition.Id, ResolutionSection));
+            ShowTextSizeCommand = new RelayCommand(() => Main.OpenApplet(Definition.Id));
+            MagnifierCommand = new RelayCommand(() => Launch(@"%windir%\System32\Magnify.exe"));
+            CustomDpiCommand = new RelayCommand(ShowCustomDpi);
+            DisplayHelpCommand = new RelayCommand(() => UiServices.Info(
+                "The recommended resolution is your monitor's native resolution: text and pictures look sharpest at it. " +
+                "Higher resolutions make items smaller and fit more on the screen; to make text easier to read without " +
+                "losing sharpness, keep the recommended resolution and choose a larger text size instead.",
+                "What display settings should I choose?"));
+
+            Tasks = new List<TaskLinkViewModel>
             {
-                new TaskLinkViewModel("Personalization", main.OpenAppletCommand, "personalization"),
-                new TaskLinkViewModel("Fonts and ClearType", main.OpenAppletCommand, "fonts"),
-                new TaskLinkViewModel("Devices and Printers", main.OpenAppletCommand, "devices_printers")
+                new TaskLinkViewModel("Adjust resolution", ShowResolutionCommand, null),
+                new TaskLinkViewModel("Calibrate color", new RelayCommand(() => Launch(@"%windir%\System32\dccw.exe")), null, !UacHelper.IsElevated),
+                new TaskLinkViewModel("Change display settings", ShowResolutionCommand, null),
+                new TaskLinkViewModel("Adjust ClearType text", new RelayCommand(() => Launch(@"%windir%\System32\cttune.exe")), null),
+                new TaskLinkViewModel("Set custom text size (DPI)", CustomDpiCommand, null)
             };
+            SeeAlso = (def.SeeAlso ?? new List<string>())
+                .Select(id => main.Catalog.FindApplet(id)).Where(a => a != null)
+                .Select(a => new TaskLinkViewModel(a.Name, main.OpenAppletCommand, a.Id)).ToList();
         }
+
+        public bool IsResolutionPage { get; }
+        public bool IsTextSizePage => !IsResolutionPage;
 
         public ObservableCollection<MonitorViewModel> Monitors { get; } = new ObservableCollection<MonitorViewModel>();
         public ObservableCollection<ResolutionOption> Resolutions { get; } = new ObservableCollection<ResolutionOption>();
         public ObservableCollection<NamedValue> RefreshRates { get; } = new ObservableCollection<NamedValue>();
+        public ObservableCollection<TextSizeChoice> TextSizes { get; } = new ObservableCollection<TextSizeChoice>();
         public List<NamedValue> Orientations { get; }
+        public List<TaskLinkViewModel> Tasks { get; }
         public List<TaskLinkViewModel> SeeAlso { get; }
         public ICommand DetectCommand { get; }
+        public ICommand IdentifyCommand { get; }
+        public ICommand AdvancedSettingsCommand { get; }
+        public ICommand ShowResolutionCommand { get; }
+        public ICommand ShowTextSizeCommand { get; }
+        public ICommand MagnifierCommand { get; }
+        public ICommand CustomDpiCommand { get; }
+        public ICommand DisplayHelpCommand { get; }
         public bool HasMultipleMonitors => Monitors.Count > 1;
+        /// <summary>Windows 7 shows "Orientation" only when the driver can rotate the display.</summary>
+        public bool ShowOrientation => _selectedMonitor?.Info.SupportsRotation ?? false;
+
+        private SettingViewModel TextSizeSetting => Settings?.AllSettings.FirstOrDefault(s => s.Def.Id == TextSizeSettingId);
 
         public MonitorViewModel SelectedMonitor
         {
@@ -234,6 +297,7 @@ namespace ClassicControlPanel.ViewModels
                 foreach (var m in Monitors) m.IsSelected = m == value;
                 LoadMonitor(value);
                 Raise();
+                Raise(nameof(ShowOrientation));
             }
         }
 
@@ -266,25 +330,30 @@ namespace ClassicControlPanel.ViewModels
             _modeDirty = false;
             var displays = await Task.Run(() => Win32Interop.GetDisplays());
             if (Settings != null) await Settings.LoadAsync();
+            FillTextSizes();
 
             Monitors.Clear();
             if (displays.Count > 0)
             {
+                // A single monitor is a 136x102 picture centered in the 468x102 area left of Detect / Identify
+                // (Windows 7); several monitors are laid out as arranged, scaled to fit and centered.
                 int minX = displays.Min(d => d.Current.PositionX), minY = displays.Min(d => d.Current.PositionY);
                 int maxX = displays.Max(d => d.Current.PositionX + d.Current.Width), maxY = displays.Max(d => d.Current.PositionY + d.Current.Height);
-                double scale = Math.Min(360.0 / Math.Max(1, maxX - minX), 150.0 / Math.Max(1, maxY - minY)) * 0.92;
-                double offsetX = (380 - (maxX - minX) * scale) / 2, offsetY = (170 - (maxY - minY) * scale) / 2;
+                double scale = displays.Count == 1 ? 0 : Math.Min(440.0 / Math.Max(1, maxX - minX), 102.0 / Math.Max(1, maxY - minY));
+                double offsetX = displays.Count == 1 ? (MonitorAreaWidth - 136) / 2 : (MonitorAreaWidth - (maxX - minX) * scale) / 2;
                 int n = 1;
                 foreach (var d in displays)
                 {
+                    double w = displays.Count == 1 ? 136 : Math.Max(40, d.Current.Width * scale - 4);
+                    double h = displays.Count == 1 ? 102 : Math.Max(30, d.Current.Height * scale - 4);
                     var vm = new MonitorViewModel
                     {
                         Info = d,
                         Number = n++,
-                        Left = offsetX + (d.Current.PositionX - minX) * scale,
-                        Top = offsetY + (d.Current.PositionY - minY) * scale,
-                        Width = Math.Max(24, d.Current.Width * scale - 3),
-                        Height = Math.Max(18, d.Current.Height * scale - 3)
+                        Left = offsetX + (displays.Count == 1 ? 0 : (d.Current.PositionX - minX) * scale),
+                        Top = displays.Count == 1 ? 0 : (d.Current.PositionY - minY) * scale,
+                        Width = w,
+                        Height = h
                     };
                     vm.SelectCommand = new RelayCommand(() => SelectedMonitor = vm);
                     Monitors.Add(vm);
@@ -301,9 +370,24 @@ namespace ClassicControlPanel.ViewModels
                 foreach (var m in Monitors) m.IsSelected = m == target;
                 LoadMonitor(target);
             }
-            Raise(nameof(SelectedMonitor));
+            RaiseAll(nameof(SelectedMonitor), nameof(ShowOrientation));
             Loading = false;
             ClearDirtyAfterLoad();
+            CommandManager.InvalidateRequerySuggested();
+        }
+
+        /// <summary>Windows 7 offers 100 / 125 / 150 %; any other current setting is listed too.</summary>
+        private void FillTextSizes()
+        {
+            TextSizes.Clear();
+            var setting = TextSizeSetting;
+            if (setting == null) return;
+            foreach (var option in setting.Options)
+            {
+                ValueComparer.TryParseNumber(option.Value, out long dpi);
+                if (dpi > 144 && !option.IsSelected) continue;
+                TextSizes.Add(new TextSizeChoice(option, 12.0 * Math.Max(96, dpi) / 96.0));
+            }
         }
 
         private void LoadMonitor(MonitorViewModel monitor)
@@ -321,7 +405,9 @@ namespace ClassicControlPanel.ViewModels
 
             Resolutions.Clear();
             for (int i = 0; i < sizes.Count; i++)
-                Resolutions.Add(new ResolutionOption { Width = sizes[i].Item1, Height = sizes[i].Item2, IsRecommended = i == 0 });
+                // No "(Recommended)": Windows marks the monitor's native mode from its EDID, which the mode list
+                // doesn't carry (a generic monitor gets no mark there either).
+                Resolutions.Add(new ResolutionOption { Width = sizes[i].Item1, Height = sizes[i].Item2 });
 
             int cw = Math.Max(cur.Width, cur.Height), ch = Math.Min(cur.Width, cur.Height);
             _selectedResolution = Resolutions.FirstOrDefault(r => r.Width == cw && r.Height == ch) ?? Resolutions.FirstOrDefault();
@@ -347,6 +433,62 @@ namespace ClassicControlPanel.ViewModels
             foreach (var r in rates) RefreshRates.Add(new NamedValue(r <= 1 ? "Default" : r + " Hertz", r));
             _selectedRefreshRate = RefreshRates.FirstOrDefault(r => r.Value == keep) ?? RefreshRates.FirstOrDefault();
             Raise(nameof(SelectedRefreshRate));
+        }
+
+        private void Identify()
+        {
+            UiServices.IdentifyMonitors(Monitors.Select(m => new[]
+            {
+                m.Number, m.Info.Current.PositionX, m.Info.Current.PositionY, m.Info.Current.Width, m.Info.Current.Height
+            }).ToList());
+        }
+
+        /// <summary>Windows 7 opens the adapter's property sheet; the setting it is used for is the refresh rate.</summary>
+        private void ShowAdvancedSettings()
+        {
+            if (_selectedMonitor == null) return;
+            var request = new PromptRequest
+            {
+                Title = _selectedMonitor.Info.MonitorName + " and " + _selectedMonitor.Info.AdapterName + " Properties",
+                Heading = "Monitor Settings",
+                Text = "Adapter: " + _selectedMonitor.Info.AdapterName + "\nMonitor: " + _selectedMonitor.Info.MonitorName
+            };
+            var field = new PromptField { Key = "rate", Label = "Screen refresh rate:", Kind = "choice", Value = _selectedRefreshRate?.Value.ToString(CultureInfo.InvariantCulture) };
+            foreach (var r in RefreshRates) field.Choices.Add(new PromptChoice { Label = r.Label, Value = r.Value.ToString(CultureInfo.InvariantCulture) });
+            request.Fields.Add(field);
+            var result = UiServices.Prompt(request);
+            if (result == null || !result.TryGetValue("rate", out var raw)) return;
+            var rate = RefreshRates.FirstOrDefault(r => r.Value.ToString(CultureInfo.InvariantCulture) == raw);
+            if (rate != null && rate != _selectedRefreshRate) SelectedRefreshRate = rate;
+        }
+
+        /// <summary>Windows 7's "Custom DPI Setting": a percentage of normal size; applied with Apply.</summary>
+        private void ShowCustomDpi()
+        {
+            var setting = TextSizeSetting;
+            if (setting == null) return;
+            var request = new PromptRequest
+            {
+                Title = "Custom DPI Setting",
+                Text = "For a custom DPI setting, select a percentage from the list."
+            };
+            var field = new PromptField { Key = "dpi", Label = "Scale to this percentage of normal size:", Kind = "choice", Value = setting.Value };
+            foreach (var option in setting.Options)
+            {
+                ValueComparer.TryParseNumber(option.Value, out long dpi);
+                field.Choices.Add(new PromptChoice { Label = (dpi * 100 / 96) + "%", Value = option.Value });
+            }
+            request.Fields.Add(field);
+            var result = UiServices.Prompt(request);
+            if (result == null || !result.TryGetValue("dpi", out var value)) return;
+            setting.Value = value;
+            FillTextSizes();
+        }
+
+        private void Launch(string path)
+        {
+            string error = SettingsBackend.Launch(path, null);
+            if (error != null) UiServices.Error(error);
         }
 
         protected override async Task<bool> ApplyCoreAsync()

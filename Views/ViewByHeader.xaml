@@ -8,11 +8,14 @@
         its centered block, the icon views to the window edges. DataContext: MainViewModel (from the window).
     -->
     <DockPanel>
-        <!-- Bottom + 1px: the 9pt "View by" shares the 12pt title's baseline, as on Windows 7. -->
-        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="16,0,0,1">
-            <TextBlock Text="View by:" Foreground="{StaticResource Win7.ViewByLabelBrush}" Margin="0,0,10,0" />
+        <!-- Measured on Windows 7 SP1: "View by:" and the link share the cap line 3px below the 12pt title's,
+             12px apart; the 7x4 arrow sits 5px after the link, 2px below its cap line. -->
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="16,0,0,0">
+            <TextBlock Text="View by:" Foreground="{StaticResource Win7.ViewByLabelBrush}" Margin="0,0,12,0">
+                <TextBlock.RenderTransform><TranslateTransform Y="1" /></TextBlock.RenderTransform>
+            </TextBlock>
             <Button x:Name="ViewByButton" Style="{StaticResource LinkButton}" Content="{Binding ViewModeLabel}" Click="ViewBy_Click" />
-            <Path Data="M0,0 L7,0 L3.5,4 Z" Fill="{StaticResource Win7.LinkBrush}" Margin="6,2,0,0" VerticalAlignment="Center"
+            <Path Data="M0,0 L7,0 L3.5,4 Z" Fill="{StaticResource Win7.LinkBrush}" Margin="5,0,0,2" VerticalAlignment="Center"
                   Cursor="Hand" MouseLeftButtonUp="Arrow_Click" />
         </StackPanel>
         <TextBlock Text="Adjust your computer's settings" FontSize="16" Foreground="{StaticResource Win7.HeaderBrush}"

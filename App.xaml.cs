@@ -49,6 +49,7 @@ namespace ClassicControlPanel
             MainWindow = window;
             WireUiServices(window);
             window.Show();
+            LoadStockShield(window);
 
             // "--applet <id>" opens an applet directly (used when restarting as administrator).
             int index = Array.IndexOf(e.Args, "--applet");
@@ -57,6 +58,17 @@ namespace ClassicControlPanel
                 string id = e.Args[index + 1];
                 Dispatcher.BeginInvoke(new Action(() => viewModel.OpenApplet(id)), DispatcherPriority.Loaded);
             }
+        }
+
+        /// <summary>
+        /// The genuine UAC shield (the stock icon in imageres.dll) replaces the vector fallback in Themes/Icons.xaml.
+        /// Views reference it as a DynamicResource, so the swap reaches pages that are already open.
+        /// </summary>
+        private void LoadStockShield(Window window)
+        {
+            double scale = PresentationSource.FromVisual(window)?.CompositionTarget?.TransformToDevice.M11 ?? 1.0;
+            var shield = ShellIconService.Get("uacshield", new[] { "res:imageres.dll,-78" }, (int)Math.Ceiling(16 * scale));
+            if (shield != null) Resources["UacShield"] = shield;
         }
 
         private static Window ActiveOwner(Window fallback) =>
@@ -93,6 +105,8 @@ namespace ClassicControlPanel
                 var dialog = new PromptDialog(request) { Owner = ActiveOwner(main) };
                 return dialog.ShowDialog() == true ? dialog.Result : null;
             };
+
+            UiServices.IdentifyMonitors = monitors => IdentifyOverlay.Show(main, monitors);
 
             UiServices.ConfirmDisplaySettings = () =>
                 new KeepDisplayDialog { Owner = ActiveOwner(main) }.ShowDialog() == true;

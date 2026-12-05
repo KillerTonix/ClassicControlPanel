@@ -38,17 +38,19 @@ function Invoke-El($e) {
     $pat = $null
     if ($e.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pat)) { $pat.Invoke(); return }
     if ($e.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$pat)) { $pat.Toggle(); return }
+    if ($e.TryGetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern, [ref]$pat)) { $pat.Select(); return }
     $e.SetFocus(); [System.Windows.Forms.SendKeys]::SendWait(' ')
 }
 
-# Clicks the first invokable/toggleable element with this name (a button's inner text is skipped).
+# Clicks the first invokable/toggleable/selectable element with this name (a button's inner text is skipped).
 function Click-Name($root, [string]$name, [int]$wait = 10) {
     $cond = New-Object System.Windows.Automation.PropertyCondition($AE::NameProperty, $name)
     for ($i = 0; $i -lt $wait * 4; $i++) {
         foreach ($e in $root.FindAll($TS::Descendants, $cond)) {
             $pat = $null
             if ($e.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pat) -or
-                $e.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$pat)) {
+                $e.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$pat) -or
+                $e.TryGetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern, [ref]$pat)) {
                 if (-not $e.Current.IsEnabled) { "('$name' is disabled)"; return }
                 Invoke-El $e; Start-Sleep -Milliseconds 600; return
             }
@@ -100,6 +102,20 @@ function Set-Text($e, [string]$text) {
     $pat = $null
     if ($e.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$pat)) { $pat.SetValue($text); return }
     $e.SetFocus(); [System.Windows.Forms.SendKeys]::SendWait($text)
+}
+
+# The real Explorer Control Panel window (first CabinetWClass), or $null.
+function Get-RealWindow {
+    $cond = New-Object System.Windows.Automation.PropertyCondition($AE::ClassNameProperty, 'CabinetWClass')
+    $AE::RootElement.FindFirst($TS::Children, $cond)
+}
+
+# Sets a top-level window to Maximized / Normal / Minimized and brings it forward.
+function Set-WindowState($win, [string]$state) {
+    $wp = $win.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern)
+    $wp.SetWindowVisualState([System.Windows.Automation.WindowVisualState]$state)
+    if ($state -ne 'Minimized') { try { $win.SetFocus() } catch { } }
+    Start-Sleep -Milliseconds 600
 }
 
 function Wait-Window([string]$title, [int]$wait = 15) {

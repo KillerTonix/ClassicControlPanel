@@ -5,7 +5,8 @@
     <!--
         Windows 7 category page (measured on Windows 7 SP1 at 1600x1200): the content is NOT centered; it starts
         19px right of the 200px left pane. Each applet: 32px icon, 12pt green title 12px right of it, then its task
-        links flowing along the line with thin bars between them, wrapping at ~590px. An applet with one line of
+        links flowing along the line with thin bars between them. Measured wrap: a line is kept at 582px and wrapped
+        at 597px (up to its trailing bar), so the links get 598px including the 10px after the last bar. An applet with one line of
         links takes 46px, each further line 17px (18px with a UAC shield).
     -->
     <Grid>
@@ -18,7 +19,7 @@
              Items are 23px apart; a wrapped name adds 12px (15px lines). -->
         <Border Style="{StaticResource LeftPane}">
             <StackPanel>
-                <Button Style="{StaticResource LeftPaneLink}" Content="Control Panel Home" Command="{Binding HomeCommand}" Margin="0,4,0,16" />
+                <Button Style="{StaticResource LeftPaneLink}" Content="Control Panel Home" Command="{Binding HomeCommand}" Margin="0,5,0,15" />
                 <ItemsControl ItemsSource="{Binding Nav}" Focusable="False">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -26,10 +27,10 @@
                                 <Ellipse Width="5" Height="5" Margin="-16,7,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
                                          Fill="{StaticResource Win7.TaskPaneTextBrush}"
                                          Visibility="{Binding IsCurrent, Converter={StaticResource BoolToVis}}" />
-                                <Button Style="{StaticResource LeftPaneLink}" Content="{Binding Title}" Margin="0,2,0,3" Padding="0" VerticalAlignment="Top"
+                                <Button Style="{StaticResource LeftPaneLink}" Content="{Binding Title}" Margin="1,2,0,3" Padding="0" VerticalAlignment="Top"
                                         Command="{Binding Command}" CommandParameter="{Binding Parameter}"
                                         Visibility="{Binding IsCurrent, Converter={StaticResource InverseBoolToVis}}" />
-                                <TextBlock Text="{Binding Title}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,2,0,3" VerticalAlignment="Top"
+                                <TextBlock Text="{Binding Title}" FontWeight="Bold" TextWrapping="Wrap" Margin="2,2,0,3" VerticalAlignment="Top"
                                            Foreground="{StaticResource Win7.TaskPaneTextBrush}"
                                            Visibility="{Binding IsCurrent, Converter={StaticResource BoolToVis}}" />
                             </Grid>
@@ -56,16 +57,17 @@
                                 </Grid.ColumnDefinitions>
                                 <!-- -3px cancels the button's hover chrome so the icon sits at the column edge; the negative
                                      bottom margin keeps the icon from setting the height of one-line entries. -->
-                                <Button Style="{StaticResource IconItemButton}" Padding="0" Margin="-3,4,8,-13" VerticalAlignment="Top"
+                                <Button Style="{StaticResource IconItemButton}" Padding="0" Margin="-3,2,8,-11" VerticalAlignment="Top"
                                         Command="{Binding Tile.OpenCommand}" CommandParameter="{Binding Tile.Id}" ToolTip="{Binding Tile.Name}">
                                     <v:AppletIcon IconSize="32" IconId="{Binding Tile.IconId}" IconSources="{Binding Tile.IconSources}" IconKey="{Binding Tile.IconKey}" Accent="{Binding Tile.Accent}" />
                                 </Button>
                                 <StackPanel Grid.Column="1">
                                     <!-- A whole-pixel title line (21px) keeps every entry on the measured 46/63px pitch without rounding drift. -->
-                                    <Button Style="{StaticResource CategoryTitleLink}" Content="{Binding Tile.Name}" Margin="0,0,0,0"
+                                    <Button Style="{StaticResource CategoryTitleLink}" Content="{Binding Tile.Name}" Margin="0,1,0,-1"
                                             TextBlock.LineHeight="21" TextBlock.LineStackingStrategy="BlockLineHeight"
                                             Command="{Binding Tile.OpenCommand}" CommandParameter="{Binding Tile.Id}" />
-                                    <ItemsControl ItemsSource="{Binding Tasks}" ItemTemplate="{StaticResource CategoryPageLinkTemplate}" Focusable="False">
+                                    <ItemsControl ItemsSource="{Binding Tasks}" ItemTemplate="{StaticResource CategoryPageLinkTemplate}" Focusable="False"
+                                                  MaxWidth="598" HorizontalAlignment="Left">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
                                         </ItemsControl.ItemsPanel>

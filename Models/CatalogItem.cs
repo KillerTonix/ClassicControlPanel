@@ -154,6 +154,13 @@ namespace ClassicControlPanel.Models
     }
 
     [DataContract]
+    public sealed class SubPageDefinition
+    {
+        [DataMember(Name = "id")] public string Id { get; set; }
+        [DataMember(Name = "title")] public string Title { get; set; }
+    }
+
+    [DataContract]
     public sealed class TaskLink
     {
         [DataMember(Name = "text")] public string Text { get; set; }
@@ -184,6 +191,9 @@ namespace ClassicControlPanel.Models
         [DataMember(Name = "keywords")] public List<string> Keywords { get; set; }
         [DataMember(Name = "tasks")] public List<TaskLink> Tasks { get; set; }
         [DataMember(Name = "see_also")] public List<string> SeeAlso { get; set; }
+        /// <summary>Pages below the applet's own (e.g. Display ▸ Screen Resolution). A task's "section" naming one
+        /// of these opens that page, with its own breadcrumb.</summary>
+        [DataMember(Name = "subpages")] public List<SubPageDefinition> SubPages { get; set; }
         [DataMember(Name = "win11_status")] public string Win11Status { get; set; }
         [DataMember(Name = "notice")] public string Notice { get; set; }
         /// <summary>Capability expression (see CapabilityProbe.Check). Empty = always show the notice.</summary>

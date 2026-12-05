@@ -17,11 +17,16 @@
             <Button Style="{StaticResource IconItemButton}" Padding="4,0" HorizontalAlignment="Stretch"
                     Command="{Binding OpenCommand}" CommandParameter="{Binding Id}" ToolTip="{Binding Description}">
                 <StackPanel Orientation="Horizontal">
+                    <!-- Measured: the icon sits 1px below the cell's centre line and the label 1px above it. -->
                     <v:AppletIcon IconSize="32" IconId="{Binding IconId}" IconSources="{Binding IconSources}"
-                                  IconKey="{Binding IconKey}" Accent="{Binding Accent}" />
+                                  IconKey="{Binding IconKey}" Accent="{Binding Accent}">
+                        <v:AppletIcon.RenderTransform><TranslateTransform Y="1" /></v:AppletIcon.RenderTransform>
+                    </v:AppletIcon>
                     <TextBlock Text="{Binding Name}" Foreground="{StaticResource Win7.GreenBrush}" FontSize="16"
-                               Margin="10,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="188"
-                               TextTrimming="CharacterEllipsis" MaxHeight="44" />
+                               Margin="11,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="188"
+                               TextTrimming="CharacterEllipsis" MaxHeight="44">
+                        <TextBlock.RenderTransform><TranslateTransform Y="-1" /></TextBlock.RenderTransform>
+                    </TextBlock>
                 </StackPanel>
             </Button>
         </DataTemplate>
@@ -34,7 +39,9 @@
                     <v:AppletIcon IconSize="16" IconId="{Binding IconId}" IconSources="{Binding IconSources}"
                                   IconKey="{Binding IconKey}" Accent="{Binding Accent}" />
                     <TextBlock Text="{Binding Name}" Foreground="{StaticResource Win7.GreenBrush}"
-                               Margin="4,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                               Margin="4,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                        <TextBlock.RenderTransform><TranslateTransform Y="1" /></TextBlock.RenderTransform>
+                    </TextBlock>
                 </StackPanel>
             </Button>
         </DataTemplate>
@@ -45,7 +52,7 @@
 
     <DockPanel Background="{StaticResource Win7.PageBandBrush}">
         <Border DockPanel.Dock="Top" Margin="13,0" BorderBrush="{StaticResource Win7.HeaderLineBrush}" BorderThickness="0,0,0,1">
-            <v:ViewByHeader Margin="4,19,71,20" />
+            <v:ViewByHeader Margin="4,19,72,20" />
         </Border>
 
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
