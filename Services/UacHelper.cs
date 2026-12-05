@@ -186,6 +186,18 @@ namespace ClassicControlPanel.Services
                     }
                     break;
                 }
+                case "user_create":
+                    UserAccountService.CreateAccount(op.Name, op.Value == "admin");
+                    break;
+                case "user_delete":
+                    UserAccountService.DeleteAccount(op.Name);
+                    break;
+                case "user_fullname":
+                    UserAccountService.SetFullName(op.Name, op.Value ?? string.Empty);
+                    break;
+                case "user_admin":
+                    UserAccountService.SetAdministrator(op.Name, op.Value == "1");
+                    break;
                 default:
                     throw new InvalidOperationException("Unknown operation " + op.Kind);
             }

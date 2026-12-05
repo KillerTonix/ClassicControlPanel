@@ -44,11 +44,16 @@ Test tooling lives outside the app build (excluded in the `.csproj`):
 
 ```text
 ├── .claude/agents/ui-tester.md      # @ui-tester subagent definition
-└── Tools/UiTest/
-    ├── run-ui-tests.ps1             # Builds to Tools/UiTest/out/app, compiles + runs the harness
-    ├── UiFitHarness.cs              # Window-size fit checks, screenshots, report (C# 5, Framework csc)
-    └── out/                         # Generated: app build + results/report.md, sheets/, shots/
+├── Tools/UiTest/
+│   ├── run-ui-tests.ps1             # Builds to Tools/UiTest/out/app, compiles + runs the harness
+│   ├── UiFitHarness.cs              # Window-size fit checks, screenshots, report (C# 5, Framework csc)
+│   └── out/                         # Generated: app build + results/report.md, sheets/, shots/
+└── Tools/VmTest/                    # Runs the app in the Windows 7 VM "win7" (see its README.md)
+    ├── vm.ps1                       # Host helpers: Deploy-App, Start-App, Invoke-GuestUi, Save-Shot, UAC keys
+    └── guest/uia.ps1                # UI Automation helpers for guest test scripts (PowerShell 2.0)
 ```
+
+Windows 7 backends (Explorer COM, netapi32, UAC flows) are verified in that VM, because the dev host is Windows 10. Every control the generic view renders needs an accessible name (`AutomationProperties.Name`, or a `ToString()` on row and option models). The VM tests find controls by those names, and so do screen readers.
 
 ---
 
@@ -59,7 +64,9 @@ When running tasks in parallel or sequential agent pipelines, strictly enforce t
 ### Agent 1: `@architect` (Orchestrator & Catalog Owner)
 * **Scope:** `CLAUDE.md`, `ClassicControlPanel.csproj`, `app.manifest`, `Data/catalog.json`, `Models/*`.
 * **Responsibilities:**
-  * Maintain `catalog.json` schema integrity (`id`, `category`, `applet`, `backend_type`, `registry_hive`, `registry_path`, `api_or_command`, `refresh_mechanism`, `requires_admin`, `win11_status`).
+  * Maintain `catalog.json` schema integrity (`id`, `category`, `applet`, `backend_type`, `registry_hive`, `registry_path`, `api_or_command`, `refresh_mechanism`, `requires_admin`, `win11_status`; per category `links` for the home tile and `page` for the category page).
+  * Setting helpers: `mirror_paths` (same value also written to further keys, e.g. AutoPlay's Windows 8+ `EventHandlersDefaultSelection`), `enabled_when` (`"other.id=value"`, greys a control while another setting's pending value differs), `requires_capability` (a `CapabilityProbe` token).
+  * Controls beyond the basic ones: `choice_list` (editable provider table, one dropdown per row, written on Apply through `DataProviders.WriteRows`), `account_tile`, `link` (a task link; actions `account:<task>`, `applet:<id>`, `reset_defaults[:ids]`), `info_list` rows with `account` actions.
   * Define contracts between `Services/` and `ViewModels/` before implementation begins.
   * Review cross-layer changes to ensure no Win32 P/Invoke leaks into XAML code-behind or ViewModels.
 
@@ -70,6 +77,8 @@ When running tasks in parallel or sequential agent pipelines, strictly enforce t
   * Ensure all P/Invoke structs use `IntPtr` for pointer/handle fields and compute `Marshal.SizeOf(typeof(T))` dynamically so 32-bit Windows 7 and 64-bit Windows 11 both work seamlessly.
   * Pair every Registry write with its required live OS notification (`WM_SETTINGCHANGE` for `"ShellState"`, `"Environment"`, `"intl"`, `"TraySettings"`, `"ImmersiveColorSet"`, or `SPIF_SENDCHANGE`).
   * Handle Windows 11 edge cases gracefully (`UCPD.sys` access denials on `UserChoice`/`TaskbarDa`, Home vs. Pro edition checks, Modern Standby `S0ix` power plans).
+  * Notification area icons (`TrayNotifyService`): Explorer's undocumented `ITrayNotify` COM server lists the icons on Windows 7–10. On Windows 10 (verified on 22H2, build 19045) it rejects `SetPreference` from other processes with ERROR_NOT_FOUND, so the list is read-only there. Windows 11 22H2+ uses `HKCU\Control Panel\NotifyIconSettings\<id>\IsPromoted`. Pass `NOTIFYITEM` as a raw unmanaged copy: a by-ref managed struct crashed inside the proxy.
+  * User accounts (`UserAccountService`, netapi32): only changing your own password runs unelevated. Renaming, account type, create and delete are `user_*` operations for the elevated helper. Another account's password is set only when the app already runs elevated, so passwords never go on a command line.
 
 ### Agent 3: `@ui-craftsman` (Windows 7 WPF Shell & Styling)
 * **Scope:** `Themes/*`, `Views/*`, `ViewModels/*`.
@@ -77,7 +86,9 @@ When running tasks in parallel or sequential agent pipelines, strictly enforce t
   * Replicate authentic Windows 7 Control Panel visual fidelity:
     * Top Aero navigation bar: circular blue Back/Forward buttons + dropdown, segmented Breadcrumb bar (`Control Panel ▸ All Control Panel Items`), adjacent Refresh button, and right-aligned `Search Control Panel` input.
     * Sub-header strip: `#003399` `"Adjust your computer's settings"` on the left; clickable `#0066CC` `"View by: Category / Large icons / Small icons ▾"` on the right.
-    * **Category home = centered block:** a 700px block of two 350px columns centered in the window, with the header row aligned to that block. Pages with a left task pane keep the pane docked left and center the content column in the remaining space.
+    * **Category home = centered block:** a 700px block of two 350px columns centered in the window, with the header row aligned to that block.
+    * **Category pages = left-aligned, not centered** (measured on Windows 7 SP1): content starts 19px right of the 200px left pane. Each applet has a 32px icon and a 12pt green title 12px to its right, with its task links flowing along one line, separated by 1×14px `#CFCFCF` bars, and wrapping at ~590px. One line of links = 46px per applet; each further line adds 17px (18px with a UAC shield). Which applets a page lists, in what order, and with which links comes from the category's `"page"` in `catalog.json`, copied from the real Windows 7 page. It is not every applet tagged with the category, and an applet can show different links on different pages.
+    * **Left task pane** (category and applet pages): 200px wide, `#DCE6F4`→`#E9F3FF`, labels in navy `#151C55` starting at x≈29, 15px lines. On category pages the current category is bold, with a 5px bullet at x=12; items are 23px apart (35px when the name wraps). UAC shields hang in the margin to the left of the label.
     * **Icon views = left-aligned, row-major** (measured on Windows 7 SP1): the header row spans the window (title 17px from the left) with a `#D6E5F5` line under it, and only the items scroll. Items run alphabetically left→right, then down, wrapping to the window width, at most 5 columns. Large icons: 250×50 cells, 32px icon, 12pt label wrapping at ~188px. Small icons: 240×25 cells, 16px icon, 9pt label. Labels and category titles are `#006E12` green; `#A8D8EB` border / `#F2F9FD`→`#DFF1FA` ice-blue hover highlight.
     * **Navigation bar is part of the frame** (like Windows 7 Explorer): the title bar draws no caption text or icon (`Win32Interop.HideCaptionTextAndIcon`); on Windows 7 Aero the glass is extended behind the bar, on Windows 7 Basic it is painted `GradientActiveCaption`/`GradientInactiveCaption`; Windows 8+ keeps the styled bar. 22px fields (address ~73% white, search white), 24px orbs; leftmost breadcrumbs collapse behind a « when they don't fit.
     * **Category tiles** (measured, pixel-matched on Windows 7 SP1): links at a fixed 17px line height (18px with the 16px UAC shield); a tile shorter than its icon splits the spare height half above the title and half between title and links (`CategoryTextPanel`). Category icons are `imageres.dll` -195/-120/-196/-87/-88/-197/-144/-86 (identified by matching the real Windows 7 screen; same meaning on Windows 10).
@@ -86,7 +97,7 @@ When running tasks in parallel or sequential agent pipelines, strictly enforce t
   * Build `GenericSettingsView.xaml` so any pure-Registry applet renders automatically from `catalog.json` without creating redundant XAML files.
   * Build dedicated dialogs in `Views/CustomDialogs/` only for applets requiring custom visuals (**Display**, **Mouse**, **Sound**, **Date & Time**, **System Overview**).
 * **Design fidelity mandate — keep the original Windows 7 UI style:**
-  * Every visual change must be checked against the real Windows 7 SP1 Control Panel. When unsure, look it up: the designer **may use internet resources** for reference — Microsoft Learn (e.g. *Canonical Names of Control Panel Items* for CLSIDs/icons), the *Windows 7 UX Interaction Guidelines* (fonts, colors, spacing), and screenshots of the original UI. Prefer measured values (px, hex colors, Segoe UI 9pt) over guesses.
+  * Every visual change must be checked against the real Windows 7 SP1 Control Panel. Compare at the same size, e.g. `run-ui-tests.ps1 -Sizes 1600x1200` next to a 1600×1200 Windows 7 screenshot. On a high-DPI host, WPF rounds the layout to device pixels, so 1x screenshots can be ±1px off; judge spacing in DIPs. When unsure, look it up: the designer **may use internet resources** for reference — Microsoft Learn (e.g. *Canonical Names of Control Panel Items* for CLSIDs/icons), the *Windows 7 UX Interaction Guidelines* (fonts, colors, spacing), and screenshots of the original UI. Prefer measured values (px, hex colors, Segoe UI 9pt) over guesses.
   * **Icons:** use the *genuine* icons of the running OS through `Services/ShellIconService.cs`, configured per applet/category with `icon_sources` in `catalog.json` (`clsid:{GUID}` → that item's `DefaultIcon`, then a `res:module,-id` fallback from `imageres.dll` / `ddores.dll` / `shell32.dll`). On Windows 7 this yields the original artwork. The vector glyphs in `Themes/Icons.xaml` are only the last fallback.
   * **Asset licensing:** reference material from the internet is fine, and openly licensed assets may be bundled with attribution. **Never download or bundle Microsoft's Windows icon/bitmap files** (icon packs, extracted `.ico`/`.png`, copied DLLs); they are not redistributable. Users may supply their own via `Themes/Icons/` (per-item `.png`/`.ico`) or `Themes/IconModules/` (resource DLLs from their own Windows 7 install) — see the READMEs there.
   * Icon sources must never load `.cpl` modules (the resolver skips them) or launch the item; reading a CLSID's `DefaultIcon` is read-only.

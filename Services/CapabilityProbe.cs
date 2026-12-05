@@ -131,6 +131,7 @@ namespace ClassicControlPanel.Services
                 case "Pro": d = "a Pro, Enterprise, Education or Ultimate edition"; break;
                 case "SecurityCenter": d = "Windows Security Center (client editions)"; break;
                 case "Elevated": d = "administrator rights"; break;
+                case "TrayIconPrefs": d = "a version of Windows that lets programs change notification icon behaviors"; break;
                 default:
                     d = t.StartsWith("Build", StringComparison.Ordinal) ? "Windows build " + t.Substring(5) + " or later" : t;
                     break;
@@ -158,6 +159,7 @@ namespace ClassicControlPanel.Services
                 case "Elevated": return IsElevated;
                 case "UCPD": return IsUcpdActive;
                 case "x64": return Is64BitOperatingSystem;
+                case "TrayIconPrefs": return TrayNotifyService.CanChangeBehaviors;
             }
             if (token.StartsWith("Build", StringComparison.Ordinal) && int.TryParse(token.Substring(5), out int build))
                 return Build >= build;

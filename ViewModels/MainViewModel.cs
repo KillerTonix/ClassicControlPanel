@@ -417,7 +417,7 @@ namespace ClassicControlPanel.ViewModels
             var category = Catalog.FindCategory(categoryId);
             if (category == null) return AllItemsSegment();
             return new BreadcrumbSegment(category.Title, new NavEntry(NavKind.Category, category.Id, category.Title),
-                Catalog.Applets.Where(a => a.Categories.Contains(category.Id, StringComparer.OrdinalIgnoreCase))
+                category.Page.Select(e => Catalog.FindApplet(e.Applet))
                     .Select(a => new NavEntry(NavKind.Applet, a.Id, a.Name)).ToList());
         }
     }

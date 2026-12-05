@@ -16,6 +16,8 @@ namespace ClassicControlPanel.Services
         public CatalogItem Item { get; set; }
         public string NewValue { get; set; }
         public OptionDefinition Option { get; set; }
+        /// <summary>choice_list: the changed rows (row key → new value).</summary>
+        public IDictionary<string, string> RowValues { get; set; }
     }
 
     public sealed class ApplyResult
@@ -182,6 +184,13 @@ namespace ClassicControlPanel.Services
                     break;
                 }
 
+                case "provider":
+                {
+                    var old = DataProviders.WriteRows(item.Provider, change.RowValues);
+                    if (old.Count > 0) undo.Add(() => DataProviders.WriteRows(item.Provider, old));
+                    break;
+                }
+
                 case "nls":
                 {
                     int lcType = ParseInt(item.ApiOrCommand);
@@ -227,6 +236,8 @@ namespace ClassicControlPanel.Services
             {
                 new RegistryWrite { Hive = hive, View = view, ViewName = item.RegistryView, Path = item.RegistryPath, Name = item.ValueName, Value = value, Kind = kind }
             };
+            foreach (var mirror in item.MirrorPaths ?? new List<string>())
+                writes.Add(new RegistryWrite { Hive = hive, View = view, ViewName = item.RegistryView, Path = mirror, Name = item.ValueName, Value = value, Kind = kind });
             if (change.Option?.AlsoSet != null)
             {
                 foreach (var extra in change.Option.AlsoSet)

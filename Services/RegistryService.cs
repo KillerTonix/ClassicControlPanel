@@ -127,6 +127,17 @@ namespace ClassicControlPanel.Services
             catch { return new string[0]; }
         }
 
+        public static string[] GetValueNames(RegistryHive hive, string path, RegistryView view)
+        {
+            try
+            {
+                using (var root = RegistryKey.OpenBaseKey(hive, view))
+                using (var key = root.OpenSubKey(path, false))
+                    return key?.GetValueNames() ?? new string[0];
+            }
+            catch { return new string[0]; }
+        }
+
         public static bool KeyExists(RegistryHive hive, string path, RegistryView view)
         {
             try

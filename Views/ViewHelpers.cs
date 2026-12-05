@@ -272,7 +272,7 @@ namespace ClassicControlPanel.Views
                 view.Columns.Add(gc);
             }
             if (table.HasActions)
-                view.Columns.Add(new GridViewColumn { Header = string.Empty, Width = 110, CellTemplate = list.TryFindResource("ProviderActionsCellTemplate") as DataTemplate });
+                view.Columns.Add(new GridViewColumn { Header = string.Empty, Width = double.NaN, CellTemplate = list.TryFindResource("ProviderActionsCellTemplate") as DataTemplate });
 
             list.View = view;
             if (table.IsGrouped)

@@ -202,6 +202,102 @@ namespace ClassicControlPanel.Services
         [DllImport("netapi32.dll")]
         public static extern int NetApiBufferFree(IntPtr buffer);
 
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetUserEnum(string server, int level, int filter, out IntPtr buffer, int prefMaxLen,
+            out int entriesRead, out int totalEntries, ref int resumeHandle);
+
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetUserGetInfo(string server, string userName, int level, out IntPtr buffer);
+
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetUserSetInfo(string server, string userName, int level, ref USER_INFO_1011 buffer, out int parmErr);
+
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode, EntryPoint = "NetUserSetInfo")]
+        public static extern int NetUserSetPassword(string server, string userName, int level, ref USER_INFO_1003 buffer, out int parmErr);
+
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetUserAdd(string server, int level, ref USER_INFO_1 buffer, out int parmErr);
+
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetUserDel(string server, string userName);
+
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetUserChangePassword(string domain, string userName, string oldPassword, string newPassword);
+
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetUserGetLocalGroups(string server, string userName, int level, int flags, out IntPtr buffer,
+            int prefMaxLen, out int entriesRead, out int totalEntries);
+
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetLocalGroupAddMembers(string server, string groupName, int level, ref LOCALGROUP_MEMBERS_INFO_3 buffer, int totalEntries);
+
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetLocalGroupDelMembers(string server, string groupName, int level, ref LOCALGROUP_MEMBERS_INFO_3 buffer, int totalEntries);
+
+        [DllImport("netapi32.dll", CharSet = CharSet.Unicode)]
+        public static extern int NetLocalGroupGetMembers(string server, string groupName, int level, out IntPtr buffer, int prefMaxLen,
+            out int entriesRead, out int totalEntries, IntPtr resumeHandle);
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct USER_INFO_1
+        {
+            public string usri1_name;
+            public string usri1_password;
+            public uint usri1_password_age;
+            public uint usri1_priv;
+            public string usri1_home_dir;
+            public string usri1_comment;
+            public uint usri1_flags;
+            public string usri1_script_path;
+        }
+
+        /// <summary>Read-only view of USER_INFO_20 (pointers kept as IntPtr so the buffer can be walked).</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        public struct USER_INFO_20
+        {
+            public IntPtr usri20_name;
+            public IntPtr usri20_full_name;
+            public IntPtr usri20_comment;
+            public uint usri20_flags;
+            public uint usri20_user_id;
+        }
+
+        /// <summary>Windows 8+: tells whether a local account is connected to a Microsoft account.</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        public struct USER_INFO_24
+        {
+            public int usri24_internet_identity;
+            public uint usri24_flags;
+            public IntPtr usri24_internet_provider_name;
+            public IntPtr usri24_internet_principal_name;
+            public IntPtr usri24_user_sid;
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct USER_INFO_1003 { public string usri1003_password; }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct USER_INFO_1011 { public string usri1011_full_name; }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct LOCALGROUP_MEMBERS_INFO_3 { public string lgrmi3_domainandname; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct LOCALGROUP_MEMBERS_INFO_2
+        {
+            public IntPtr lgrmi2_sid;
+            public int lgrmi2_sidusage;
+            public IntPtr lgrmi2_domainandname;
+        }
+
+        // ---- shell32 (known folders, account picture) ----------------------------------------------
+        [DllImport("shell32.dll")]
+        public static extern int SHGetKnownFolderPath([MarshalAs(UnmanagedType.LPStruct)] Guid rfid, uint flags, IntPtr token, out IntPtr path);
+
+        /// <summary>SHGetUserPicturePath (ordinal 261, Vista through 11): copies the user's tile to %TEMP%\user.bmp.</summary>
+        [DllImport("shell32.dll", EntryPoint = "#261", CharSet = CharSet.Unicode)]
+        public static extern int SHGetUserPicturePath(string userName, uint flags, StringBuilder path, int cchPath);
+
         // ---- powrprof -----------------------------------------------------------------------------
         [DllImport("powrprof.dll")]
         public static extern uint CallNtPowerInformation(int informationLevel, IntPtr inputBuffer, uint inputBufferLength,
@@ -615,6 +711,27 @@ namespace ClassicControlPanel.Services
             const int INTERNET_OPTION_SETTINGS_CHANGED = 39, INTERNET_OPTION_REFRESH = 37;
             NativeMethods.InternetSetOption(IntPtr.Zero, INTERNET_OPTION_SETTINGS_CHANGED, IntPtr.Zero, 0);
             NativeMethods.InternetSetOption(IntPtr.Zero, INTERNET_OPTION_REFRESH, IntPtr.Zero, 0);
+        }
+
+        /// <summary>Path of a known folder (FOLDERID_*), or null.</summary>
+        public static string GetKnownFolderPath(Guid id)
+        {
+            if (NativeMethods.SHGetKnownFolderPath(id, 0, IntPtr.Zero, out IntPtr p) != 0) return null;
+            try { return Marshal.PtrToStringUni(p); }
+            finally { Marshal.FreeCoTaskMem(p); }
+        }
+
+        /// <summary>Path of a bitmap with the user's account picture, or null.</summary>
+        public static string GetUserPicturePath(string userName)
+        {
+            const uint SGUPP_CREATEPICTURESDIR = 0x80000000;
+            var sb = new StringBuilder(520);
+            try
+            {
+                return NativeMethods.SHGetUserPicturePath(userName, SGUPP_CREATEPICTURESDIR, sb, sb.Capacity) == 0 && System.IO.File.Exists(sb.ToString())
+                    ? sb.ToString() : null;
+            }
+            catch (EntryPointNotFoundException) { return null; }
         }
 
         public static string LoadIndirectString(string source)

@@ -70,13 +70,13 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Style="{StaticResource NavCircleButton}" Width="24" Height="24" Command="{Binding BackCommand}" ToolTip="Back (Alt+Left Arrow)">
+                    <Button AutomationProperties.Name="Back" Style="{StaticResource NavCircleButton}" Width="24" Height="24" Command="{Binding BackCommand}" ToolTip="Back (Alt+Left Arrow)">
                         <Path Data="M0,5 L5,0 V3 H11 V7 H5 V10 Z" Fill="White" Width="11" Height="10" />
                     </Button>
-                    <Button Style="{StaticResource NavCircleButton}" Width="24" Height="24" Command="{Binding ForwardCommand}" Margin="2,0,0,0" ToolTip="Forward (Alt+Right Arrow)">
+                    <Button AutomationProperties.Name="Forward" Style="{StaticResource NavCircleButton}" Width="24" Height="24" Command="{Binding ForwardCommand}" Margin="2,0,0,0" ToolTip="Forward (Alt+Right Arrow)">
                         <Path Data="M11,5 L6,0 V3 H0 V7 H6 V10 Z" Fill="White" Width="11" Height="10" />
                     </Button>
-                    <Button x:Name="RecentPagesButton" Style="{StaticResource FlatBarButton}" Width="15" Height="22" Padding="0"
+                    <Button AutomationProperties.Name="Recent Pages" x:Name="RecentPagesButton" Style="{StaticResource FlatBarButton}" Width="15" Height="22" Padding="0"
                             Click="RecentPages_Click" ToolTip="Recent Pages">
                         <Path Data="M0,0 L7,0 L3.5,4 Z" Fill="#1C4E9A" />
                     </Button>
@@ -99,7 +99,7 @@
                         </Style>
                     </Border.Style>
                     <DockPanel LastChildFill="True">
-                        <Button DockPanel.Dock="Right" Style="{StaticResource FlatBarButton}" Width="24" Padding="0"
+                        <Button AutomationProperties.Name="Refresh" DockPanel.Dock="Right" Style="{StaticResource FlatBarButton}" Width="24" Padding="0"
                                 Command="{Binding RefreshCommand}" ToolTip="Refresh (F5)">
                             <Grid Width="14" Height="14">
                                 <Path Stroke="#3978BD" StrokeThickness="1.8" Data="M11.6,4.4 A5,5 0 1 0 12,8.5" />
@@ -107,7 +107,7 @@
                             </Grid>
                         </Button>
                         <Border DockPanel.Dock="Right" Width="1" Background="#A9B4BF" />
-                        <Button DockPanel.Dock="Right" Style="{StaticResource FlatBarButton}" Width="17" Padding="0"
+                        <Button AutomationProperties.Name="Previous Locations" DockPanel.Dock="Right" Style="{StaticResource FlatBarButton}" Width="17" Padding="0"
                                 Click="RecentPages_Click" ToolTip="Previous Locations">
                             <Path Data="M0,0 L5,0 L2.5,3 Z" Fill="#00025C" />
                         </Button>
@@ -129,7 +129,7 @@
                                                 Content="{Binding Title}"
                                                 Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                 CommandParameter="{Binding Target}" />
-                                        <Button Style="{StaticResource FlatBarButton}" Height="20" Width="15" Padding="0"
+                                        <Button AutomationProperties.Name="{Binding Title, StringFormat='Pages in {0}'}" Style="{StaticResource FlatBarButton}" Height="20" Width="15" Padding="0"
                                                 Tag="{Binding}" Click="BreadcrumbArrow_Click"
                                                 Visibility="{Binding HasChildren, Converter={StaticResource BoolToVis}}">
                                             <Path Data="M0,0 L4,4 L0,8 Z" Fill="#33475F" />
@@ -142,13 +142,13 @@
                 </Border>
                 <!-- Search -->
                 <Grid Grid.Column="2" Width="235" Height="22">
-                    <TextBox x:Name="SearchBox" Style="{StaticResource SearchBox}" Tag="Search Control Panel"
+                    <TextBox AutomationProperties.Name="Search Control Panel" x:Name="SearchBox" Style="{StaticResource SearchBox}" Tag="Search Control Panel"
                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" PreviewKeyDown="SearchBox_PreviewKeyDown" />
                     <!-- Windows 7: a blue magnifier while empty; a clear (x) button once there is text. -->
                     <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0" IsHitTestVisible="False"
                           Visibility="{Binding HasSearchText, Converter={StaticResource InverseBoolToVis}}"
                           Stroke="#2E66B0" StrokeThickness="1.7" Data="M5.5,1 A4.5,4.5 0 1 1 5.4,1 Z M8.8,8.8 L13,13" />
-                    <Button HorizontalAlignment="Right" Width="22" Margin="0,1,1,1" Padding="0"
+                    <Button AutomationProperties.Name="Clear" HorizontalAlignment="Right" Width="22" Margin="0,1,1,1" Padding="0"
                             Style="{StaticResource FlatBarButton}" Command="{Binding ClearSearchCommand}"
                             Visibility="{Binding HasSearchText, Converter={StaticResource BoolToVis}}" ToolTip="Clear">
                         <Path Stroke="#5B6B80" StrokeThickness="1.6" Data="M1,1 L9,9 M9,1 L1,9" />

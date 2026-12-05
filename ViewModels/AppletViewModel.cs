@@ -99,6 +99,7 @@ namespace ClassicControlPanel.ViewModels
 
         internal void OnSettingChanged()
         {
+            foreach (var s in AllSettings) s.NotifyCondition();
             RaiseAll(nameof(HasChanges), nameof(ApplyNeedsShield));
             if (HasChanges) StatusMessage = null;
             CommandManager.InvalidateRequerySuggested();
@@ -128,8 +129,46 @@ namespace ClassicControlPanel.ViewModels
             IsLoading = false;
             OnSettingChanged();
 
-            foreach (var table in settings.Where(s => s.Def.Control == "info_list"))
+            foreach (var table in settings.Where(s => s.Def.HasTable))
                 _ = table.LoadTableAsync();
+        }
+
+        /// <summary>Reloads every table on the page (after an account or list change).</summary>
+        internal void ReloadTables()
+        {
+            foreach (var table in AllSettings.Where(s => s.Def.HasTable))
+                _ = table.LoadTableAsync();
+        }
+
+        /// <summary>
+        /// "enabled_when": "setting.id=value" holds while that setting's pending value equals value. A condition on a
+        /// setting that is missing or unavailable on this Windows version never disables anything.
+        /// </summary>
+        internal bool IsConditionMet(string condition)
+        {
+            if (string.IsNullOrEmpty(condition)) return true;
+            int eq = condition.IndexOf('=');
+            if (eq < 0) return true;
+            string id = condition.Substring(0, eq), value = condition.Substring(eq + 1);
+            var other = AllSettings.FirstOrDefault(s => s.Def.Id == id);
+            return other == null || !other.IsEnabled || ValueComparer.Equal(other.Value, value);
+        }
+
+        /// <summary>
+        /// Puts settings back to their Windows defaults as pending changes (applied with OK/Apply like any other change):
+        /// choice lists to each row's default, "empty deletes" values to empty, others to default_value.
+        /// ids limits the reset to those settings.
+        /// </summary>
+        internal void ResetToDefaults(ICollection<string> ids)
+        {
+            foreach (var s in AllSettings.Where(s => s.IsEnabled && (ids == null || ids.Count == 0 || ids.Contains(s.Def.Id))))
+            {
+                if (s.Def.Control == "choice_list") s.ResetRows();
+                else if (!s.Def.IsWritable) continue;
+                else if (s.Def.EmptyDeletes) s.Value = string.Empty;
+                else if (s.Def.DefaultValue != null) s.Value = s.Def.DefaultValue;
+            }
+            OnSettingChanged();
         }
 
         private static List<OptionDefinition> SafeOptions(string provider)
@@ -155,7 +194,7 @@ namespace ClassicControlPanel.ViewModels
             StatusIsError = false;
             StatusMessage = "Applying changes…";
 
-            var changes = dirty.Select(s => new PendingChange { Item = s.Def, NewValue = s.Value, Option = s.SelectedOptionDefinition }).ToList();
+            var changes = dirty.Select(s => new PendingChange { Item = s.Def, NewValue = s.Value, Option = s.SelectedOptionDefinition, RowValues = s.ChangedRows }).ToList();
             ApplyResult result;
             try { result = await Task.Run(() => SettingsBackend.ApplyChanges(changes)); }
             catch (Exception ex)
@@ -169,6 +208,7 @@ namespace ClassicControlPanel.ViewModels
                 // Re-read from the OS so the page shows what Windows actually stored.
                 var reread = await Task.Run(() => dirty.Select(s => SettingsBackend.Read(s.Def)).ToList());
                 for (int i = 0; i < dirty.Count; i++) dirty[i].Load(reread[i]);
+                foreach (var list in dirty.Where(s => s.Def.Control == "choice_list")) await list.LoadTableAsync();
                 StatusIsError = false;
                 StatusMessage = result.Notices.Count > 0 ? string.Join(" ", result.Notices) : "Your changes have been applied.";
             }
@@ -247,6 +287,16 @@ namespace ClassicControlPanel.ViewModels
         public bool HasNote => !string.IsNullOrEmpty(Note);
         public bool ShowShield => Def.RequiresAdmin && !UacHelper.IsElevated;
 
+        /// <summary>Enabled and its enabled_when condition holds (e.g. per-icon behaviours greyed while "Always show all icons" is on).</summary>
+        public bool IsInteractive => IsEnabled && _owner.IsConditionMet(Def.EnabledWhen);
+
+        internal void NotifyCondition()
+        {
+            if (string.IsNullOrEmpty(Def.EnabledWhen)) return;
+            Raise(nameof(IsInteractive));
+            foreach (var row in Rows) row.NotifyEnabled();
+        }
+
         public ObservableCollection<OptionViewModel> Options { get; } = new ObservableCollection<OptionViewModel>();
 
         // ---- value ---------------------------------------------------------------------------
@@ -263,7 +313,29 @@ namespace ClassicControlPanel.ViewModels
             }
         }
 
-        public bool IsDirty => Def.IsWritable && IsEnabled && _value.IsDirty;
+        public bool IsDirty => Def.Control == "choice_list"
+            ? IsEnabled && Rows.Any(r => r.IsDirty)
+            : Def.IsWritable && IsEnabled && _value.IsDirty;
+
+        // ---- choice_list rows ----------------------------------------------------------------------
+
+        public ObservableCollection<ChoiceRowViewModel> Rows { get; } = new ObservableCollection<ChoiceRowViewModel>();
+
+        /// <summary>The rows whose behaviour changed (key → new value), or null.</summary>
+        public IDictionary<string, string> ChangedRows => Def.Control == "choice_list"
+            ? Rows.Where(r => r.IsDirty).GroupBy(r => r.Key).ToDictionary(g => g.Key, g => g.First().Value)
+            : null;
+
+        internal void OnRowChanged()
+        {
+            Raise(nameof(IsDirty));
+            _owner.OnSettingChanged();
+        }
+
+        internal void ResetRows()
+        {
+            foreach (var row in Rows) row.ResetToDefault();
+        }
 
         public bool IsChecked
         {
@@ -329,6 +401,7 @@ namespace ClassicControlPanel.ViewModels
         internal void Revert()
         {
             _value.Revert();
+            foreach (var row in Rows) row.Revert();
             NotifyValue();
         }
 
@@ -373,18 +446,35 @@ namespace ClassicControlPanel.ViewModels
 
         // ---- info_list tables -------------------------------------------------------------------
 
-        public ProviderTable Table { get => _table; private set { Set(ref _table, value); RaiseAll(nameof(TableMessage), nameof(HasTableMessage), nameof(TableNeedsElevation), nameof(HasRows)); } }
+        public ProviderTable Table { get => _table; private set { Set(ref _table, value); RaiseAll(nameof(TableMessage), nameof(HasTableMessage), nameof(TableNeedsElevation), nameof(HasRows), nameof(FirstRow)); } }
+        /// <summary>account_tile: the single row of the table.</summary>
+        public ProviderRow FirstRow => _table?.Rows.FirstOrDefault();
         public bool IsTableLoading { get => _isTableLoading; private set => Set(ref _isTableLoading, value); }
         public string TableMessage => _table?.Message;
         public bool HasTableMessage => !string.IsNullOrEmpty(TableMessage);
         public bool TableNeedsElevation => _table != null && _table.NeedsElevation && !UacHelper.IsElevated;
         public bool HasRows => _table != null && _table.Rows.Count > 0;
+        public bool IsTableReadOnly => _table != null && _table.IsReadOnly;
 
         public async Task LoadTableAsync()
         {
             if (IsUnavailable || string.IsNullOrEmpty(Def.Provider)) return;
             IsTableLoading = true;
             Table = await Task.Run(() => DataProviders.GetTable(Def.Provider));
+            if (Def.Control == "choice_list")
+            {
+                // Keep the order the user saw: Explorer moves a changed tray icon to the top of its list,
+                // and a reload after Apply should not make rows jump. New rows go to the end.
+                var previous = new Dictionary<string, int>();
+                foreach (var r in Rows) if (r.Key != null && !previous.ContainsKey(r.Key)) previous[r.Key] = previous.Count;
+                var fresh = Table.Rows.Where(r => r.Choices != null && r.Key != null)
+                    .Select((r, i) => new { Row = r, Order = previous.TryGetValue(r.Key, out int p) ? p : previous.Count + i })
+                    .OrderBy(x => x.Order).Select(x => x.Row).ToList();
+                Rows.Clear();
+                foreach (var row in fresh) Rows.Add(new ChoiceRowViewModel(this, row));
+                Raise(nameof(IsDirty));
+                _owner.OnSettingChanged();
+            }
             IsTableLoading = false;
             _owner.OnTableStateChanged();
         }
@@ -414,6 +504,17 @@ namespace ClassicControlPanel.ViewModels
                 _owner.Main?.RestartElevated();
                 return;
             }
+            if (spec == "reset_defaults" || spec.StartsWith("reset_defaults:", StringComparison.Ordinal))
+            {
+                var ids = spec.Length > 15 ? spec.Substring(15).Split(',') : new string[0];
+                _owner.ResetToDefaults(ids);
+                return;
+            }
+            if (spec.StartsWith("account:", StringComparison.Ordinal))
+            {
+                await RunAccountTask(spec.Substring(8), null);
+                return;
+            }
 
             IsBusy = true;
             ActionStatus = "Working…";
@@ -425,6 +526,11 @@ namespace ClassicControlPanel.ViewModels
         private async void ExecuteRowAction(object parameter)
         {
             if (!(parameter is RowAction action)) return;
+            if (action.Kind == "account")
+            {
+                await RunAccountTask(action.Payload, action.Payload2);
+                return;
+            }
             if (!string.IsNullOrEmpty(action.Confirm) && !UiServices.Confirm(action.Confirm)) return;
 
             IsBusy = true;
@@ -437,11 +543,87 @@ namespace ClassicControlPanel.ViewModels
             finally { IsBusy = false; }
         }
 
+        /// <summary>User Accounts tasks: ask for input on the UI thread, then change the account off it.</summary>
+        private async Task RunAccountTask(string task, string user)
+        {
+            var work = AccountTasks.Prepare(task, user, _owner.Main);
+            if (work == null) return;
+            IsBusy = true;
+            ActionStatus = "Working…";
+            try
+            {
+                ActionStatus = await Task.Run(work);
+                _owner.ReloadTables();
+            }
+            catch (Exception ex) { ActionStatus = SettingsBackend.Describe(ex); }
+            finally { IsBusy = false; }
+        }
+
         private void Browse()
         {
             string path = UiServices.BrowseFile(Def.FileFilter, Environment.ExpandEnvironmentVariables(Value ?? string.Empty));
             if (!string.IsNullOrEmpty(path)) Value = path;
         }
+    }
+
+    /// <summary>One row of a choice_list (e.g. a notification area icon and its behaviour).</summary>
+    public sealed class ChoiceRowViewModel : ObservableObject
+    {
+        private readonly SettingViewModel _owner;
+        private readonly string _original;
+        private string _value;
+
+        public ChoiceRowViewModel(SettingViewModel owner, ProviderRow row)
+        {
+            _owner = owner;
+            Row = row;
+            _original = _value = row.Value;
+            Choices = row.Choices;
+            // A stored value outside the known choices is shown rather than silently mapped.
+            if (!Choices.Any(c => c.Value == row.Value))
+                Choices = Choices.Concat(new[] { new OptionDefinition { Label = "Custom (" + row.Value + ")", Value = row.Value } }).ToList();
+        }
+
+        public ProviderRow Row { get; }
+        public string Key => Row.Key;
+        public string Name => Row.Cells.FirstOrDefault();
+        public string Detail => Row.Detail;
+        public bool HasDetail => !string.IsNullOrEmpty(Row.Detail);
+        public object Image => Row.Image;
+        public List<OptionDefinition> Choices { get; }
+        public string Value => _value;
+        public bool IsDirty => _value != _original;
+        public bool IsEnabled => _owner.IsInteractive && !_owner.IsTableReadOnly;
+
+        public OptionDefinition Selected
+        {
+            get => Choices.FirstOrDefault(c => c.Value == _value);
+            set
+            {
+                if (value == null || !IsEnabled || value.Value == _value) return;
+                SetValue(value.Value);
+            }
+        }
+
+        private void SetValue(string value)
+        {
+            _value = value;
+            RaiseAll(nameof(Selected), nameof(IsDirty));
+            _owner.OnRowChanged();
+        }
+
+        internal void ResetToDefault()
+        {
+            if (IsEnabled && Row.DefaultValue != null && Row.DefaultValue != _value) SetValue(Row.DefaultValue);
+        }
+
+        internal void Revert()
+        {
+            _value = _original;
+            RaiseAll(nameof(Selected), nameof(IsDirty));
+        }
+
+        internal void NotifyEnabled() => Raise(nameof(IsEnabled));
     }
 
     public sealed class OptionViewModel : ObservableObject

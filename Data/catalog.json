@@ -8,6 +8,42 @@
         { "text": "Review your computer's status", "applet": "action_center" },
         { "text": "Back up your computer", "applet": "backup_restore" },
         { "text": "Find and fix problems", "applet": "troubleshooting" }
+      ],
+      "page": [
+        { "applet": "action_center", "links": [
+          { "text": "Review your computer's status and resolve issues" },
+          { "text": "Change User Account Control settings", "section": "User Account Control", "admin": true },
+          { "text": "Troubleshoot common computer problems", "applet": "troubleshooting" },
+          { "text": "Restore your computer to an earlier time", "applet": "recovery", "section": "System Restore" } ] },
+        { "applet": "windows_firewall", "links": [
+          { "text": "Check firewall status" },
+          { "text": "Allow a program through Windows Firewall" } ] },
+        { "applet": "system", "links": [
+          { "text": "View amount of RAM and processor speed" },
+          { "text": "Check the Windows Experience Index", "applet": "performance", "section": "Windows Experience Index" },
+          { "text": "Allow remote access", "section": "Remote settings", "admin": true },
+          { "text": "See the name of this computer", "section": "Computer description" },
+          { "text": "Device Manager", "applet": "device_manager", "admin": true } ] },
+        { "applet": "windows_update", "links": [
+          { "text": "Turn automatic updating on or off", "section": "Important updates" },
+          { "text": "Check for updates", "section": "Status" },
+          { "text": "View installed updates", "applet": "programs_features", "section": "View installed updates" } ] },
+        { "applet": "power_options", "links": [
+          { "text": "Require a password when the computer wakes", "section": "Power buttons and lid" },
+          { "text": "Change what the power buttons do", "section": "Power buttons and lid" },
+          { "text": "Change when the computer sleeps", "section": "Plugged in" } ] },
+        { "applet": "backup_restore", "links": [
+          { "text": "Back up your computer", "section": "Backup" },
+          { "text": "Restore files from backup", "section": "Backup" } ] },
+        { "applet": "bitlocker", "links": [
+          { "text": "Protect your computer by encrypting data on your disk" },
+          { "text": "Manage BitLocker" } ] },
+        { "applet": "admin_tools", "links": [
+          { "text": "Free up disk space" },
+          { "text": "Defragment your hard drive" },
+          { "text": "Create and format hard disk partitions", "admin": true },
+          { "text": "View event logs", "admin": true },
+          { "text": "Schedule tasks", "admin": true } ] }
       ]
     },
     {
@@ -16,6 +52,19 @@
       "links": [
         { "text": "View network status and tasks", "applet": "network_sharing" },
         { "text": "Choose homegroup and sharing options", "applet": "homegroup" }
+      ],
+      "page": [
+        { "applet": "network_sharing", "links": [
+          { "text": "View network status and tasks" },
+          { "text": "Connect to a network" },
+          { "text": "View network computers and devices" },
+          { "text": "Add a wireless device to the network" } ] },
+        { "applet": "homegroup", "links": [
+          { "text": "Choose homegroup and sharing options" } ] },
+        { "applet": "internet_options", "links": [
+          { "text": "Change your homepage", "section": "Home page" },
+          { "text": "Manage browser add-ons" },
+          { "text": "Delete browsing history and cookies", "section": "Browsing history" } ] }
       ]
     },
     {
@@ -25,6 +74,31 @@
         { "text": "View devices and printers", "applet": "devices_printers" },
         { "text": "Add a device", "applet": "devices_printers" },
         { "text": "Connect to a projector", "applet": "display", "when": "MobilePC" }
+      ],
+      "page": [
+        { "applet": "devices_printers", "links": [
+          { "text": "Add a device", "section": "Devices" },
+          { "text": "Add a printer", "section": "Printers" },
+          { "text": "Mouse", "applet": "mouse" },
+          { "text": "Device Manager", "applet": "device_manager", "admin": true } ] },
+        { "applet": "autoplay", "links": [
+          { "text": "Change default settings for media or devices" },
+          { "text": "Play CDs or other media automatically" } ] },
+        { "applet": "sound", "links": [
+          { "text": "Adjust system volume" },
+          { "text": "Change system sounds", "section": "sounds" },
+          { "text": "Manage audio devices" } ] },
+        { "applet": "power_options", "links": [
+          { "text": "Change power-saving settings", "section": "Preferred plan" },
+          { "text": "Change what the power buttons do", "section": "Power buttons and lid" },
+          { "text": "Require a password when the computer wakes", "section": "Power buttons and lid" },
+          { "text": "Change when the computer sleeps", "section": "Plugged in" },
+          { "text": "Choose a power plan", "section": "Preferred plan" } ] },
+        { "applet": "display", "links": [
+          { "text": "Make text and other items larger or smaller", "section": "Text size" },
+          { "text": "Adjust screen resolution" },
+          { "text": "Connect to an external display" },
+          { "text": "How to correct monitor flicker (refresh rate)" } ] }
       ]
     },
     {
@@ -32,6 +106,23 @@
       "title": "Programs", "icon": "programs", "accent": "#3D7F3A",
       "links": [
         { "text": "Uninstall a program", "applet": "programs_features", "section": "Uninstall or change a program" }
+      ],
+      "page": [
+        { "applet": "programs_features", "links": [
+          { "text": "Uninstall a program", "section": "Uninstall or change a program" },
+          { "text": "Turn Windows features on or off", "section": "Turn Windows features on or off", "admin": true },
+          { "text": "View installed updates", "section": "View installed updates" },
+          { "text": "Run programs made for previous versions of Windows", "applet": "troubleshooting" },
+          { "text": "How to install a program" } ] },
+        { "applet": "default_programs", "links": [
+          { "text": "Change default settings for media or devices", "applet": "autoplay" },
+          { "text": "Make a file type always open in a specific program" },
+          { "text": "Set your default programs" } ] },
+        { "applet": "desktop_gadgets", "links": [
+          { "text": "Add gadgets to the desktop" },
+          { "text": "Get more gadgets online" },
+          { "text": "Uninstall a gadget" },
+          { "text": "Restore desktop gadgets installed with Windows" } ] }
       ]
     },
     {
@@ -40,6 +131,16 @@
       "links": [
         { "text": "Add or remove user accounts", "applet": "user_accounts", "admin": true },
         { "text": "Set up parental controls for any user", "applet": "parental_controls", "admin": true }
+      ],
+      "page": [
+        { "applet": "user_accounts", "links": [
+          { "text": "Change your account picture" },
+          { "text": "Add or remove user accounts", "section": "Manage another account", "admin": true },
+          { "text": "Change your Windows password" } ] },
+        { "applet": "parental_controls", "links": [
+          { "text": "Set up parental controls for any user", "admin": true } ] },
+        { "applet": "credential_manager", "links": [
+          { "text": "Manage Windows credentials" } ] }
       ]
     },
     {
@@ -49,6 +150,38 @@
         { "text": "Change the theme", "applet": "personalization" },
         { "text": "Change desktop background", "applet": "personalization", "section": "Desktop Background" },
         { "text": "Adjust screen resolution", "applet": "display" }
+      ],
+      "page": [
+        { "applet": "personalization", "links": [
+          { "text": "Change the theme" },
+          { "text": "Change desktop background", "section": "Desktop Background" },
+          { "text": "Change sound effects", "applet": "sound", "section": "sounds" },
+          { "text": "Change screen saver", "section": "Screen Saver" } ] },
+        { "applet": "display", "links": [
+          { "text": "Make text and other items larger or smaller", "section": "Text size" },
+          { "text": "Adjust screen resolution" },
+          { "text": "Connect to an external display" } ] },
+        { "applet": "desktop_gadgets", "links": [
+          { "text": "Add gadgets to the desktop" },
+          { "text": "Get more gadgets online" },
+          { "text": "Uninstall a gadget" },
+          { "text": "Restore desktop gadgets installed with Windows" } ] },
+        { "applet": "taskbar", "links": [
+          { "text": "Customize the Start menu", "section": "Start Menu" },
+          { "text": "Customize icons on the taskbar", "applet": "notification_icons", "section": "Notification area" },
+          { "text": "Change the picture on the Start menu", "applet": "user_accounts" } ] },
+        { "applet": "ease_of_access", "links": [
+          { "text": "Accommodate low vision", "section": "Make the computer easier to see" },
+          { "text": "Use screen reader", "section": "Quick access to common tools" },
+          { "text": "Turn on easy access keys", "section": "Make the keyboard easier to use" },
+          { "text": "Turn High Contrast on or off", "section": "Make the computer easier to see" } ] },
+        { "applet": "folder_options", "links": [
+          { "text": "Specify single- or double-click to open" },
+          { "text": "Show hidden files and folders", "section": "View" } ] },
+        { "applet": "fonts", "links": [
+          { "text": "Preview, delete, or show and hide fonts", "section": "Installed fonts" },
+          { "text": "Change Font Settings", "section": "Font settings" },
+          { "text": "Adjust ClearType text", "section": "Font settings" } ] }
       ]
     },
     {
@@ -57,6 +190,19 @@
       "links": [
         { "text": "Change keyboards or other input methods", "applet": "region", "section": "Keyboards and Languages" },
         { "text": "Change display language", "applet": "region", "section": "Keyboards and Languages", "when": "MultiLanguage" }
+      ],
+      "page": [
+        { "applet": "date_time", "links": [
+          { "text": "Set the time and date" },
+          { "text": "Change the time zone" },
+          { "text": "Add clocks for different time zones", "section": "clocks" },
+          { "text": "Add the Clock gadget to the desktop", "applet": "desktop_gadgets" } ] },
+        { "applet": "region", "links": [
+          { "text": "Install or uninstall display languages", "section": "Keyboards and Languages", "admin": true, "when": "MultiLanguage" },
+          { "text": "Change display language", "section": "Keyboards and Languages", "when": "MultiLanguage" },
+          { "text": "Change location", "section": "Location" },
+          { "text": "Change the date, time, or number format", "section": "Formats" },
+          { "text": "Change keyboards or other input methods", "section": "Keyboards and Languages" } ] }
       ]
     },
     {
@@ -65,6 +211,17 @@
       "links": [
         { "text": "Let Windows suggest settings", "applet": "ease_of_access" },
         { "text": "Optimize visual display", "applet": "ease_of_access", "section": "Make the computer easier to see" }
+      ],
+      "page": [
+        { "applet": "ease_of_access", "links": [
+          { "text": "Let Windows suggest settings" },
+          { "text": "Optimize visual display", "section": "Make the computer easier to see" },
+          { "text": "Replace sounds with visual cues" },
+          { "text": "Change how your mouse works", "section": "Make the mouse easier to use" },
+          { "text": "Change how your keyboard works", "section": "Make the keyboard easier to use" } ] },
+        { "applet": "speech", "links": [
+          { "text": "Start speech recognition" },
+          { "text": "Set up a microphone" } ] }
       ]
     }
   ],
@@ -151,7 +308,7 @@
       "heading": "Store credentials for automatic logon", "icon": "key", "accent": "#B08A1E",
       "description": "Use Credential Manager to store credentials, such as user names and passwords, that you use to log on to websites or other computers on a network.",
       "keywords": [ "password", "credentials", "vault", "logon", "windows credentials" ],
-      "tasks": [ { "text": "Manage Windows Credentials", "applet": "credential_manager" } ],
+      "tasks": [ { "text": "Manage Windows credentials", "applet": "credential_manager" } ],
       "see_also": [ "user_accounts" ]
     },
     {
@@ -418,7 +575,7 @@
       "description": "Change date, time and number formats, your location, and keyboards or input languages.",
       "keywords": [ "format", "date format", "currency", "decimal", "language", "keyboard layout", "location", "locale" ],
       "tasks": [
-        { "text": "Change date, time, or number formats", "applet": "region", "section": "Formats" },
+        { "text": "Change the date, time, or number format", "applet": "region", "section": "Formats" },
         { "text": "Change location", "applet": "region", "section": "Location" },
         { "text": "Change keyboards or other input methods", "applet": "region", "section": "Keyboards and Languages" }
       ],
@@ -485,7 +642,7 @@
       "keywords": [ "account", "user", "password", "administrator", "picture", "uac" ],
       "tasks": [
         { "text": "Change your account picture", "applet": "user_accounts" },
-        { "text": "Add or remove user accounts", "applet": "user_accounts", "section": "Manage accounts", "admin": true },
+        { "text": "Add or remove user accounts", "applet": "user_accounts", "section": "Manage another account", "admin": true },
         { "text": "Change User Account Control settings", "applet": "action_center", "section": "User Account Control", "admin": true }
       ],
       "see_also": [ "credential_manager", "parental_controls" ]
@@ -549,6 +706,73 @@
       "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers",
       "value_name": "DisableAutoplay", "value_kind": "DWord", "on_value": "0", "off_value": "1", "default_value": "0",
       "refresh_mechanism": "SHChangeNotify" },
+    { "id": "ap.media.cdaudio", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Audio CD", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "PlayCDAudioOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:PlayCDAudioOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.cdenhanced", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Enhanced audio CD", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "PlayEnhancedCDOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:PlayEnhancedCDOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.dvd", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "DVD movie", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "PlayDVDMovieOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:PlayDVDMovieOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.dvdenhanced", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Enhanced DVD movie", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "PlayEnhancedDVDOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:PlayEnhancedDVDOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.software", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Software and games", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "AutorunINFLegacyArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:AutorunINFLegacyArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.pictures", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Pictures", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "ShowPicturesOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:ShowPicturesOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.video", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Video files", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "PlayVideoFilesOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:PlayVideoFilesOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.audio", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Audio files", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "PlayMusicFilesOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:PlayMusicFilesOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.blankcd", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Blank CD", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "HandleCDBurningOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:HandleCDBurningOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.blankdvd", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Blank DVD", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "HandleDVDBurningOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:HandleDVDBurningOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.blankbd", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Blank BD", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "HandleBDBurningOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:HandleBDBurningOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.mixed", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Mixed content", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "MixedContentOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:MixedContentOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.bluray", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Blu-ray disc movie", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "PlayBluRayOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:PlayBluRayOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.dvdaudio", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "DVD-Audio", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "PlayDVDAudioOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:PlayDVDAudioOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.vcd", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Video CD", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "PlayVideoCDMovieOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:PlayVideoCDMovieOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.media.svcd", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Super Video CD", "control": "dropdown",
+      "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\UserChosenExecuteHandlers",
+      "mirror_paths": [ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlersDefaultSelection" ], "value_name": "PlaySuperVideoCDMovieOnArrival", "value_kind": "String",
+      "empty_deletes": true, "options_provider": "AutoplayHandlers:PlaySuperVideoCDMovieOnArrival", "refresh_mechanism": "None" },
+    { "id": "ap.reset", "category": "hardware_sound", "applet": "autoplay", "section": "Media", "label": "Reset all defaults", "control": "action",
+      "backend_type": "api", "api_or_command": "reset_defaults",
+      "description": "Puts every choice above back to \"Choose a default\". Nothing changes until you click OK or Apply." },
 
     { "id": "br.restorepoints", "category": "system_security", "applet": "backup_restore", "section": "System protection",
       "label": "Restore points", "control": "info_list", "backend_type": "provider", "provider": "RestorePoints" },
@@ -770,6 +994,13 @@
       "label": "Flush DNS resolver cache", "control": "action", "backend_type": "api", "api_or_command": "api:FlushDns",
       "description": "Clears cached name lookups. Use this when a website or computer name resolves to an old address." },
 
+    { "id": "ni.icons", "category": "appearance", "applet": "notification_icons", "section": "Notification area",
+      "label": "Icons", "control": "choice_list", "backend_type": "provider", "provider": "NotifyIcons", "enabled_when": "ni.autotray=1",
+      "description": "If you choose to hide icons and notifications, you won't be notified about changes or updates. To view hidden icons at any time, click the arrow next to the notification area on the taskbar.",
+      "refresh_mechanism": "None" },
+    { "id": "ni.restore", "category": "appearance", "applet": "notification_icons", "section": "Notification area",
+      "label": "Restore default icon behaviors", "control": "link", "backend_type": "api", "api_or_command": "reset_defaults:ni.icons",
+      "requires_capability": "TrayIconPrefs" },
     { "id": "ni.autotray", "category": "appearance", "applet": "notification_icons", "section": "Notification area",
       "label": "Always show all icons and notifications on the taskbar", "control": "checkbox",
       "backend_type": "registry", "registry_hive": "HKCU", "registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
@@ -1142,17 +1373,25 @@
       "label": "Check the computer for memory problems", "control": "action", "backend_type": "api",
       "api_or_command": "launch:%windir%\\System32\\MdSched.exe" },
 
-    { "id": "ua.current", "category": "user_accounts", "applet": "user_accounts", "section": "Your account",
-      "label": "Your account", "control": "info_list", "backend_type": "provider", "provider": "CurrentUser" },
-    { "id": "ua.users", "category": "user_accounts", "applet": "user_accounts", "section": "Manage accounts",
-      "label": "Local user accounts", "control": "info_list", "backend_type": "provider", "provider": "LocalUsers" },
-    { "id": "ua.netplwiz", "category": "user_accounts", "applet": "user_accounts", "section": "Manage accounts",
-      "label": "Advanced user account management", "control": "action", "backend_type": "api",
+    { "id": "ua.tile", "category": "user_accounts", "applet": "user_accounts", "label": "Your account", "control": "account_tile",
+      "backend_type": "provider", "provider": "AccountTile" },
+    { "id": "ua.password", "category": "user_accounts", "applet": "user_accounts", "label": "Change your password", "control": "link",
+      "backend_type": "api", "api_or_command": "account:password" },
+    { "id": "ua.removepassword", "category": "user_accounts", "applet": "user_accounts", "label": "Remove your password", "control": "link",
+      "backend_type": "api", "api_or_command": "account:removepassword" },
+    { "id": "ua.rename", "category": "user_accounts", "applet": "user_accounts", "label": "Change your account name", "control": "link",
+      "backend_type": "api", "api_or_command": "account:rename", "requires_admin": true },
+    { "id": "ua.type", "category": "user_accounts", "applet": "user_accounts", "label": "Change your account type", "control": "link",
+      "backend_type": "api", "api_or_command": "account:type", "requires_admin": true },
+    { "id": "ua.uac", "category": "user_accounts", "applet": "user_accounts", "label": "Change User Account Control settings", "control": "link",
+      "backend_type": "api", "api_or_command": "applet:action_center", "requires_admin": true },
+    { "id": "ua.users", "category": "user_accounts", "applet": "user_accounts", "section": "Manage another account",
+      "label": "Accounts on this computer", "control": "info_list", "backend_type": "provider", "provider": "LocalUsers" },
+    { "id": "ua.create", "category": "user_accounts", "applet": "user_accounts", "section": "Manage another account",
+      "label": "Create a new account", "control": "link", "backend_type": "api", "api_or_command": "account:create", "requires_admin": true },
+    { "id": "ua.netplwiz", "category": "user_accounts", "applet": "user_accounts", "section": "Manage another account",
+      "label": "Advanced user account management", "control": "link", "backend_type": "api",
       "api_or_command": "launch:%windir%\\System32\\Netplwiz.exe" },
-    { "id": "ua.uac", "category": "user_accounts", "applet": "user_accounts", "section": "Manage accounts",
-      "label": "Change User Account Control settings", "control": "action", "backend_type": "api", "api_or_command": "applet:action_center" },
-    { "id": "ua.creds", "category": "user_accounts", "applet": "user_accounts", "section": "Manage accounts",
-      "label": "Manage your credentials", "control": "action", "backend_type": "api", "api_or_command": "applet:credential_manager" },
 
     { "id": "wd.status", "category": "system_security", "applet": "windows_defender", "label": "Protection status", "control": "info_list",
       "backend_type": "provider", "provider": "DefenderStatus" },

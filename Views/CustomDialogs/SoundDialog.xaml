@@ -46,7 +46,7 @@
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
             <Button Style="{StaticResource DialogButton}" Content="OK" IsDefault="True" Command="{Binding OkCommand}" />
             <Button Style="{StaticResource DialogButton}" Content="Cancel" IsCancel="True" Command="{Binding CancelCommand}" />
-            <Button Style="{StaticResource DialogButton}" Content="Apply" Command="{Binding ApplyCommand}" />
+            <Button Style="{StaticResource DialogButton}" Content="_Apply" Command="{Binding ApplyCommand}" />
         </StackPanel>
         <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="2,6,0,0"
                    Foreground="{StaticResource Win7.GrayTextBrush}" Visibility="{Binding HasStatus, Converter={StaticResource BoolToVis}}" />

@@ -67,6 +67,9 @@ namespace ClassicControlPanel.Services
 
         public static List<OptionDefinition> GetOptions(string provider)
         {
+            if (provider != null && provider.StartsWith("AutoplayHandlers:", StringComparison.Ordinal))
+                return AutoplayOptions(provider.Substring(17));
+
             switch (provider)
             {
                 case "PowerSchemes":
@@ -116,6 +119,72 @@ namespace ClassicControlPanel.Services
             }
         }
 
+        // ---- AutoPlay ------------------------------------------------------------------------------
+
+        private const string AutoplayRoot = @"Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers";
+
+        /// <summary>Events whose content can also just be opened in a folder (Windows 7 offers "Open folder to view files").</summary>
+        private static readonly string[] OpenFolderEvents =
+        {
+            "ShowPicturesOnArrival", "PlayVideoFilesOnArrival", "PlayMusicFilesOnArrival", "MixedContentOnArrival", "AutorunINFLegacyArrival"
+        };
+
+        /// <summary>
+        /// The handlers registered for one AutoPlay event (HKLM and HKCU EventHandlers\&lt;event&gt;), labelled like Windows 7:
+        /// "&lt;Action&gt; using &lt;Provider&gt;", then "Take no action" and "Ask me every time". "" = no choice made yet.
+        /// </summary>
+        private static List<OptionDefinition> AutoplayOptions(string eventName)
+        {
+            var names = new List<string>();
+            if (eventName == "AutorunINFLegacyArrival") names.Add("MSAutoRun");
+            foreach (var hive in new[] { RegistryHive.LocalMachine, RegistryHive.CurrentUser })
+                names.AddRange(RegistryService.GetValueNames(hive, AutoplayRoot + @"\EventHandlers\" + eventName, RegistryService.NativeView));
+            if (OpenFolderEvents.Contains(eventName)) names.Add("MSOpenFolder");
+
+            var list = new List<OptionDefinition> { new OptionDefinition { Label = "Choose a default", Value = string.Empty } };
+            foreach (var handler in names.Where(n => n.Length > 0 && n != "MSTakeNoAction" && n != "MSPromptEachTime").Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                string label = AutoplayHandlerLabel(handler, true);
+                if (label != null) list.Add(new OptionDefinition { Label = label, Value = handler });
+            }
+            list.Add(new OptionDefinition { Label = AutoplayHandlerLabel("MSTakeNoAction", false) ?? "Take no action", Value = "MSTakeNoAction" });
+            list.Add(new OptionDefinition { Label = AutoplayHandlerLabel("MSPromptEachTime", false) ?? "Ask me every time", Value = "MSPromptEachTime" });
+            return list;
+        }
+
+        private static string AutoplayHandlerLabel(string handler, bool withProvider)
+        {
+            foreach (var hive in new[] { RegistryHive.CurrentUser, RegistryHive.LocalMachine })
+            {
+                string path = AutoplayRoot + @"\Handlers\" + handler;
+                string action = Indirect(RegistryService.ReadString(hive, path, "Action", RegistryService.NativeView));
+                if (string.IsNullOrWhiteSpace(action) || action == "-") continue;
+                string provider = Indirect(RegistryService.ReadString(hive, path, "Provider", RegistryService.NativeView));
+                // Some handlers carry a placeholder provider such as "<AutoRun>"; Windows 7 shows the action alone then.
+                bool realProvider = !string.IsNullOrWhiteSpace(provider) && !provider.StartsWith("<", StringComparison.Ordinal) && !action.Contains(provider);
+                return withProvider && realProvider
+                    ? action + " using " + provider
+                    : action;
+            }
+            return null;
+        }
+
+        private static string Indirect(string value) =>
+            value == null ? null : Win32Interop.LoadIndirectString(Environment.ExpandEnvironmentVariables(value));
+
+        // =====================================================================================
+        //  Editable tables (choice_list): write the changed rows, return the previous values
+        // =====================================================================================
+
+        public static Dictionary<string, string> WriteRows(string provider, IDictionary<string, string> values)
+        {
+            switch (provider)
+            {
+                case "NotifyIcons": return TrayNotifyService.SetBehaviors(values);
+                default: throw new NotSupportedException("The list '" + provider + "' cannot be changed.");
+            }
+        }
+
         // =====================================================================================
         //  Table providers
         // =====================================================================================
@@ -141,6 +210,8 @@ namespace ClassicControlPanel.Services
                     case "DefaultAssociations": return DefaultAssociations();
                     case "Fonts": return Fonts();
                     case "LocalUsers": return LocalUsers();
+                    case "AccountTile": return AccountTile();
+                    case "NotifyIcons": return TrayNotifyService.GetIcons();
                     case "CurrentUser": return CurrentUser();
                     case "InputLanguages": return InputLanguages();
                     case "AdminTools": return AdminTools();
@@ -471,14 +542,51 @@ namespace ClassicControlPanel.Services
             return t;
         }
 
+        /// <summary>
+        /// "Manage another account": the accounts Windows 7 lists (enabled accounts, plus Guest), each with the tasks
+        /// Windows 7 offers for it. The tasks are handled by the view model (they ask for input first).
+        /// </summary>
         private static ProviderTable LocalUsers()
         {
-            var t = new ProviderTable { Columns = { new ProviderColumn("User", 160), new ProviderColumn("Full name", 180), new ProviderColumn("Status", 100) } };
-            foreach (var o in Query(@"\\.\root\CIMV2", "SELECT Name, FullName, Disabled, Lockout FROM Win32_UserAccount WHERE LocalAccount = True"))
+            var t = new ProviderTable { Columns = { new ProviderColumn("Account", 150), new ProviderColumn("User name", 110), new ProviderColumn("Type", 100), new ProviderColumn("Status", 60) } };
+            foreach (var a in UserAccountService.GetAccounts().Where(a => !a.IsHidden && (!a.IsDisabled || a.IsGuest)))
             {
-                bool disabled = Prop(o, "Disabled") == "True";
-                t.Rows.Add(new ProviderRow { Cells = new[] { Prop(o, "Name"), Prop(o, "FullName"), disabled ? "Disabled" : Prop(o, "Lockout") == "True" ? "Locked out" : "Active" } });
+                var row = new ProviderRow
+                {
+                    Cells = new[] { a.DisplayName + (a.IsCurrent ? " (you)" : string.Empty), a.Name, a.IsGuest ? "Guest" : a.TypeText, a.IsDisabled ? "Off" : "Active" }
+                };
+                if (!a.IsGuest)
+                {
+                    row.Actions.Add(new RowAction { Label = "Name", Kind = "account", Payload = "rename", Payload2 = a.Name, RequiresAdmin = true });
+                    row.Actions.Add(new RowAction { Label = "Type", Kind = "account", Payload = "type", Payload2 = a.Name, RequiresAdmin = true });
+                    if (!a.IsCurrent && !a.IsMicrosoftAccount)
+                        row.Actions.Add(new RowAction { Label = "Password", Kind = "account", Payload = "password", Payload2 = a.Name, RequiresAdmin = true });
+                    if (!a.IsCurrent)
+                        row.Actions.Add(new RowAction { Label = "Delete", Kind = "account", Payload = "delete", Payload2 = a.Name, RequiresAdmin = true });
+                }
+                t.Rows.Add(row);
             }
+            return t;
+        }
+
+        /// <summary>The account tile of the Windows 7 page: picture, name, account type.</summary>
+        private static ProviderTable AccountTile()
+        {
+            var t = new ProviderTable { Columns = { new ProviderColumn("Name"), new ProviderColumn("Type") } };
+            var current = UserAccountService.GetCurrent();
+            if (current == null)
+            {
+                using (var id = WindowsIdentity.GetCurrent())
+                    t.Rows.Add(new ProviderRow { Cells = new[] { id.Name, "Domain account" }, Image = UserAccountService.GetPicture(Environment.UserName) });
+                return t;
+            }
+            t.Rows.Add(new ProviderRow
+            {
+                Key = current.Name,
+                Cells = new[] { current.DisplayName, current.TypeText },
+                Detail = current.IsMicrosoftAccount ? "Microsoft account" : null,
+                Image = UserAccountService.GetPicture(current.Name)
+            });
             return t;
         }
 

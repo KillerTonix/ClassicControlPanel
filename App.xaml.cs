@@ -88,6 +88,12 @@ namespace ClassicControlPanel
                 return dialog.ShowDialog();
             };
 
+            UiServices.Prompt = request =>
+            {
+                var dialog = new PromptDialog(request) { Owner = ActiveOwner(main) };
+                return dialog.ShowDialog() == true ? dialog.Result : null;
+            };
+
             UiServices.ConfirmDisplaySettings = () =>
                 new KeepDisplayDialog { Owner = ActiveOwner(main) }.ShowDialog() == true;
 

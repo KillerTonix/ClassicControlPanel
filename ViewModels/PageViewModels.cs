@@ -17,6 +17,8 @@ namespace ClassicControlPanel.ViewModels
         public ICommand Command { get; }
         public object Parameter { get; }
         public bool ShowShield { get; }
+        /// <summary>Category pages draw a thin bar after every link of an applet except its last.</summary>
+        public bool HasSeparator { get; set; }
     }
 
     public sealed class AppletTileViewModel
@@ -64,6 +66,7 @@ namespace ClassicControlPanel.ViewModels
         public AppletEntryViewModel(AppletTileViewModel tile, List<TaskLinkViewModel> tasks)
         {
             Tile = tile; Tasks = tasks;
+            for (int i = 0; i < tasks.Count; i++) tasks[i].HasSeparator = i < tasks.Count - 1;
         }
         public AppletTileViewModel Tile { get; }
         public List<TaskLinkViewModel> Tasks { get; }
@@ -113,9 +116,11 @@ namespace ClassicControlPanel.ViewModels
         {
             Title = category.Title;
             Nav = BuildNav(main, category.Id);
-            Entries = main.Catalog.Applets
-                .Where(a => a.Categories.Contains(category.Id, StringComparer.OrdinalIgnoreCase))
-                .Select(a => new AppletEntryViewModel(new AppletTileViewModel(main, a), Tasks(main, a)))
+            // Windows 7's own selection and order of applets and links for this page (see catalog "page").
+            Entries = category.Page
+                .Where(e => CapabilityProbe.Check(e.When))
+                .Select(e => new AppletEntryViewModel(new AppletTileViewModel(main, main.Catalog.FindApplet(e.Applet)),
+                    Links(main, e.Links)))
                 .ToList();
             HomeCommand = main.HomeCommand;
         }
@@ -142,7 +147,7 @@ namespace ClassicControlPanel.ViewModels
                 int score = words.All(w => applet.Name.ToLowerInvariant().Contains(w)) ? 0 : 1;
                 var tasks = Tasks(main, applet);
                 var matchingSettings = settings
-                    .Where(s => s.Control != "info_list" && words.All(w => ((s.Label ?? "") + " " + s.Section).ToLowerInvariant().Contains(w)))
+                    .Where(s => !s.HasTable && words.All(w => ((s.Label ?? "") + " " + s.Section).ToLowerInvariant().Contains(w)))
                     .Take(5)
                     .Select(s => new TaskLinkViewModel(s.Label, main.OpenAppletCommand, applet.Id, s.RequiresAdmin));
                 tasks.AddRange(matchingSettings);
@@ -161,6 +166,10 @@ namespace ClassicControlPanel.ViewModels
                 Command = main.OpenCategoryCommand,
                 Parameter = c.Id
             }).ToList();
+
+        private static List<TaskLinkViewModel> Links(MainViewModel main, IEnumerable<TaskLink> links) =>
+            links.Where(l => CapabilityProbe.Check(l.When))
+                .Select(l => new TaskLinkViewModel(l.Text, main.OpenTaskCommand, l, l.Admin)).ToList();
 
         private static List<TaskLinkViewModel> Tasks(MainViewModel main, AppletDefinition applet) =>
             applet.Tasks.Where(t => CapabilityProbe.Check(t.When)).Select(t => new TaskLinkViewModel(t.Text, main.OpenTaskCommand,

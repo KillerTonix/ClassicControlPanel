@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -62,6 +63,38 @@ namespace ClassicControlPanel.ViewModels
         void DiscardChanges();
     }
 
+    /// <summary>A small input dialog (used by the User Accounts tasks).</summary>
+    public sealed class PromptRequest
+    {
+        public string Title { get; set; }
+        public string Heading { get; set; }
+        public string Text { get; set; }
+        public string Warning { get; set; }
+        public string OkText { get; set; } = "OK";
+        public List<PromptField> Fields { get; } = new List<PromptField>();
+        /// <summary>Returns an error message to keep the dialog open, or null to accept.</summary>
+        public Func<IDictionary<string, string>, string> Validate { get; set; }
+    }
+
+    public sealed class PromptField
+    {
+        public string Key { get; set; }
+        public string Label { get; set; }
+        /// <summary>text | password | choice</summary>
+        public string Kind { get; set; } = "text";
+        public string Value { get; set; }
+        public int MaxLength { get; set; }
+        public string Hint { get; set; }
+        public List<PromptChoice> Choices { get; } = new List<PromptChoice>();
+    }
+
+    public sealed class PromptChoice
+    {
+        public string Label { get; set; }
+        public string Value { get; set; }
+        public string Description { get; set; }
+    }
+
     /// <summary>Pages that can be reloaded by the Refresh button.</summary>
     public interface IRefreshablePage
     {
@@ -84,6 +117,9 @@ namespace ClassicControlPanel.ViewModels
 
         /// <summary>(filter, initialPath) → selected path or null.</summary>
         public static Func<string, string, string> BrowseFile = (_, __) => null;
+
+        /// <summary>Asks for a few values (names, passwords, a choice) in a small modal dialog. Returns null when cancelled.</summary>
+        public static Func<PromptRequest, IDictionary<string, string>> Prompt = _ => null;
 
         public static void Info(string text, string caption = "Control Panel") =>
             ShowMessage(text, caption, MessageBoxButton.OK, MessageBoxImage.Information);

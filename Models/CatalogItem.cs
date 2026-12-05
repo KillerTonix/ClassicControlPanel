@@ -76,6 +76,26 @@ namespace ClassicControlPanel.Models
                 a.SeeAlso = a.SeeAlso ?? new List<string>();
             }
 
+            foreach (var c in Categories)
+            {
+                if (c.Page == null || c.Page.Count == 0)
+                {
+                    // No curated page: every applet tagged with the category, alphabetically, with its own tasks.
+                    c.Page = Applets
+                        .Where(a => a.Categories.Contains(c.Id, StringComparer.OrdinalIgnoreCase))
+                        .OrderBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase)
+                        .Select(a => new CategoryPageEntry { Applet = a.Id, Links = a.Tasks })
+                        .ToList();
+                }
+                // Drop entries for applets the catalog doesn't define; resolve each link's target applet.
+                c.Page = c.Page.Where(e => FindApplet(e.Applet) != null).ToList();
+                foreach (var e in c.Page)
+                {
+                    e.Links = e.Links ?? new List<TaskLink>();
+                    foreach (var l in e.Links) l.Applet = l.Applet ?? e.Applet;
+                }
+            }
+
             foreach (var s in Settings)
             {
                 s.Options = s.Options ?? new List<OptionDefinition>();
@@ -117,6 +137,20 @@ namespace ClassicControlPanel.Models
         /// <summary>Genuine Windows icon sources, tried in order (see ShellIconService).</summary>
         [DataMember(Name = "icon_sources")] public List<string> IconSources { get; set; }
         [DataMember(Name = "links")] public List<TaskLink> Links { get; set; }
+        /// <summary>The category page, in Windows 7's order: which applets it lists and their links there.
+        /// An applet can list different links on different pages (Power Options, Display). When absent, the page
+        /// lists every applet tagged with this category, alphabetically, with its own tasks.</summary>
+        [DataMember(Name = "page")] public List<CategoryPageEntry> Page { get; set; }
+    }
+
+    /// <summary>One applet on a category page. Links without an "applet" open this entry's applet.</summary>
+    [DataContract]
+    public sealed class CategoryPageEntry
+    {
+        [DataMember(Name = "applet")] public string Applet { get; set; }
+        [DataMember(Name = "links")] public List<TaskLink> Links { get; set; }
+        /// <summary>Capability expression (see CapabilityProbe.Check); the entry is shown only when it holds.</summary>
+        [DataMember(Name = "when")] public string When { get; set; }
     }
 
     [DataContract]
@@ -170,6 +204,9 @@ namespace ClassicControlPanel.Models
         [DataMember(Name = "arg")] public string Arg { get; set; }
         /// <summary>Extra values written to the same key when this option is applied.</summary>
         [DataMember(Name = "also_set")] public List<ValueWrite> AlsoSet { get; set; }
+
+        /// <summary>What UI Automation (screen readers) announces for the item.</summary>
+        public override string ToString() => Label ?? Value ?? string.Empty;
     }
 
     [DataContract]
@@ -195,7 +232,7 @@ namespace ClassicControlPanel.Models
         [DataMember(Name = "label")] public string Label { get; set; }
         [DataMember(Name = "description")] public string Description { get; set; }
 
-        /// <summary>checkbox | radio | dropdown | slider | text | file | info | info_list | action</summary>
+        /// <summary>checkbox | radio | dropdown | slider | text | file | info | info_list | choice_list | account_tile | action | link</summary>
         [DataMember(Name = "control")] public string Control { get; set; }
 
         /// <summary>registry | command | spi | api | nls | wmi | provider</summary>
@@ -208,6 +245,8 @@ namespace ClassicControlPanel.Models
         /// <summary>auto | 64 | 32</summary>
         [DataMember(Name = "registry_view")] public string RegistryView { get; set; }
         [DataMember(Name = "bit_mask")] public long? BitMask { get; set; }
+        /// <summary>Further keys (same hive and view) that receive the same value, e.g. a Windows 8+ mirror of a Windows 7 key.</summary>
+        [DataMember(Name = "mirror_paths")] public List<string> MirrorPaths { get; set; }
 
         [DataMember(Name = "api_or_command")] public string ApiOrCommand { get; set; }
         [DataMember(Name = "write_command")] public string WriteCommand { get; set; }
@@ -242,8 +281,14 @@ namespace ClassicControlPanel.Models
         [DataMember(Name = "unit")] public string Unit { get; set; }
         [DataMember(Name = "file_filter")] public string FileFilter { get; set; }
 
+        /// <summary>"other.setting.id=value": the control is enabled only while that setting's pending value equals value.</summary>
+        [DataMember(Name = "enabled_when")] public string EnabledWhen { get; set; }
+
         public bool IsWritable =>
-            Control != "info" && Control != "info_list" && Control != "action";
+            Control != "info" && Control != "info_list" && Control != "action" && Control != "link" && Control != "account_tile";
+
+        /// <summary>Provider-backed table settings (loaded with GetTable rather than Read).</summary>
+        public bool HasTable => Control == "info_list" || Control == "choice_list" || Control == "account_tile";
 
         public string BackendKey => (BackendType ?? "registry").ToLowerInvariant();
     }
@@ -326,7 +371,7 @@ namespace ClassicControlPanel.Models
     public sealed class RowAction
     {
         public string Label { get; set; }
-        /// <summary>launch | uninstall | cred_delete | elevated_run</summary>
+        /// <summary>launch | uninstall | cred_delete | elevated_run | account (Payload = task, Payload2 = user name)</summary>
         public string Kind { get; set; }
         public string Payload { get; set; }
         public string Payload2 { get; set; }
@@ -342,7 +387,21 @@ namespace ClassicControlPanel.Models
         public string Preview { get; set; }
         public bool IsWarning { get; set; }
         public List<RowAction> Actions { get; set; } = new List<RowAction>();
+
+        // choice_list rows: a stable key, the stored value, its choices and the value "Restore defaults" picks.
+        public string Key { get; set; }
+        public string Value { get; set; }
+        public string DefaultValue { get; set; }
+        public List<OptionDefinition> Choices { get; set; }
+        /// <summary>Second line under the name (a tooltip, an account type...).</summary>
+        public string Detail { get; set; }
+        /// <summary>A frozen ImageSource created by the provider (icon or account picture), or null.</summary>
+        public object Image { get; set; }
         public bool HasActions => Actions != null && Actions.Count > 0;
+
+        /// <summary>What UI Automation (screen readers) announces for the row.</summary>
+        public override string ToString() =>
+            Cells != null && Cells.Length > 0 ? string.Join(", ", Cells.Where(c => !string.IsNullOrEmpty(c))) : Key ?? string.Empty;
     }
 
     public sealed class ProviderTable
@@ -351,6 +410,8 @@ namespace ClassicControlPanel.Models
         public List<ProviderRow> Rows { get; set; } = new List<ProviderRow>();
         public string Message { get; set; }
         public bool NeedsElevation { get; set; }
+        /// <summary>choice_list: the rows are shown but cannot be changed on this computer (Message says why).</summary>
+        public bool IsReadOnly { get; set; }
         public bool IsGrouped => Rows.Any(r => !string.IsNullOrEmpty(r.Group));
         public bool HasActions => Rows.Any(r => r.HasActions);
     }
@@ -362,7 +423,7 @@ namespace ClassicControlPanel.Models
     [DataContract]
     public sealed class ElevatedOperation
     {
-        /// <summary>reg_set | reg_delete | run | set_time | restore_point | service_start</summary>
+        /// <summary>reg_set | reg_delete | run | set_time | restore_point | service_start | user_create | user_delete | user_fullname | user_admin</summary>
         [DataMember(Name = "k")] public string Kind { get; set; }
         [DataMember(Name = "h")] public string Hive { get; set; }
         [DataMember(Name = "p")] public string Path { get; set; }
@@ -385,6 +446,10 @@ namespace ClassicControlPanel.Models
                 case "set_time": return "Set the system time";
                 case "restore_point": return "Create a restore point";
                 case "service_start": return $"Start service {Name}";
+                case "user_create": return $"Create the account {Name}";
+                case "user_delete": return $"Delete the account {Name}";
+                case "user_fullname": return $"Change the name of {Name}";
+                case "user_admin": return $"Change the account type of {Name}";
                 default: return Kind;
             }
         }
