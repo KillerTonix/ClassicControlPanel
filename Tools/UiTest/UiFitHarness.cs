@@ -428,6 +428,37 @@ namespace UiFit
                 look.Detach();
             }
 
+            // Sub-dialogs that a page or dialog opens over its own view model.
+            var system = catalog.Applets.FirstOrDefault(x => x.Id == "system");
+            if (system != null && _o.Wants("dialog:system-properties"))
+            {
+                SetContext("dialog:system-properties", "open");
+                var s = new SystemViewModel(vm, system);
+                s.Reload();
+                TestDialog("dialog:system-properties", new SystemPropertiesDialog { DataContext = s }, 2500);
+            }
+            var dateTime = catalog.Applets.FirstOrDefault(x => x.Id == "date_time");
+            if (dateTime != null)
+            {
+                var subs = new[]
+                {
+                    new KeyValuePair<string, Func<Window>>("dialog:date-time-settings", () => new DateTimeSettingsDialog()),
+                    new KeyValuePair<string, Func<Window>>("dialog:time-zone-settings", () => new TimeZoneSettingsDialog()),
+                    new KeyValuePair<string, Func<Window>>("dialog:internet-time-settings", () => new InternetTimeSettingsDialog())
+                };
+                foreach (var sub in subs)
+                {
+                    if (!_o.Wants(sub.Key)) continue;
+                    SetContext(sub.Key, "open");
+                    var d = new DateTimeViewModel(vm, dateTime);
+                    d.Reload();
+                    Window w = sub.Value();
+                    w.DataContext = d;
+                    TestDialog(sub.Key, w, 1500);
+                    d.Detach();
+                }
+            }
+
             if (_o.Wants("dialog:keep-display"))
             {
                 SetContext("dialog:keep-display", "open");
@@ -531,6 +562,13 @@ namespace UiFit
                 if (header != null && header.Role != GridViewColumnHeaderRole.Normal) continue; // WPF's filler/drag headers
                 Rect b = BoundsIn(fe, root);
                 if (b.IsEmpty) continue;
+                // A UniformToFill picture is cropped to its slot on purpose (wallpaper thumbnails): judge only the slot.
+                var fill = fe as Image;
+                if (fill != null && fill.Stretch == Stretch.UniformToFill && VisualTreeHelper.GetParent(fe) is FrameworkElement)
+                {
+                    b.Intersect(BoundsIn((FrameworkElement)VisualTreeHelper.GetParent(fe), root));
+                    if (b.IsEmpty) continue;
+                }
                 ClipInfo c = ComputeClip(fe, root, b);
 
                 if (!HasAncestor(fe, root, x => reported.Contains(x)))

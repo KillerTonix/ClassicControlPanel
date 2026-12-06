@@ -9,7 +9,7 @@
             <Setter Property="Height" Value="25" />
         </Style>
     </UserControl.Resources>
-    <l:Win7Page Fluid="True">
+    <l:Win7Page Fluid="True" FluidMinWidth="520">
         <l:Win7Page.Pane>
             <StackPanel>
                 <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="Adjust visual effects"

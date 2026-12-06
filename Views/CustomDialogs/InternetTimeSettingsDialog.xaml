@@ -1,0 +1,26 @@
+<l:LookDialog x:Class="ClassicControlPanel.Views.CustomDialogs.InternetTimeSettingsDialog"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:l="clr-namespace:ClassicControlPanel.Views.Look"
+              Title="Internet Time Settings" DialogFont="9">
+    <!-- Windows 7 "Internet Time Settings" (opened by Change settings...): bound to the DateTimeViewModel's pending
+         NtpEnabled/NtpServer. OK keeps the change for the parent's OK/Apply; Cancel restores the previous values. -->
+    <Canvas Width="400" Height="190">
+        <TextBlock Text="Configure Internet time settings:" Canvas.Left="12" Canvas.Top="12" />
+        <CheckBox Content="Synchronize with an Internet time server" Canvas.Left="12" Canvas.Top="40" IsChecked="{Binding NtpEnabled}" />
+        <TextBlock Text="Server:" Canvas.Left="30" Canvas.Top="72" IsEnabled="{Binding NtpEnabled}" />
+        <ComboBox Canvas.Left="80" Canvas.Top="68" Width="200" Height="23" IsEditable="True" AutomationProperties.Name="Server"
+                  ItemsSource="{Binding NtpServers}" Text="{Binding NtpServer, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding NtpEnabled}" />
+        <Button Canvas.Left="288" Canvas.Top="68" Width="100" Height="23" Command="{Binding UpdateNowCommand}" IsEnabled="{Binding NtpEnabled}"
+                AutomationProperties.Name="Update now">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{DynamicResource UacShield}" Width="16" Height="16" Margin="0,0,4,0"
+                       Visibility="{Binding ShowShieldForTime, Converter={StaticResource BoolToVis}}" />
+                <TextBlock Text="Update now" VerticalAlignment="Center" />
+            </StackPanel>
+        </Button>
+        <TextBlock Text="{Binding NtpStatus}" Canvas.Left="30" Canvas.Top="104" Width="358" TextWrapping="Wrap" />
+        <Button Content="OK" Canvas.Left="232" Canvas.Top="156" Width="75" Height="23" IsDefault="True" Click="Ok_Click" />
+        <Button Content="Cancel" Canvas.Left="313" Canvas.Top="156" Width="75" Height="23" IsCancel="True" />
+    </Canvas>
+</l:LookDialog>

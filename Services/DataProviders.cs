@@ -201,7 +201,7 @@ namespace ClassicControlPanel.Services
                     case "Devices": return Devices();
                     case "DevicesAndPrinters": return DevicesAndPrinters();
                     case "Keyboards": return SimpleWmi("Win32_Keyboard", "Keyboard", "Description", "Status");
-                    case "PointingDevices": return SimpleWmi("Win32_PointingDevice", "Device", "Name", "Manufacturer");
+                    case "PointingDevices": return PointingDevices();
                     case "ColorProfiles": return ColorProfiles();
                     case "Credentials": return Credentials();
                     case "InstalledPrograms": return InstalledPrograms();
@@ -381,6 +381,19 @@ namespace ClassicControlPanel.Services
             return t;
         }
 
+        // Mouse ▸ Hardware: name, manufacturer and the Device Manager status line of every pointing device.
+        private static ProviderTable PointingDevices()
+        {
+            var t = Table("Device", "Manufacturer", "Status");
+            foreach (var o in Query(@"\\.\root\CIMV2", "SELECT Name, Manufacturer, ConfigManagerErrorCode FROM Win32_PointingDevice"))
+            {
+                string code = Prop(o, "ConfigManagerErrorCode");
+                string status = string.IsNullOrEmpty(code) ? "" :
+                                code == "0" ? "This device is working properly." : "This device has a problem (Code " + code + ").";
+                t.Rows.Add(Row(Prop(o, "Name"), Prop(o, "Manufacturer"), status));
+            }
+            return t;
+        }
         private static ProviderTable ColorProfiles()
         {
             var t = new ProviderTable { Columns = { new ProviderColumn("Profile", 300), new ProviderColumn("Size", 80), new ProviderColumn("Modified", 140) } };
@@ -760,6 +773,38 @@ namespace ClassicControlPanel.Services
                     return sc.Status == ServiceControllerStatus.Running ? "Running" : sc.Status.ToString();
             }
             catch (InvalidOperationException) { return "Not installed"; }
+        }
+    }
+
+    /// <summary>A fixed drive as System Protection lists it: "Local Disk (C:) (System)".</summary>
+    public sealed class ProtectionDrive
+    {
+        public string Name { get; set; }
+        /// <summary>"On" / "Off"; empty until the restore configuration is read (functional pass).</summary>
+        public string Protection { get; set; } = "";
+
+        public static List<ProtectionDrive> List()
+        {
+            var list = new List<ProtectionDrive>();
+            string systemRoot = Path.GetPathRoot(Environment.SystemDirectory) ?? "";
+            try
+            {
+                foreach (var d in DriveInfo.GetDrives())
+                {
+                    try
+                    {
+                        if (d.DriveType != DriveType.Fixed || !d.IsReady) continue;
+                        string label = string.IsNullOrEmpty(d.VolumeLabel) ? "Local Disk" : d.VolumeLabel;
+                        bool system = string.Equals(d.RootDirectory.FullName, systemRoot, StringComparison.OrdinalIgnoreCase);
+                        list.Add(new ProtectionDrive { Name = label + " (" + d.Name.TrimEnd('\\') + ")" + (system ? " (System)" : "") });
+                    }
+                    catch (IOException) { }
+                    catch (UnauthorizedAccessException) { }
+                }
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+            return list;
         }
     }
 

@@ -1,143 +1,119 @@
 <UserControl x:Class="ClassicControlPanel.Views.CustomDialogs.SystemView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:v="clr-namespace:ClassicControlPanel.Views">
-    <!-- System overview page. DataContext: SystemViewModel. -->
+             xmlns:l="clr-namespace:ClassicControlPanel.Views.Look">
+    <!-- System in the Windows 7 layout (reference: Tools/VmTest/out/ref/System.png). DataContext: SystemViewModel.
+         As in Windows 7 the page only shows facts; the editable settings (computer description, remote settings,
+         restore point) live in System Properties (SystemPropertiesDialog), opened from the pane and "Change settings".
+         Windows 7 draws its logo at the top right; that bitmap is Microsoft's, so the spot stays empty. -->
     <UserControl.Resources>
-        <Style x:Key="FactLabel" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource Win7.GrayTextBrush}" />
-            <Setter Property="Margin" Value="20,3,12,3" />
+        <Style x:Key="Section" TargetType="HeaderedContentControl" BasedOn="{StaticResource L.Header}">
+            <Setter Property="Margin" Value="0,0,0,0" />
         </Style>
-        <Style x:Key="FactValue" TargetType="TextBlock">
-            <Setter Property="Margin" Value="0,3,0,3" />
-            <Setter Property="TextWrapping" Value="Wrap" />
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Width" Value="150" />
         </Style>
-        <Style x:Key="FactSeparator" TargetType="Border">
-            <Setter Property="Height" Value="1" />
-            <Setter Property="Background" Value="{StaticResource Win7.SeparatorBrush}" />
-            <Setter Property="Margin" Value="0,4,0,0" />
+        <Style x:Key="Row" TargetType="StackPanel">
+            <Setter Property="Orientation" Value="Horizontal" />
+            <Setter Property="Margin" Value="20,0,0,0" />
         </Style>
     </UserControl.Resources>
-
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-
-        <Border Style="{StaticResource LeftPane}">
+    <l:Win7Page Fluid="True" FluidMinWidth="560">
+        <l:Win7Page.Pane>
             <StackPanel>
-                <Button Style="{StaticResource LeftPaneLink}" Content="Control Panel Home" Command="{Binding HomeCommand}" Margin="0,0,0,8" />
-                <ItemsControl ItemsSource="{Binding Tasks}" ItemTemplate="{StaticResource LeftPaneTaskTemplate}" Focusable="False" />
-                <TextBlock Text="See also" Style="{StaticResource LeftPaneHeaderText}" />
-                <ItemsControl ItemsSource="{Binding SeeAlso}" ItemTemplate="{StaticResource LeftPaneTaskTemplate}" Focusable="False" />
+                <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="Device Manager"
+                        Command="{Binding OpenCommand}" CommandParameter="device_manager" /></DockPanel>
+                <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="Remote settings"
+                        Click="Properties_Click" Tag="4" /></DockPanel>
+                <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="System protection"
+                        Click="Properties_Click" Tag="3" /></DockPanel>
+                <DockPanel><Image Style="{StaticResource L.PaneShield}" /><Button Style="{StaticResource L.PaneLink}" Content="Advanced system settings"
+                        Click="Properties_Click" Tag="2" /></DockPanel>
             </StackPanel>
-        </Border>
+        </l:Win7Page.Pane>
+        <l:Win7Page.SeeAlso>
+            <StackPanel>
+                <Button Style="{StaticResource L.PaneLink}" Content="Action Center" Command="{Binding OpenCommand}" CommandParameter="action_center" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Windows Update" Command="{Binding OpenCommand}" CommandParameter="windows_update" />
+                <Button Style="{StaticResource L.PaneLink}" Content="Performance Information and Tools" Command="{Binding OpenCommand}" CommandParameter="performance" />
+            </StackPanel>
+        </l:Win7Page.SeeAlso>
 
-        <Grid Grid.Column="1">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+        <StackPanel Margin="0,0,-9,0">
+            <TextBlock Style="{StaticResource L.Title}" Text="View basic information about your computer" />
+            <TextBlock Text="Loading system information..." Margin="0,14,0,0" Foreground="{StaticResource Win7.GrayTextBrush}"
+                       Visibility="{Binding IsLoadingSummary, Converter={StaticResource BoolToVis}}" />
 
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-                <StackPanel Margin="26,16,26,20" MaxWidth="700">
-                    <TextBlock Text="View basic information about your computer" Style="{StaticResource PageTitleText}" />
-
-                    <TextBlock Text="Loading system information…" Foreground="{StaticResource Win7.GrayTextBrush}"
-                               Visibility="{Binding IsLoadingSummary, Converter={StaticResource BoolToVis}}" />
-
-                    <StackPanel DataContext="{Binding Summary}" Visibility="{Binding Converter={StaticResource NullToVis}}">
-                        <TextBlock Text="Windows edition" Style="{StaticResource SectionHeaderText}" />
-                        <TextBlock Text="{Binding Edition}" Margin="20,2,0,0" FontSize="13" />
-                        <TextBlock Text="{Binding Version}" Margin="20,2,0,0" />
-                        <Border Style="{StaticResource FactSeparator}" />
-
-                        <TextBlock Text="System" Style="{StaticResource SectionHeaderText}" />
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="230" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
-                            </Grid.RowDefinitions>
-                            <TextBlock Text="Manufacturer:" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Column="1" Text="{Binding Manufacturer}" Style="{StaticResource FactValue}" />
-                            <TextBlock Grid.Row="1" Text="Model:" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Model}" Style="{StaticResource FactValue}" />
-                            <TextBlock Grid.Row="2" Text="Rating:" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Rating}" Style="{StaticResource FactValue}" />
-                            <TextBlock Grid.Row="3" Text="Processor:" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Processor}" Style="{StaticResource FactValue}" />
-                            <TextBlock Grid.Row="4" Text="Installed memory (RAM):" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Memory}" Style="{StaticResource FactValue}" />
-                            <TextBlock Grid.Row="5" Text="System type:" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SystemType}" Style="{StaticResource FactValue}" />
-                            <TextBlock Grid.Row="6" Text="Pen and Touch:" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding PenTouch}" Style="{StaticResource FactValue}" />
-                        </Grid>
-                        <Border Style="{StaticResource FactSeparator}" />
-
-                        <TextBlock Text="Computer name, domain, and workgroup settings" Style="{StaticResource SectionHeaderText}" />
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="230" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
-                            </Grid.RowDefinitions>
-                            <TextBlock Text="Computer name:" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Column="1" Text="{Binding ComputerName}" Style="{StaticResource FactValue}" />
-                            <TextBlock Grid.Row="1" Text="Full computer name:" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding FullComputerName}" Style="{StaticResource FactValue}" />
-                            <TextBlock Grid.Row="2" Text="Computer description:" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Description}" Style="{StaticResource FactValue}" />
-                            <TextBlock Grid.Row="3" Text="{Binding WorkgroupLabel}" Style="{StaticResource FactLabel}" />
-                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Workgroup}" Style="{StaticResource FactValue}" />
-                        </Grid>
-                        <Border Style="{StaticResource FactSeparator}" />
-
-                        <TextBlock Text="Windows activation" Style="{StaticResource SectionHeaderText}" />
-                        <TextBlock Text="{Binding Activation}" Margin="20,2,0,0" />
-                        <TextBlock Margin="20,2,0,0">
-                            <Run Text="Product ID: " /><Run Text="{Binding ProductId, Mode=OneWay}" />
-                        </TextBlock>
-                        <Border Style="{StaticResource FactSeparator}" Margin="0,8,0,0" />
+            <StackPanel DataContext="{Binding Summary}" Visibility="{Binding Converter={StaticResource NullToVis}}">
+                <HeaderedContentControl Style="{StaticResource Section}" Header="Windows edition" Margin="0,14,0,0" />
+                <!-- Edition lines beside the 157x151 logo spot. -->
+                <Grid Height="169">
+                    <StackPanel Margin="20,9,0,0">
+                        <TextBlock Text="{Binding Edition}" Height="23" />
+                        <TextBlock Text="{Binding Version}" Height="23" />
                     </StackPanel>
+                </Grid>
 
-                    <!-- Editable catalog settings for this applet (description, remote settings, restore point) -->
-                    <v:SettingsPanel DataContext="{Binding Settings}" />
-
-                    <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,12,0,0">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Foreground" Value="{StaticResource Win7.GrayTextBrush}" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding StatusIsError}" Value="True">
-                                        <Setter Property="Foreground" Value="{StaticResource Win7.ErrorBrush}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
+                <HeaderedContentControl Style="{StaticResource Section}" Header="System" />
+                <StackPanel Margin="0,8,0,0">
+                    <StackPanel Style="{StaticResource Row}" Height="22">
+                        <TextBlock Style="{StaticResource Label}" Text="Rating:" />
+                        <Button Style="{StaticResource LinkButton}" Content="{Binding Rating}" VerticalAlignment="Top"
+                                Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=l:Win7Page}}" CommandParameter="performance" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}" Height="22">
+                        <TextBlock Style="{StaticResource Label}" Text="Processor:" />
+                        <TextBlock Text="{Binding Processor}" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}" Height="22">
+                        <TextBlock Style="{StaticResource Label}" Text="Installed memory (RAM):" />
+                        <TextBlock Text="{Binding Memory}" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}" Height="22">
+                        <TextBlock Style="{StaticResource Label}" Text="System type:" />
+                        <TextBlock Text="{Binding SystemType}" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}" Height="32">
+                        <TextBlock Style="{StaticResource Label}" Text="Pen and Touch:" />
+                        <TextBlock Text="{Binding PenTouch}" />
+                    </StackPanel>
                 </StackPanel>
-            </ScrollViewer>
 
-            <Border Grid.Row="1" Style="{StaticResource CommandBarBorder}">
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Style="{StaticResource DialogButton}" Content="OK" IsDefault="True" Command="{Binding OkCommand}" />
-                    <Button Style="{StaticResource DialogButton}" Content="Cancel" IsCancel="True" Command="{Binding CancelCommand}" />
-                    <Button Style="{StaticResource DialogButton}" Command="{Binding ApplyCommand}" AutomationProperties.Name="Apply">
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="{DynamicResource UacShield}" Width="14" Height="14" Margin="0,0,4,0"
-                                   Visibility="{Binding ApplyNeedsShield, Converter={StaticResource BoolToVis}}" />
-                            <AccessText Text="_Apply" VerticalAlignment="Center" />
+                <HeaderedContentControl Style="{StaticResource Section}" Header="Computer name, domain, and workgroup settings" />
+                <Grid Margin="0,9,0,0">
+                    <StackPanel>
+                        <StackPanel Style="{StaticResource Row}" Height="23">
+                            <TextBlock Style="{StaticResource Label}" Text="Computer name:" />
+                            <TextBlock Text="{Binding ComputerName}" />
                         </StackPanel>
-                    </Button>
+                        <StackPanel Style="{StaticResource Row}" Height="23">
+                            <TextBlock Style="{StaticResource Label}" Text="Full computer name:" />
+                            <TextBlock Text="{Binding FullComputerName}" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource Row}" Height="23">
+                            <TextBlock Style="{StaticResource Label}" Text="Computer description:" />
+                            <!-- The setting, not the startup snapshot, so an applied description shows at once. -->
+                            <TextBlock Text="{Binding DataContext.Settings[sy.description].Text, RelativeSource={RelativeSource AncestorType=l:Win7Page}}" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource Row}" Height="33">
+                            <TextBlock Style="{StaticResource Label}" Text="{Binding WorkgroupLabel}" />
+                            <TextBlock Text="{Binding Workgroup}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Button Style="{StaticResource L.ShieldLink}" Content="Change settings" HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Margin="0,-1,14,0" Click="Properties_Click" Tag="0" />
+                </Grid>
+
+                <HeaderedContentControl Style="{StaticResource Section}" Header="Windows activation" />
+                <StackPanel Margin="20,9,0,0">
+                    <TextBlock Text="{Binding Activation}" Height="22" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Product ID: " />
+                        <TextBlock Text="{Binding ProductId}" Margin="0,0,20,0" />
+                        <Button Style="{StaticResource LinkButton}" Content="Change product key" VerticalAlignment="Top" />
+                    </StackPanel>
                 </StackPanel>
-            </Border>
-        </Grid>
-    </Grid>
+            </StackPanel>
+        </StackPanel>
+    </l:Win7Page>
 </UserControl>

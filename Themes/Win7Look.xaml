@@ -8,6 +8,7 @@
     -->
 
     <!-- ===== Pages ===== -->
+    <l:FluidWidthConverter x:Key="L.FluidWidth" />
     <Style TargetType="l:Win7Page">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
@@ -45,8 +46,17 @@
                         </ScrollViewer>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <!-- Fluid: the content wraps to the window, down to FluidMinWidth; narrower windows scroll sideways. -->
                         <Trigger Property="Fluid" Value="True">
-                            <Setter TargetName="Scroller" Property="HorizontalScrollBarVisibility" Value="Disabled" />
+                            <Setter TargetName="Body" Property="HorizontalAlignment" Value="Left" />
+                            <Setter TargetName="Body" Property="Width">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource L.FluidWidth}">
+                                        <Binding ElementName="Scroller" Path="ViewportWidth" />
+                                        <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FluidMinWidth" />
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
                         </Trigger>
                         <Trigger Property="Scrolls" Value="False">
                             <Setter TargetName="Scroller" Property="VerticalScrollBarVisibility" Value="Disabled" />

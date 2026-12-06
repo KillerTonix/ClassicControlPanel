@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
@@ -136,6 +137,8 @@ namespace ClassicControlPanel.Views.Look
             DependencyProperty.Register(nameof(Scrolls), typeof(bool), typeof(Win7Page), new PropertyMetadata(true));
         public static readonly DependencyProperty ShowPaneProperty =
             DependencyProperty.Register(nameof(ShowPane), typeof(bool), typeof(Win7Page), new PropertyMetadata(true));
+        public static readonly DependencyProperty FluidMinWidthProperty =
+            DependencyProperty.Register(nameof(FluidMinWidth), typeof(double), typeof(Win7Page), new PropertyMetadata(480.0));
         public static readonly DependencyProperty ShowHomeProperty =
             DependencyProperty.Register(nameof(ShowHome), typeof(bool), typeof(Win7Page), new PropertyMetadata(true));
 
@@ -143,12 +146,26 @@ namespace ClassicControlPanel.Views.Look
         public object SeeAlso { get => GetValue(SeeAlsoProperty); set => SetValue(SeeAlsoProperty, value); }
         /// <summary>A command bar under the page (e.g. Save / Cancel), outside the scrolling area.</summary>
         public object Footer { get => GetValue(FooterProperty); set => SetValue(FooterProperty, value); }
-        /// <summary>False: the content fills the area right of the pane with no margin and scrolls itself (Explorer folder views).</summary>
-        /// <summary>True: the content takes the window's width and wraps (no horizontal scrolling), for pages that span the window.</summary>
+        /// <summary>True: the content takes the window's width and wraps, down to <see cref="FluidMinWidth"/>.</summary>
         public bool Fluid { get => (bool)GetValue(FluidProperty); set => SetValue(FluidProperty, value); }
+        /// <summary>False: the content fills the area right of the pane with no margin and scrolls itself (Explorer folder views).</summary>
         public bool Scrolls { get => (bool)GetValue(ScrollsProperty); set => SetValue(ScrollsProperty, value); }
         public bool ShowPane { get => (bool)GetValue(ShowPaneProperty); set => SetValue(ShowPaneProperty, value); }
         public bool ShowHome { get => (bool)GetValue(ShowHomeProperty); set => SetValue(ShowHomeProperty, value); }
+        /// <summary>Narrowest width a <see cref="Fluid"/> page wraps to; below it the page scrolls sideways.</summary>
+        public double FluidMinWidth { get => (double)GetValue(FluidMinWidthProperty); set => SetValue(FluidMinWidthProperty, value); }
+    }
+
+    /// <summary>Width of a fluid page's content: the viewport less the page margins (23 + 20), but at least FluidMinWidth.</summary>
+    public sealed class FluidWidthConverter : System.Windows.Data.IMultiValueConverter
+    {
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        {
+            double viewport = values[0] is double v ? v : 0, min = values[1] is double m ? m : 0;
+            return Math.Max(viewport - 43, min);
+        }
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotSupportedException();
     }
 
     /// <summary>OK / Cancel / Apply of a property sheet, right-aligned, bound to the dialog view model's commands.</summary>
@@ -276,33 +293,102 @@ namespace ClassicControlPanel.Views.Look
                     return;
                 }
                 FontFamily = new FontFamily("Segoe UI");
-                FontSize = value == "9" ? SegoeSize9.Value : SegoeSize8.Value;
+                var font = ReferenceSize() ?? (value == "9" ? SegoeSize9.Value : SegoeSize8.Value);
+                FontSize = font.Size;
+                TextOptions.SetTextFormattingMode(this, font.Mode);
+                SheetTabs = value == "9";
+            }
+        }
+
+        private string _fontReference;
+
+        /// <summary>
+        /// "text|width": a line of this dialog's own Windows 7 capture and its drawn width in pixels (the dark-pixel extent),
+        /// to calibrate the font against when the dialog doesn't match the shared reference line (Windows 7 dialogs differ:
+        /// System Properties draws its text about 6% narrower than Folder Options).
+        /// </summary>
+        public string FontReference
+        {
+            get => _fontReference;
+            set { _fontReference = value; DialogFont = _dialogFont; }
+        }
+
+        private static readonly Dictionary<string, DialogTextSize> ReferenceSizes = new Dictionary<string, DialogTextSize>();
+
+        private DialogTextSize? ReferenceSize()
+        {
+            if (string.IsNullOrEmpty(_fontReference)) return null;
+            int bar = _fontReference.LastIndexOf('|');
+            if (bar <= 0 || !double.TryParse(_fontReference.Substring(bar + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out double px)) return null;
+            string key = _dialogFont + "/" + _fontReference;
+            if (!ReferenceSizes.TryGetValue(key, out var size))
+                ReferenceSizes[key] = size = Calibrate(_fontReference.Substring(0, bar), px + 1, _dialogFont == "9" ? 12 : 11);
+            return size;
+        }
+
+        private bool _sheetTabs;
+
+        /// <summary>
+        /// Tabs in the property sheet's 8pt font while the pages use 9pt (Date and Time, Region and Language: measured,
+        /// their tabs are as wide as 8pt text). On by default with <see cref="DialogFont"/> "9".
+        /// </summary>
+        public bool SheetTabs
+        {
+            get => _sheetTabs;
+            set
+            {
+                _sheetTabs = value;
+                if (!value) { Resources.Remove(typeof(TabItem)); return; }
+                // Only the header text: the page content inherits the TabItem's own font size.
+                var text = new FrameworkElementFactory(typeof(TextBlock));
+                text.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding());
+                text.SetValue(TextBlock.FontSizeProperty, SegoeSize8.Value.Size);
+                text.SetValue(TextOptions.TextFormattingModeProperty, SegoeSize8.Value.Mode);
+                var tab = new Style(typeof(TabItem), TryFindResource(typeof(TabItem)) as Style);
+                tab.Setters.Add(new Setter(HeaderedContentControl.HeaderTemplateProperty, new DataTemplate { VisualTree = text }));
+                Resources[typeof(TabItem)] = tab;
             }
         }
 
         // Windows 7 draws these with GDI hinting; WPF's Display-mode widths for the same pixel size differ by OS (Windows
         // 10's Segoe UI is wider than Windows 7's, and WPF on Windows 7 is wider than GDI). So the size is chosen at run
-        // time: the one whose width of a measured Windows 7 line comes closest, so wrapping matches the original.
-        private static readonly Lazy<double> SegoeSize8 = new Lazy<double>(() =>
+        // time from a measured Windows 7 line, so wrapping matches the original.
+        private static readonly Lazy<DialogTextSize> SegoeSize8 = new Lazy<DialogTextSize>(() =>
             Calibrate("You can apply the view (such as Details or Icons) that", 254, 11));      // Folder Options ▸ View
-        private static readonly Lazy<double> SegoeSize9 = new Lazy<double>(() =>
+        private static readonly Lazy<DialogTextSize> SegoeSize9 = new Lazy<DialogTextSize>(() =>
             Calibrate("Go online to learn about changing languages and regional formats", 351, 12)); // Region ▸ Formats
 
-        private static double Calibrate(string text, double win7Width, double nominal)
+        /// <summary>
+        /// Display mode (crisp, hinted) snaps glyphs to whole pixels, so its widths come in steps: at 96 DPI the 8pt line
+        /// is 234 or 269 px against Windows 7's 254. Display mode is kept when a step lands within 2% (no wider than
+        /// Windows 7: wider breaks lines); otherwise Ideal mode at the exact size, whose widths scale smoothly.
+        /// </summary>
+        private static DialogTextSize Calibrate(string text, double win7Width, double nominal)
         {
             // Measure at the screen's pixels per DIP: Display-mode hinting depends on the device pixel size.
             double pixelsPerDip = VisualTreeHelper.GetDpi(new DrawingVisual()).PixelsPerDip;
             var typeface = new Typeface("Segoe UI");
-            double best = nominal - 2;
-            // The largest size that is not wider than Windows 7: a little narrower keeps every line and tab row intact,
-            // wider breaks them.
+            Func<double, TextFormattingMode, double> width = (size, mode) =>
+                new FormattedText(text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, size,
+                                  Brushes.Black, null, mode, pixelsPerDip).WidthIncludingTrailingWhitespace;
+
+            double best = nominal - 2, bestWidth = 0;
             for (double size = nominal - 2; size <= nominal + 0.51; size += 0.25)
             {
-                var ft = new FormattedText(text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, size,
-                                           Brushes.Black, null, TextFormattingMode.Display, pixelsPerDip);
-                if (ft.WidthIncludingTrailingWhitespace <= win7Width + 1) best = size;
+                double w = width(size, TextFormattingMode.Display);
+                if (w <= win7Width + 1) { best = size; bestWidth = w; }
             }
-            return best;
+            if (bestWidth >= win7Width * 0.98) return new DialogTextSize(best, TextFormattingMode.Display);
+            double exact = nominal * win7Width / width(nominal, TextFormattingMode.Ideal);
+            return new DialogTextSize(exact, TextFormattingMode.Ideal);
         }
+    }
+
+    /// <summary>A look dialog's font size and the text formatting mode it was calibrated for.</summary>
+    internal struct DialogTextSize
+    {
+        public DialogTextSize(double size, TextFormattingMode mode) { Size = size; Mode = mode; }
+        public double Size { get; }
+        public TextFormattingMode Mode { get; }
     }
 }

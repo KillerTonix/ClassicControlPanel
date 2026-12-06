@@ -4,7 +4,10 @@
               xmlns:l="clr-namespace:ClassicControlPanel.Views.Look"
               Title="Taskbar and Start Menu Properties">
     <!-- Generated from Tools/VmTest/out/ref/Taskbar_and_Start_Menu*.txt (Windows 7 SP1): every control at its measured position.
-         Bound to catalog settings: tb.autohide, tb.glom, tb.lock, tb.peek, tb.small, tb.trackdocs, tb.trackprogs. Everything else is look-only. -->
+         Bound to catalog settings: tb.autohide, tb.glom, tb.lock, tb.peek, tb.small, tb.trackdocs, tb.trackprogs. Everything else is look-only.
+         Windows 11 (tb.align available): Windows 11 ignores "Lock the taskbar" and can't move the taskbar, so those two rows give
+         way to its own settings: "Show the Widgets button" (tb.widgets, read-only while UCPD.sys blocks TaskbarDa) and
+         "Taskbar alignment" (tb.align). -->
     <Canvas Width="398" Height="423">
         <TabControl Style="{StaticResource L.DlgTabs}" Canvas.Left="6" Canvas.Top="7" Width="386" Height="380" SelectedIndex="{Binding SelectedTab}">
             <TabItem Header="Taskbar">
@@ -12,11 +15,23 @@
                     <GroupBox Style="{StaticResource L.DlgGroup}" Header="Taskbar appearance" Canvas.Left="11" Canvas.Top="11" Width="357" Height="148" />
                     <GroupBox Style="{StaticResource L.DlgGroup}" Header="Notification area" Canvas.Left="11" Canvas.Top="166" Width="357" Height="55" />
                     <GroupBox Style="{StaticResource L.DlgGroup}" Header="Preview desktop with Aero Peek" Canvas.Left="11" Canvas.Top="228" Width="357" Height="78" />
-                    <CheckBox Content="Lock the taskbar" Canvas.Left="20" Canvas.Top="29" IsChecked="{Binding Settings[tb.lock].IsChecked}" />
+                    <CheckBox Content="Lock the taskbar" Canvas.Left="20" Canvas.Top="29" IsChecked="{Binding Settings[tb.lock].IsChecked}"
+                              Visibility="{Binding Settings[tb.align].IsUnavailable, Converter={StaticResource BoolToVis}}" />
+                    <CheckBox Content="Show the Widgets button" Canvas.Left="20" Canvas.Top="29" IsChecked="{Binding Settings[tb.widgets].IsChecked}"
+                              IsEnabled="{Binding Settings[tb.widgets].IsEnabled}" ToolTip="{Binding Settings[tb.widgets].Note}"
+                              ToolTipService.ShowOnDisabled="True" ToolTipService.IsEnabled="{Binding Settings[tb.widgets].HasNote}"
+                              Visibility="{Binding Settings[tb.align].IsUnavailable, Converter={StaticResource InverseBoolToVis}}" />
                     <CheckBox Content="Auto-hide the taskbar" Canvas.Left="20" Canvas.Top="52" IsChecked="{Binding Settings[tb.autohide].IsChecked}" />
                     <CheckBox Content="Use small icons" Canvas.Left="20" Canvas.Top="75" IsChecked="{Binding Settings[tb.small].IsChecked}" />
-                    <TextBlock Text="Taskbar location on screen:" Canvas.Left="20" Canvas.Top="102" />
-                    <ComboBox Canvas.Left="176" Canvas.Top="98" Width="165" Height="21" AutomationProperties.Name="Taskbar location on screen" SelectedIndex="0"><ComboBoxItem Content="Bottom" /></ComboBox>
+                    <Canvas Visibility="{Binding Settings[tb.align].IsUnavailable, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="Taskbar location on screen:" Canvas.Left="20" Canvas.Top="102" />
+                        <ComboBox Canvas.Left="176" Canvas.Top="98" Width="165" Height="21" AutomationProperties.Name="Taskbar location on screen" SelectedIndex="0"><ComboBoxItem Content="Bottom" /></ComboBox>
+                    </Canvas>
+                    <Canvas Visibility="{Binding Settings[tb.align].IsUnavailable, Converter={StaticResource InverseBoolToVis}}">
+                        <TextBlock Text="Taskbar alignment:" Canvas.Left="20" Canvas.Top="102" />
+                        <ComboBox Canvas.Left="176" Canvas.Top="98" Width="165" Height="21" AutomationProperties.Name="Taskbar alignment"
+                                  ItemsSource="{Binding Settings[tb.align].Options}" DisplayMemberPath="Label" SelectedItem="{Binding Settings[tb.align].SelectedOption}" />
+                    </Canvas>
                     <TextBlock Text="Taskbar buttons:" Canvas.Left="20" Canvas.Top="132" />
                     <ComboBox Canvas.Left="176" Canvas.Top="127" Width="165" Height="21" AutomationProperties.Name="Taskbar buttons" ItemsSource="{Binding Settings[tb.glom].Options}" DisplayMemberPath="Label" SelectedItem="{Binding Settings[tb.glom].SelectedOption}" />
                     <TextBlock Text="Customize which icons and notifications appear in the notification area." TextWrapping="Wrap" Canvas.Left="20" Canvas.Top="184" Width="258" />

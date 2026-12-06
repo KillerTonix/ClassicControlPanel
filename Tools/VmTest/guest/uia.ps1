@@ -122,9 +122,9 @@ function Wait-Window([string]$title, [int]$wait = 15) {
     for ($i = 0; $i -lt $wait * 4; $i++) {
         foreach ($w in (Get-AppWindows)) {
             if ($w.Current.Name -eq $title) { return $w }
-            # Owned dialogs are children of their owner window in the UIA tree.
+            # Owned dialogs are children of their owner window in the UIA tree (a dialog's own sub-dialog is a grandchild).
             $cond = New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Window)
-            foreach ($c in $w.FindAll($TS::Children, $cond)) { if ($c.Current.Name -eq $title) { return $c } }
+            foreach ($c in $w.FindAll($TS::Descendants, $cond)) { if ($c.Current.Name -eq $title) { return $c } }
         }
         Start-Sleep -Milliseconds 250
     }

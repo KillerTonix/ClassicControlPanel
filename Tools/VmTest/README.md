@@ -13,6 +13,10 @@ Tests the real backends (registry, Explorer COM, netapi32, UAC) on Windows 7 SP1
 
 The `Windows 8.1` VM elevates administrators without a prompt (`ConsentPromptBehaviorAdmin = 0`), so UAC tests there need no Alt+Y.
 
+## VMware Workstation VMs (`win11`)
+
+`Use-Vm win11` drives a VMware VM through `vmrun` (VMware Tools must be running in the guest). Its `.vmx` path, guest user and passwords go in the untracked `vm.local.ps1`; copy `vm.local.example.ps1`. Windows 11 needs a virtual TPM, so VMware encrypts the VM and `vmrun` needs that encryption password (`VmPass`). The one-time setup is the same as above: `LimitBlankPasswordUse = 0` for a blank guest password (otherwise `vmrun` reports "The guest OS does not support empty passwords"), and the `CCPUiHigh` task. `vmrun` can't type, so `Send-Codes` and the UAC helpers don't work there. Answer UAC in the VMware window, or set `ConsentPromptBehaviorAdmin = 0` in the guest. `Save-Shot` uses `vmrun captureScreen`.
+
 ## Use
 
 ```powershell

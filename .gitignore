@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local VM credentials for Tools/VmTest (see vm.local.example.ps1)
+Tools/VmTest/vm.local.ps1

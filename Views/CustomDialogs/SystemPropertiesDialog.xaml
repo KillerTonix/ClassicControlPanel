@@ -1,0 +1,159 @@
+<l:LookDialog x:Class="ClassicControlPanel.Views.CustomDialogs.SystemPropertiesDialog"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:l="clr-namespace:ClassicControlPanel.Views.Look"
+              Title="System Properties" FontReference="Windows uses the following information to identify your computer|303">
+    <!-- System Properties in the measured Windows 7 layout (draft: gendlg.py System_Properties; reference:
+         Tools/VmTest/out/ref/System_Properties*.png). DataContext: SystemViewModel, opened from the System page.
+         Bound: computer description, Remote Assistance, the Remote Desktop choice (sy.remote.desktop + sy.remote.nla),
+         Create restore point, Device Manager and Performance Settings. Everything else is look-only.
+         OK / Cancel apply or discard here (code-behind), because the page's own commands would leave the page. -->
+    <Canvas Width="410" Height="436">
+        <TabControl Style="{StaticResource L.DlgTabs}" Canvas.Left="6" Canvas.Top="7" Width="398" Height="393" SelectedIndex="{Binding SelectedTab}">
+            <TabItem Header="Computer Name">
+                <Canvas Width="390" Height="367">
+                    <Image l:LookIcon.Applet="system" l:LookIcon.Size="32" Canvas.Left="11" Canvas.Top="11" Width="32" Height="32" />
+                    <TextBlock Text="Windows uses the following information to identify your computer on the network." TextWrapping="Wrap" Canvas.Left="60" Canvas.Top="15" Width="310" />
+                    <TextBlock Text="Computer description:" Canvas.Left="11" Canvas.Top="57" />
+                    <TextBox Canvas.Left="135" Canvas.Top="54" Width="233" Height="20" AutomationProperties.Name="Computer description"
+                             Text="{Binding Settings[sy.description].Text, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Settings[sy.description].IsEnabled}" />
+                    <TextBlock Text="For example: &quot;Kitchen Computer&quot; or &quot;Mary's Computer&quot;." TextWrapping="Wrap" Canvas.Left="135" Canvas.Top="81" Width="250" />
+                    <TextBlock Text="Full computer name:" Canvas.Left="11" Canvas.Top="114" />
+                    <TextBox Style="{StaticResource L.DlgValue}" Canvas.Left="135" Canvas.Top="114" Width="233" Height="20" AutomationProperties.Name="Full computer name"
+                             Text="{Binding Summary.FullComputerName, Mode=OneWay}" />
+                    <TextBlock Text="{Binding Summary.WorkgroupLabel, FallbackValue=Workgroup:}" Canvas.Left="11" Canvas.Top="138" />
+                    <TextBox Style="{StaticResource L.DlgValue}" Canvas.Left="135" Canvas.Top="138" Width="233" Height="20" AutomationProperties.Name="Workgroup"
+                             Text="{Binding Summary.Workgroup, Mode=OneWay}" />
+                    <TextBlock Text="To use a wizard to join a domain or workgroup, click Network ID." TextWrapping="Wrap" Canvas.Left="11" Canvas.Top="172" Width="263" />
+                    <Button Content="Network ID..." Canvas.Left="278" Canvas.Top="172" Width="90" Height="23" />
+                    <TextBlock Text="To rename this computer or change its domain or workgroup, click Change." TextWrapping="Wrap" Canvas.Left="11" Canvas.Top="223" Width="263" />
+                    <Button Content="Change..." Canvas.Left="278" Canvas.Top="223" Width="90" Height="23" />
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Hardware">
+                <Canvas Width="390" Height="367">
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Device Manager" Canvas.Left="11" Canvas.Top="20" Width="363" Height="101" />
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Device Installation Settings" Canvas.Left="11" Canvas.Top="128" Width="363" Height="106" />
+                    <Image l:LookIcon.Applet="device_manager" l:LookIcon.Size="32" Canvas.Left="21" Canvas.Top="39" Width="32" Height="32" />
+                    <TextBlock Text="The Device Manager lists all the hardware devices installed on your computer. Use the Device Manager to change the properties of any device." TextWrapping="Wrap" Canvas.Left="68" Canvas.Top="39" Width="280" />
+                    <Button Content="Device Manager" Canvas.Left="186" Canvas.Top="86" Width="177" Height="23" Click="Open_Click" Tag="device_manager" />
+                    <Image l:LookIcon.Applet="devices_printers" l:LookIcon.Size="32" Canvas.Left="21" Canvas.Top="148" Width="32" Height="32" />
+                    <TextBlock Text="Choose whether Windows downloads driver software for your devices and detailed information about them." TextWrapping="Wrap" Canvas.Left="68" Canvas.Top="148" Width="302" />
+                    <Button Content="Device Installation Settings" Canvas.Left="186" Canvas.Top="200" Width="177" Height="23" />
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Advanced">
+                <Canvas Width="390" Height="367">
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Performance" Canvas.Left="11" Canvas.Top="36" Width="363" Height="86" />
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="User Profiles" Canvas.Left="11" Canvas.Top="128" Width="363" Height="86" />
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Startup and Recovery" Canvas.Left="11" Canvas.Top="221" Width="363" Height="86" />
+                    <TextBlock Text="You must be logged on as an Administrator to make most of these changes." TextWrapping="Wrap" Canvas.Left="15" Canvas.Top="13" Width="373" />
+                    <TextBlock Text="Visual effects, processor scheduling, memory usage, and virtual memory" TextWrapping="Wrap" Canvas.Left="21" Canvas.Top="55" Width="349" />
+                    <Button Content="Settings..." Canvas.Left="290" Canvas.Top="88" Width="74" Height="23" Click="Open_Click" Tag="performance/Visual effects"
+                            AutomationProperties.Name="Performance settings" />
+                    <TextBlock Text="Desktop settings related to your logon" TextWrapping="Wrap" Canvas.Left="21" Canvas.Top="148" Width="339" />
+                    <Button Content="Settings..." Canvas.Left="290" Canvas.Top="180" Width="74" Height="23" AutomationProperties.Name="User Profiles settings" />
+                    <TextBlock Text="System startup, system failure, and debugging information" TextWrapping="Wrap" Canvas.Left="21" Canvas.Top="241" Width="339" />
+                    <Button Content="Settings..." Canvas.Left="290" Canvas.Top="273" Width="74" Height="23" AutomationProperties.Name="Startup and Recovery settings" />
+                    <Button Content="Environment Variables..." Canvas.Left="246" Canvas.Top="319" Width="128" Height="23" />
+                </Canvas>
+            </TabItem>
+            <TabItem Header="System Protection">
+                <Canvas Width="390" Height="367">
+                    <Image l:LookIcon.Applet="recovery" l:LookIcon.Size="32" Canvas.Left="11" Canvas.Top="11" Width="32" Height="32" />
+                    <TextBlock TextWrapping="Wrap" Canvas.Left="53" Canvas.Top="11" Width="308">Use system protection to undo unwanted system changes and restore previous versions of files. <Hyperlink Style="{StaticResource L.Hyperlink}">What is system protection?</Hyperlink></TextBlock>
+                    <TextBlock Text="System Restore" Canvas.Left="11" Canvas.Top="67" />
+                    <Border Canvas.Left="89" Canvas.Top="73" Width="278" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <TextBlock Text="You can undo system changes by reverting your computer to a previous restore point." TextWrapping="Wrap" Canvas.Left="15" Canvas.Top="94" Width="210" />
+                    <Button Content="System Restore..." Canvas.Left="227" Canvas.Top="96" Width="158" Height="23" />
+                    <TextBlock Text="Protection Settings" Canvas.Left="11" Canvas.Top="163" />
+                    <Border Canvas.Left="104" Canvas.Top="169" Width="270" Height="2" BorderBrush="#A0A0A0" BorderThickness="0,1,0,0" Background="White" SnapsToDevicePixels="True" />
+                    <!-- The drives are real; their protection state is read in the functional pass. -->
+                    <ListView Canvas.Left="21" Canvas.Top="182" Width="341" Height="81" AutomationProperties.Name="Protection Settings"
+                              ItemsSource="{Binding ProtectionDrives}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListView.Resources>
+                            <Style TargetType="GridViewColumnHeader">
+                                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                <Setter Property="Padding" Value="5,0,0,0" />
+                            </Style>
+                        </ListView.Resources>
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem" BasedOn="{StaticResource L.DetailsRow}">
+                                <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Available Drives" Width="196">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Image l:LookIcon.Source="res:imageres.dll,-32" l:LookIcon.Size="16" Width="16" Height="16" Margin="0,0,4,0" />
+                                                <TextBlock Text="{Binding Name}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="Protection" Width="120" DisplayMemberBinding="{Binding Protection}" />
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                    <TextBlock Text="Configure restore settings, manage disk space, and delete restore points." TextWrapping="Wrap" Canvas.Left="21" Canvas.Top="276" Width="233" />
+                    <Button Content="Configure..." Canvas.Left="258" Canvas.Top="276" Width="105" Height="23" />
+                    <TextBlock Text="Create a restore point right now for the drives that have system protection turned on." TextWrapping="Wrap" Canvas.Left="21" Canvas.Top="322" Width="233" />
+                    <Button Canvas.Left="258" Canvas.Top="322" Width="105" Height="23" AutomationProperties.Name="Create..."
+                            Command="{Binding Settings[sy.restorepoint].ActionCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{DynamicResource UacShield}" Width="16" Height="16" Margin="0,0,3,0"
+                                   Visibility="{Binding Settings[sy.restorepoint].ShowShield, Converter={StaticResource BoolToVis}}" />
+                            <AccessText Text="_Create..." VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </Canvas>
+            </TabItem>
+            <TabItem Header="Remote">
+                <Canvas Width="390" Height="367">
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Remote Assistance" Canvas.Left="9" Canvas.Top="10" Width="366" Height="124" />
+                    <GroupBox Style="{StaticResource L.DlgGroup}" Header="Remote Desktop" Canvas.Left="9" Canvas.Top="151" Width="366" Height="202" />
+                    <CheckBox Canvas.Left="18" Canvas.Top="33" Width="352" IsChecked="{Binding Settings[sy.remote.assist].IsChecked}" IsEnabled="{Binding Settings[sy.remote.assist].IsEnabled}"
+                              AutomationProperties.Name="Allow Remote Assistance connections to this computer"><TextBlock Text="Allow Remote Assistance connections to this computer" TextWrapping="Wrap" /></CheckBox>
+                    <TextBlock Canvas.Left="18" Canvas.Top="73"><Hyperlink Style="{StaticResource L.Hyperlink}">What happens when I enable Remote Assistance?</Hyperlink></TextBlock>
+                    <Button Content="Advanced..." Canvas.Left="272" Canvas.Top="98" Width="93" Height="23" />
+                    <TextBlock Text="Click an option, and then specify who can connect, if needed." Canvas.Left="18" Canvas.Top="180" />
+                    <RadioButton Content="Don't allow connections to this computer" Canvas.Left="18" Canvas.Top="211" GroupName="RemoteDesktop"
+                                 IsEnabled="{Binding Settings[sy.remote.desktop].IsEnabled}"
+                                 IsChecked="{Binding RemoteDesktopMode, Converter={StaticResource EqualsConverter}, ConverterParameter=0}" />
+                    <RadioButton Canvas.Left="18" Canvas.Top="241" Width="298" GroupName="RemoteDesktop" IsEnabled="{Binding Settings[sy.remote.desktop].IsEnabled}"
+                                 IsChecked="{Binding RemoteDesktopMode, Converter={StaticResource EqualsConverter}, ConverterParameter=1}"
+                                 AutomationProperties.Name="Allow connections from computers running any version of Remote Desktop (less secure)"><TextBlock Text="Allow connections from computers running any version of Remote Desktop (less secure)" TextWrapping="Wrap" /></RadioButton>
+                    <RadioButton Canvas.Left="18" Canvas.Top="280" Width="298" GroupName="RemoteDesktop" IsEnabled="{Binding Settings[sy.remote.desktop].IsEnabled}"
+                                 IsChecked="{Binding RemoteDesktopMode, Converter={StaticResource EqualsConverter}, ConverterParameter=2}"
+                                 AutomationProperties.Name="Allow connections only from computers running Remote Desktop with Network Level Authentication (more secure)"><TextBlock Text="Allow connections only from computers running Remote Desktop with Network Level Authentication (more secure)" TextWrapping="Wrap" /></RadioButton>
+                    <TextBlock Canvas.Left="18" Canvas.Top="325"><Hyperlink Style="{StaticResource L.Hyperlink}">Help me choose</Hyperlink></TextBlock>
+                    <Button Content="Select Users..." Canvas.Left="272" Canvas.Top="319" Width="93" Height="23" />
+                </Canvas>
+            </TabItem>
+        </TabControl>
+        <TextBlock Canvas.Left="6" Canvas.Top="410" Width="155" Text="{Binding StatusMessage}" TextTrimming="CharacterEllipsis"
+                   ToolTip="{Binding StatusMessage}" ToolTipService.IsEnabled="{Binding HasStatus}">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource Win7.ErrorBrush}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+        <Button Content="OK" Canvas.Left="167" Canvas.Top="406" Width="75" Height="23" IsDefault="True" Click="Ok_Click" />
+        <Button Content="Cancel" Canvas.Left="248" Canvas.Top="406" Width="75" Height="23" IsCancel="True" Click="Cancel_Click" />
+        <Button Canvas.Left="329" Canvas.Top="406" Width="75" Height="23" Command="{Binding ApplyCommand}" AutomationProperties.Name="Apply">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{DynamicResource UacShield}" Width="16" Height="16" Margin="0,0,3,0"
+                       Visibility="{Binding ApplyNeedsShield, Converter={StaticResource BoolToVis}}" />
+                <AccessText Text="_Apply" VerticalAlignment="Center" />
+            </StackPanel>
+        </Button>
+    </Canvas>
+</l:LookDialog>

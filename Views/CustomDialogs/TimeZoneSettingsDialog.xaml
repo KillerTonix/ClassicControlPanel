@@ -1,0 +1,20 @@
+<l:LookDialog x:Class="ClassicControlPanel.Views.CustomDialogs.TimeZoneSettingsDialog"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:l="clr-namespace:ClassicControlPanel.Views.Look"
+              Title="Time Zone Settings" DialogFont="9">
+    <!-- Windows 7 "Time Zone Settings" (opened by Change time zone...): bound to the DateTimeViewModel's pending
+         SelectedZone/AutoDst. OK keeps the change for the parent's OK/Apply; Cancel restores the previous values. -->
+    <Canvas Width="420" Height="190">
+        <TextBlock Text="Set the time zone:" Canvas.Left="12" Canvas.Top="12" />
+        <TextBlock Text="Time zone:" Canvas.Left="12" Canvas.Top="40" />
+        <ComboBox Canvas.Left="12" Canvas.Top="58" Width="396" Height="23" AutomationProperties.Name="Time zone"
+                  ItemsSource="{Binding TimeZones}" SelectedItem="{Binding SelectedZone}" DisplayMemberPath="DisplayName" />
+        <CheckBox Content="Automatically adjust clock for Daylight Saving Time" Canvas.Left="12" Canvas.Top="92"
+                  IsChecked="{Binding AutoDst}" IsEnabled="{Binding ZoneSupportsDst}" />
+        <TextBlock Text="Current date and time:" Canvas.Left="12" Canvas.Top="122" />
+        <TextBlock Canvas.Left="140" Canvas.Top="122"><Run Text="{Binding DateText, Mode=OneWay}" /><Run Text=", " /><Run Text="{Binding TimeText, Mode=OneWay}" /></TextBlock>
+        <Button Content="OK" Canvas.Left="252" Canvas.Top="156" Width="75" Height="23" IsDefault="True" Click="Ok_Click" />
+        <Button Content="Cancel" Canvas.Left="333" Canvas.Top="156" Width="75" Height="23" IsCancel="True" />
+    </Canvas>
+</l:LookDialog>

@@ -38,10 +38,13 @@
         <!-- checkbox -->
         <DataTemplate x:Key="SettingTemplate.checkbox">
             <StackPanel Margin="0,4,0,4">
-                <StackPanel Orientation="Horizontal">
-                    <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}" IsEnabled="{Binding IsEnabled}" VerticalAlignment="Center" />
-                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ShieldFragment}" />
-                </StackPanel>
+                <!-- Shield docked first so a long label wraps beside it instead of running off the page. -->
+                <DockPanel HorizontalAlignment="Left">
+                    <ContentPresenter DockPanel.Dock="Right" Content="{Binding}" ContentTemplate="{StaticResource ShieldFragment}" />
+                    <CheckBox AutomationProperties.Name="{Binding Label}" IsChecked="{Binding IsChecked}" IsEnabled="{Binding IsEnabled}" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                    </CheckBox>
+                </DockPanel>
                 <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionText}" />
                 <TextBlock Text="{Binding Note}" Style="{StaticResource NoteText}" />
             </StackPanel>
@@ -73,11 +76,12 @@
             <StackPanel Margin="0,4,0,4">
                 <WrapPanel>
                     <TextBlock Text="{Binding Label}" Style="{StaticResource LabelColumn}" />
-                    <StackPanel Orientation="Horizontal">
+                    <!-- DockPanel, not a horizontal StackPanel: the list shrinks to the room left instead of running past it. -->
+                    <DockPanel>
+                        <ContentPresenter DockPanel.Dock="Right" Content="{Binding}" ContentTemplate="{StaticResource ShieldFragment}" />
                         <ComboBox AutomationProperties.Name="{Binding Label}" ItemsSource="{Binding Options}" DisplayMemberPath="Label" SelectedItem="{Binding SelectedOption}"
                                   IsEnabled="{Binding IsEnabled}" MinWidth="250" MaxWidth="420" />
-                        <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ShieldFragment}" />
-                    </StackPanel>
+                    </DockPanel>
                 </WrapPanel>
                 <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionText}" Margin="260,2,0,0" />
                 <TextBlock Text="{Binding Note}" Style="{StaticResource NoteText}" Margin="260,2,0,0" />
@@ -108,12 +112,14 @@
         <!-- text -->
         <DataTemplate x:Key="SettingTemplate.text">
             <StackPanel Margin="0,4,0,4">
-                <StackPanel Orientation="Horizontal">
+                <WrapPanel>
                     <TextBlock Text="{Binding Label}" Style="{StaticResource LabelColumn}" />
-                    <TextBox AutomationProperties.Name="{Binding Label}" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsEnabled}" Width="360" Height="22"
-                             VerticalContentAlignment="Center" />
-                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ShieldFragment}" />
-                </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox AutomationProperties.Name="{Binding Label}" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsEnabled}" Width="360" Height="22"
+                                 VerticalContentAlignment="Center" />
+                        <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ShieldFragment}" />
+                    </StackPanel>
+                </WrapPanel>
                 <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionText}" Margin="260,2,0,0" />
                 <TextBlock Text="{Binding Note}" Style="{StaticResource NoteText}" Margin="260,2,0,0" />
             </StackPanel>
@@ -122,13 +128,15 @@
         <!-- file -->
         <DataTemplate x:Key="SettingTemplate.file">
             <StackPanel Margin="0,4,0,4">
-                <StackPanel Orientation="Horizontal">
+                <WrapPanel>
                     <TextBlock Text="{Binding Label}" Style="{StaticResource LabelColumn}" />
-                    <TextBox AutomationProperties.Name="{Binding Label}" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsEnabled}" Width="300" Height="22"
-                             VerticalContentAlignment="Center" />
-                    <Button Style="{StaticResource DialogButton}" Content="Browse…" Command="{Binding BrowseCommand}" />
-                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ShieldFragment}" />
-                </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox AutomationProperties.Name="{Binding Label}" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsEnabled}" Width="300" Height="22"
+                                 VerticalContentAlignment="Center" />
+                        <Button Style="{StaticResource DialogButton}" Content="Browse…" Command="{Binding BrowseCommand}" />
+                        <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ShieldFragment}" />
+                    </StackPanel>
+                </WrapPanel>
                 <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionText}" Margin="260,2,0,0" />
                 <TextBlock Text="{Binding Note}" Style="{StaticResource NoteText}" Margin="260,2,0,0" />
             </StackPanel>

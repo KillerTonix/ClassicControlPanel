@@ -559,12 +559,51 @@ namespace ClassicControlPanel.ViewModels
         public SystemSummary Summary { get => _summary; private set => Set(ref _summary, value); }
         public bool IsLoadingSummary { get => _isLoadingSummary; private set => Set(ref _isLoadingSummary, value); }
 
+        /// <summary>Opens another applet: parameter "id" or "id/section".</summary>
+        public ICommand OpenCommand => _open ?? (_open = new RelayCommand(p => Open(p as string)));
+        private ICommand _open;
+
+        public void Open(string target)
+        {
+            if (string.IsNullOrEmpty(target)) return;
+            int slash = target.IndexOf('/');
+            Main.OpenApplet(slash > 0 ? target.Substring(0, slash) : target, slash > 0 ? target.Substring(slash + 1) : null);
+        }
+
+        /// <summary>
+        /// Windows 7's three Remote Desktop choices over two catalog settings: 0 = don't allow, 1 = any version
+        /// (sy.remote.desktop on, sy.remote.nla off), 2 = Network Level Authentication only (both on).
+        /// </summary>
+        public int RemoteDesktopMode
+        {
+            get
+            {
+                var desktop = Settings?["sy.remote.desktop"];
+                if (desktop == null || !desktop.IsChecked) return 0;
+                return Settings["sy.remote.nla"]?.IsChecked == true ? 2 : 1;
+            }
+            set
+            {
+                var desktop = Settings?["sy.remote.desktop"];
+                if (desktop == null) return;
+                desktop.IsChecked = value != 0;
+                var nla = Settings["sy.remote.nla"];
+                if (nla != null && value != 0) nla.IsChecked = value == 2;
+                Raise();
+            }
+        }
+
+        /// <summary>Fixed drives for System Protection ("Local Disk (C:) (System)"); their protection state is not read yet.</summary>
+        public List<ProtectionDrive> ProtectionDrives => _drives ?? (_drives = ProtectionDrive.List());
+        private List<ProtectionDrive> _drives;
+
         public override async void Reload()
         {
             Loading = true;
-            if (Settings != null) _ = Settings.LoadAsync();
+            if (Settings != null) await Settings.LoadAsync();
             Loading = false;
             ClearDirtyAfterLoad();
+            Raise(nameof(RemoteDesktopMode));
 
             if (_summary != null) return; // hardware facts do not change between applies
             IsLoadingSummary = true;
@@ -1028,8 +1067,13 @@ namespace ClassicControlPanel.ViewModels
 
         // ---- internet time ------------------------------------------------------------------------
 
-        public bool NtpEnabled { get => _ntpEnabled; set { if (Set(ref _ntpEnabled, value)) { MarkDirty(); Raise(nameof(ApplyNeedsShield)); } } }
-        public string NtpServer { get => _ntpServer; set { if (Set(ref _ntpServer, value)) { MarkDirty(); Raise(nameof(ApplyNeedsShield)); } } }
+        public bool NtpEnabled { get => _ntpEnabled; set { if (Set(ref _ntpEnabled, value)) { MarkDirty(); RaiseAll(nameof(ApplyNeedsShield), nameof(NtpSummary), nameof(NtpScheduleText)); } } }
+        public string NtpServer { get => _ntpServer; set { if (Set(ref _ntpServer, value)) { MarkDirty(); RaiseAll(nameof(ApplyNeedsShield), nameof(NtpSummary)); } } }
+        // Internet Time tab, worded as Windows 7 does (pending values, so a change in Internet Time Settings shows at once).
+        public string NtpSummary => _ntpEnabled
+            ? "This computer is set to automatically synchronize with '" + _ntpServer + "'."
+            : "This computer is not set to automatically synchronize.";
+        public string NtpScheduleText => _ntpEnabled ? "This computer is set to automatically synchronize on a scheduled basis." : "";
         public string NtpStatus { get => _ntpStatus; private set => Set(ref _ntpStatus, value); }
 
         private async void UpdateNow()
@@ -1066,7 +1110,7 @@ namespace ClassicControlPanel.ViewModels
             Clocks.Add(new AdditionalClockViewModel(2, data.Clock2, OnClockChanged));
             _clocksDirty = false;
 
-            RaiseAll(nameof(SelectedZone), nameof(ZoneSupportsDst), nameof(AutoDst), nameof(NtpServer), nameof(NtpEnabled),
+            RaiseAll(nameof(SelectedZone), nameof(ZoneSupportsDst), nameof(AutoDst), nameof(NtpServer), nameof(NtpEnabled), nameof(NtpSummary), nameof(NtpScheduleText),
                 nameof(IsEditingDateTime), nameof(CurrentZoneText), nameof(DstText), nameof(ApplyNeedsShield));
             Loading = false;
             ClearDirtyAfterLoad();

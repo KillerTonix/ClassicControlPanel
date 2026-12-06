@@ -34,14 +34,14 @@
                 <Image l:LookIcon.Applet="getting_started" l:LookIcon.Size="128" DockPanel.Dock="Left" Margin="14,0,18,0" VerticalAlignment="Center" />
                 <Button Style="{StaticResource LinkButton}" DockPanel.Dock="Right" Content="Go online to learn more" Margin="0,46,24,0" VerticalAlignment="Top" />
                 <StackPanel Margin="0,14,0,0">
-                    <TextBlock Text="Go online to find out what's new in Windows 7" FontSize="20" />
+                    <TextBlock Text="Go online to find out what's new in Windows 7" FontSize="20" TextWrapping="Wrap" />
                     <BulletDecorator Margin="0,2,0,0">
                         <BulletDecorator.Bullet><TextBlock Text="•" Width="9" /></BulletDecorator.Bullet>
-                        <TextBlock Text="Discover new features that can help you be productive, stay safer, and have fun" />
+                        <TextBlock Text="Discover new features that can help you be productive, stay safer, and have fun" TextWrapping="Wrap" />
                     </BulletDecorator>
                     <BulletDecorator>
                         <BulletDecorator.Bullet><TextBlock Text="•" Width="9" /></BulletDecorator.Bullet>
-                        <TextBlock Text="Find out everything you need to know about setting up your computer" />
+                        <TextBlock Text="Find out everything you need to know about setting up your computer" TextWrapping="Wrap" />
                     </BulletDecorator>
                 </StackPanel>
             </DockPanel>

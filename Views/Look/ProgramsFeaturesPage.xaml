@@ -19,7 +19,7 @@
         <DockPanel DataContext="{Binding Settings[pg.programs]}">
             <StackPanel DockPanel.Dock="Top" Height="88" Background="White">
                 <TextBlock Style="{StaticResource L.Title}" Margin="33,19,0,0" Text="Uninstall or change a program" />
-                <TextBlock Text="To uninstall a program, select it from the list and then click Uninstall, Change, or Repair." Margin="33,15,0,0" />
+                <TextBlock Text="To uninstall a program, select it from the list and then click Uninstall, Change, or Repair." Margin="33,15,10,0" TextWrapping="Wrap" />
             </StackPanel>
             <Border DockPanel.Dock="Top" Style="{StaticResource L.ExplorerBar}">
                 <Button Style="{StaticResource L.ExplorerBarButton}" AutomationProperties.Name="Organize" HorizontalAlignment="Left">

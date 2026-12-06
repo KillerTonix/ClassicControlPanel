@@ -44,6 +44,7 @@
             </Border>
             <!-- Navigation pane. -->
             <Border DockPanel.Dock="Left" Width="159" BorderBrush="#D6E5F5" BorderThickness="0,0,1,0" Background="White">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                 <StackPanel Margin="0,6,0,0">
                     <ContentControl Style="{StaticResource NavRoot}" Content="Favorites" Tag="res:imageres.dll,-1024" />
                     <ContentControl Style="{StaticResource NavChild}" Content="Desktop" Tag="res:imageres.dll,-183|res:imageres.dll,-110" />
@@ -58,6 +59,7 @@
                     <ContentControl Style="{StaticResource NavRoot}" Content="Computer" Tag="res:imageres.dll,-109" Margin="20,21,0,0" />
                     <ContentControl Style="{StaticResource NavRoot}" Content="Network" Tag="res:imageres.dll,-25" Margin="20,21,0,0" />
                 </StackPanel>
+                </ScrollViewer>
             </Border>
             <ListView ItemsSource="{Binding Table.Rows}" BorderThickness="0" ItemContainerStyle="{StaticResource L.DetailsRow}" Padding="12,0,0,0" AutomationProperties.Name="Administrative tools">
                 <ListView.View>
